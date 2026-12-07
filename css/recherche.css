@@ -29,3 +29,11 @@ body.shop-filtering .shop-grid .shop-col,body.shop-filtering #shop-packs .shop-c
 body.shop-filtering .shop-col>*{width:auto!important;min-width:0!important;max-width:none!important;flex:initial!important}
 body.shop-filtering .shop-tools,body.shop-filtering .shop-chips{display:none!important}
 body:has(#sr-bar:not([hidden])) .modefix{display:none!important}
+
+/* bandeau « Prénom en volume » */
+.pv-feat{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center;margin:0 0 22px;padding:16px;border-radius:28px;background:#fff;color:#16181b;border:2px solid #16181b;box-shadow:6px 6px 0 #16181b}
+.pv-feat img{width:100%;height:auto;max-height:230px;object-fit:contain}
+.pv-txt h2{margin:0 0 6px;font-size:1.7rem;line-height:1.05}
+.pv-txt p{margin:0 0 14px;color:#3a3f46}
+@media(min-width:760px){.pv-feat{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:20px 28px}}
+body.shop-filtering .pv-feat{display:none}
