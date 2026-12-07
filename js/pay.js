@@ -114,7 +114,7 @@
     destroyCheckout(); inner.textContent = '';
     var wrap = el('div', { class: 'pay-ok' }, [
       el('b', { text: 'Paiement reçu, merci !' }),
-      el('p', { text: 'Commande n° ' + info.orderNo + ' · ' + eur(info.totalCents) + '. Un reçu vous est envoyé par e-mail.' }),
+      el('p', { text: 'Commande n° ' + info.orderNo + ' · ' + eur(info.totalCents) + '. Un reçu vous est envoyé par e-mail (pensez à regarder dans vos courriers indésirables).' }),
       el('p', { text: 'On prépare l’aperçu 3D de votre pièce et on vous l’envoie avant de l’imprimer. Pour toute modification, écrivez-nous en indiquant votre numéro de commande.' }),
       mailed ? el('span') : el('p', { class: 'pay-msg', text: 'Votre paiement est bien enregistré. Si vous ne recevez pas de nouvelles sous 24 h, écrivez-nous avec ce numéro de commande.' })
     ]);
