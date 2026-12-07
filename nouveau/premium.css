@@ -56,3 +56,18 @@ footer a{margin:0 10px}.mini{display:block;margin-top:10px}
 .back{display:inline-block;margin:0 0 20px;color:var(--mut);font-size:14px}
 @media(max-width:860px){.prod{grid-template-columns:1fr;gap:28px;padding-top:84px}.prod .vis{position:static}}
 @media(prefers-reduced-motion:no-preference){.panel figure img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.panel:hover figure img{transform:scale(1.015)}}
+/* page Projets sur mesure */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1180px;margin:0 auto;padding:0 24px 40px}
+.case{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.case img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#000}
+.case div{padding:24px 24px 28px}.case h3{font:700 26px/1.1 var(--ff);margin:0 0 8px}.case p{margin:0;color:var(--mut);font-size:16px}
+.head{padding:130px 24px 56px;text-align:center}.head h1{font:700 clamp(40px,7vw,80px)/1.02 var(--ff);letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}.head p{color:var(--mut);font-size:clamp(18px,2.2vw,24px);max-width:34ch;margin:0 auto;text-wrap:balance}
+.form{max-width:720px;margin:0 auto;padding:30px 24px 120px}.form h2{font:700 clamp(30px,4.4vw,46px)/1.05 var(--ff);margin:0 0 8px;text-align:center}.form>p{color:var(--mut);text-align:center;margin:0 0 32px}
+.fld{display:grid;gap:8px;margin:0 0 20px}.fld label{font-size:14px;color:var(--mut);font-weight:600}
+.fld input,.fld textarea,.fld select{width:100%;min-height:52px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--fg);font:16px var(--fb)}
+.fld textarea{min-height:130px;resize:vertical}.fld input:focus,.fld textarea:focus,.fld select:focus{outline:2px solid var(--y);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.form .btn{width:100%;margin-top:8px}.note{font-size:13px;color:var(--mut);text-align:center;margin-top:14px}
+.case img{height:auto;aspect-ratio:1/1;object-fit:cover}
+.etapes.quatre{max-width:1180px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fld input[type=file]{padding:12px 14px;min-height:56px}.fld input[type=file]::file-selector-button{margin-right:14px;padding:10px 16px;border:0;border-radius:999px;background:var(--y);color:#16181b;font:600 14px var(--fb);cursor:pointer}
