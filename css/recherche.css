@@ -28,3 +28,4 @@ body.shop-filtering .rail-hint{display:none}
 body.shop-filtering .shop-grid .shop-col,body.shop-filtering #shop-packs .shop-col{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));grid-auto-flow:row!important;overflow:visible!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;gap:14px;scroll-snap-type:none!important}
 body.shop-filtering .shop-col>*{width:auto!important;min-width:0!important;max-width:none!important;flex:initial!important}
 body.shop-filtering .shop-tools,body.shop-filtering .shop-chips{display:none!important}
+body:has(#sr-bar:not([hidden])) .modefix{display:none!important}
