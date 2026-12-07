@@ -149,54 +149,6 @@ async function createSession(env, req, origin) {
   return { clientSecret: s.client_secret, orderNo: no, totalCents: total, shipCents: ship, summary: lines.map(l => ({ qty: l.qty, title: lineTitle(l), cents: l.cents })) };
 }
 
-// ---------- cadeaux de collection : tirage fait ICI (le navigateur ne peut pas tricher) ----------
-// Chances par mini-figurine : légendaire 1/200 (un seul exemplaire au total), super rare 5 %, rare 20 %, commune le reste.
-const SERIE = {
-  c: [['001', 'Flocon'], ['002', 'Zeste'], ['003', 'Dodo']],
-  r: [['004', 'Flocon de Noël'], ['005', 'Zeste pizzaïolo']],
-  sr: [['006', 'Dodo fantôme']],
-  l: [['007', 'Zeste doré']]
-};
-const RAR = { c: 'Commune', r: 'Rare', sr: 'Super rare', l: 'Légendaire' };
-async function rolls(sid, n) {
-  const out = []; let buf = new Uint8Array(0), k = 0;
-  while (out.length < n * 2) {
-    buf = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nomeo|' + sid + '|' + (k++))));
-    for (let i = 0; i + 4 <= buf.length; i += 4) out.push(((buf[i] << 24) >>> 0) + (buf[i + 1] << 16) + (buf[i + 2] << 8) + buf[i + 3]);
-  }
-  return out.map(x => x / 4294967296);
-}
-// Réglages lus sur le site (collection.json) : on peut changer séries, chances et paliers sans redéployer ce serveur.
-async function loadCfg(env) {
-  const url = env.COLLECTION_URL || 'https://nomeo-atelier.com/collection.json';
-  try {
-    const r = await fetch(url, { cf: { cacheTtl: 60 } }); if (!r.ok) throw 0;
-    const c = await r.json();
-    if (c && c.figurines && c.chances && c.figurines.c && c.figurines.c.length) return c;
-  } catch (e) {}
-  return { tranche: 25, minisParTranche: 1, chances: { l: 0.005, sr: 0.05, r: 0.2 }, figurines: SERIE, legendaireUnique: true };
-}
-async function gifts(env, sid, goodsCents) {
-  const C = await loadCfg(env), F = C.figurines, P = C.chances;
-  const eur = goodsCents / 100;
-  const nMini = Math.min(20, (C.minisParTranche || 1) * Math.floor(eur / (C.tranche || 25))); // 1 mini offerte par tranche de 25 €
-  if (!nMini) return { card: true, minis: [] };
-  const u = await rolls(sid, nMini), minis = [];
-  for (let i = 0; i < nMini; i++) {
-    const a = u[2 * i], b = u[2 * i + 1];
-    const pl = F.l && F.l.length ? (P.l || 0) : 0, ps = F.sr && F.sr.length ? (P.sr || 0) : 0, pr = F.r && F.r.length ? (P.r || 0) : 0;
-    let r = a < pl ? 'l' : a < pl + ps ? 'sr' : a < pl + ps + pr ? 'r' : 'c';
-    if (r === 'l' && C.legendaireUnique !== false) {
-      let ok = false;
-      if (env.FILES) { const g = await env.FILES.get('gold-winner'); if (!g) { await env.FILES.put('gold-winner', sid); ok = true; } else ok = g === sid; }
-      if (!ok || minis.some(m => m.r === 'l')) r = (F.sr && F.sr.length) ? 'sr' : 'c';
-    }
-    const list = F[r], f = list[Math.floor(b * list.length)];
-    minis.push({ no: f[0], name: f[1], r, rar: RAR[r] });
-  }
-  return { card: false, minis, gold: minis.some(m => m.r === 'l') };
-}
-
 async function status(env, sid) {
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid || '')) throw new Err('Session inconnue.');
   const s = await stripe(env, 'GET', '/checkout/sessions/' + sid);
@@ -209,9 +161,8 @@ async function status(env, sid) {
   const sd = s.collected_information && s.collected_information.shipping_details || s.shipping_details;
   const addr = sd && sd.address ? [sd.name, sd.address.line1, sd.address.line2, sd.address.postal_code, sd.address.city].filter(Boolean).join(', ') : '';
   const ship = (s.total_details && s.total_details.amount_shipping) || 0;
-  const gift = paid ? await gifts(env, sid, (s.amount_total || 0) - ship) : null;
   const disc = (s.total_details && s.total_details.amount_discount) || 0;
-  return { paid, gift, discountCents: disc, orderNo: m.order_no || '', name: m.name || '', tel: m.tel || '', email: (s.customer_details && s.customer_details.email) || s.customer_email || '',
+  return { paid, discountCents: disc, orderNo: m.order_no || '', name: m.name || '', tel: m.tel || '', email: (s.customer_details && s.customer_details.email) || s.customer_email || '',
     delivery: m.delivery || '', where: m.where || '', more: m.more || '', address: addr, totalCents: s.amount_total, message: msg };
 }
 
@@ -281,4 +232,4 @@ export default {
     }
   }
 };
-export { normalize, priceCart, packFacts, gifts };
+export { normalize, priceCart, packFacts };
