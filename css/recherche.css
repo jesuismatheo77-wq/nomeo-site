@@ -30,10 +30,14 @@ body.shop-filtering .shop-col>*{width:auto!important;min-width:0!important;max-w
 body.shop-filtering .shop-tools,body.shop-filtering .shop-chips{display:none!important}
 body:has(#sr-bar:not([hidden])) .modefix{display:none!important}
 
-/* bandeau « Prénom en volume » */
-.pv-feat{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center;margin:0 0 22px;padding:16px;border-radius:28px;background:#fff;color:#16181b;border:2px solid #16181b;box-shadow:6px 6px 0 #16181b}
-.pv-feat img{width:100%;height:auto;max-height:230px;object-fit:contain}
-.pv-txt h2{margin:0 0 6px;font-size:1.7rem;line-height:1.05}
-.pv-txt p{margin:0 0 14px;color:#3a3f46}
-@media(min-width:760px){.pv-feat{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:20px 28px}}
-body.shop-filtering .pv-feat{display:none}
+/* bandeaux à la une : Prénom en volume + Portrait lumineux */
+.feat-duo{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 24px}
+.pv-feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;align-items:center;padding:12px;border-radius:24px;background:#fff;color:#16181b;border:2px solid #16181b;box-shadow:5px 5px 0 #16181b}
+.pv-feat img{width:100%;height:auto;max-height:200px;object-fit:contain;border-radius:14px}
+.pv-dark{background:#1d1a14;color:#fff}
+.pv-dark .pv-txt p{color:#d9d2c0}
+.pv-txt h2{margin:0 0 4px;font-size:1.3rem;line-height:1.05}
+.pv-txt p{margin:0 0 10px;color:#3a3f46;font-size:.92rem;line-height:1.35}
+.pv-txt .btn{min-height:42px;padding:0 16px;font-size:.92rem}
+@media(min-width:760px){.feat-duo{grid-template-columns:1fr 1fr}.pv-feat{grid-template-columns:minmax(0,1fr);padding:18px 22px 22px}.pv-feat img{max-height:240px}.pv-txt h2{font-size:1.7rem}.pv-txt p{font-size:1rem}}
+body.shop-filtering .feat-duo{display:none}
