@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portrait lumineux, maquette de la page produit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="premium.css">
+</head>
+<body>
+<header class="bar"><a class="logo" href="./">nom<i>é</i>o</a>
+<nav><a href="portrait.html">Portrait lumineux</a><a href="./#lettres">Prénom en lettres</a><a href="./#vase">Vase</a><a href="./#sur-mesure">Sur mesure</a></nav>
+<a class="cart" href="#">Panier</a></header>
+<main>
+<section class="prod">
+<div class="vis"><img id="vis" src="../img/nouveau/portrait.jpg" alt="Portrait lumineux allumé sur son chevalet noir" width="1200" height="1200"></div>
+<div><a class="back" href="./">‹ Retour</a>
+<h1>Portrait lumineux</h1>
+<p class="lead">Votre photo devient un relief qui s’illumine de l’intérieur. Un cadeau qu’on allume, pas qu’on accroche.</p>
+
+<div class="opt"><h4>Version</h4><div class="choices two" id="g-v">
+<label><input type="radio" name="v" value="plaque" checked><span>Plaque<small>À poser devant une fenêtre ou une lampe</small></span></label>
+<label><input type="radio" name="v" value="lumineux"><span>Chevalet lumineux<small>Boîte noire et lumière fournie</small></span></label></div></div>
+
+<div class="opt"><h4>Taille</h4><div class="choices" id="g-t">
+<label><input type="radio" name="t" value="s" checked><span>Petit<small>10 × 8 cm</small></span></label>
+<label><input type="radio" name="t" value="m"><span>Moyen<small>15 × 10 cm</small></span></label>
+<label><input type="radio" name="t" value="l"><span>Grand<small>20 × 15 cm</small></span></label></div></div>
+
+<div class="opt"><h4>Votre photo</h4><label class="btn" style="background:transparent;border:1.5px solid var(--line);color:var(--fg);width:100%;font-weight:500">Choisir une photo<input type="file" accept="image/*" style="display:none"></label></div>
+
+<div class="total"><div><strong id="prix">14,90&nbsp;€</strong><small>Livraison 3,99&nbsp;€, offerte dès 50&nbsp;€</small></div><button class="btn" type="button">Ajouter au panier</button></div>
+
+<ul class="promesses"><li><b>Aperçu en 3D</b> de votre portrait avant de payer.</li><li><b>Fait main</b> dans notre atelier, avec un relief calculé sur votre photo.</li><li><b>Prêt à offrir</b>, expédié sous quelques jours.</li></ul>
+</div></section>
+
+<section class="etapes" id="comment"><div><b>1. Votre photo</b><span>Une image nette, de face, avec de bons contrastes.</span></div><div><b>2. Votre aperçu</b><span>Nous calculons le relief et vous montrons le résultat allumé.</span></div><div><b>3. Votre cadeau</b><span>Imprimé, assemblé et emballé à la main.</span></div></section>
+</main>
+<footer><a href="#">Mentions légales</a><a href="#">Livraison</a><a href="#">Confidentialité</a><span class="mini">Maquette : rien n’est publié, le panier n’est pas branché.</span></footer>
+<script>
+var P={plaque:{s:14.9,m:19.9,l:29.9},lumineux:{s:19.9,m:26.9,l:39.9}};
+function maj(){var v=document.querySelector('[name=v]:checked').value,t=document.querySelector('[name=t]:checked').value;
+document.getElementById('prix').innerHTML=P[v][t].toFixed(2).replace('.',',')+'&nbsp;€';}
+document.querySelectorAll('input[type=radio]').forEach(function(i){i.addEventListener('change',maj)});
+</script>
+</body></html>
