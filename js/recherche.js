@@ -24,7 +24,9 @@
   var litho = document.getElementById("litho"), LI = "portrait portraits lumineux lumineuse photo photos lithophane lumiere plaque relief cadre";
   function sync() {
     var words = norm(inp.value).trim().split(/\s+/).filter(Boolean);
-    if (litho) litho.hidden = words.length > 0 && !words.every(function (w) { return LI.indexOf(w) >= 0; });
+    var liMatch = words.length > 0 && words.every(function (w) { return LI.indexOf(w) >= 0; });
+    if (litho) litho.hidden = words.length > 0 && !liMatch;
+    document.body.classList.toggle("pl-search", liMatch);   // l'outil photo (masqué dans la boutique) réapparaît pour « portrait », « photo »...
     // nombre de résultats visibles
     setTimeout(function () {
       if (!words.length) { count.hidden = true; return; }

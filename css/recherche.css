@@ -43,3 +43,6 @@ body:has(#sr-bar:not([hidden])) .modefix{display:none!important}
 @media(max-width:759px){.pv-txt .btn{width:100%}}
 @media(min-width:760px){.feat-duo{grid-template-columns:1fr 1fr}.pv-feat{grid-template-columns:minmax(0,1fr);padding:18px 22px 22px}.pv-feat img{max-height:240px}.pv-txt h2{font-size:1.7rem}.pv-txt p{font-size:1rem}}
 body.shop-filtering .feat-duo{display:none}
+
+/* Portrait lumineux : en tête d'affiche (bannière) ; l'outil photo de la boutique ne s'ouvre que par le bouton « Essayer ma photo » ou la recherche */
+body:not(.pl-open):not(.pl-search) #b-portraits,body:not(.pl-open):not(.pl-search) #litho{display:none!important}
