@@ -583,3 +583,16 @@ body{color:#E4E0D4}
 .fx-drop,.fx-drop.has-file{background:#161616!important;border-color:#FFC61A!important}
 .fx-drop *{color:#E4E0D4!important}
 .fx-drop b,.fx-drop strong,.fx-drop u,.fx-drop .fx-pick{color:#FFC61A!important}
+
+/* ---- Audit lisibilité ---- */
+html body section.dark-band,html body section.dark-band .wrap{background:#0E0E0E!important;color:#E4E0D4!important}
+html body section.dark-band :is(h1,h2,h3,h4):not(.btn *){color:#FFFFFF!important}
+html body :is(.dark-band,.shop-note,.about-contact,.contacts) a:not(.btn){color:#FFC61A!important;text-decoration:underline;text-underline-offset:3px}
+html body a.link{color:#FFC61A!important}
+html body .sash-run,html body .sash-run *{color:#141414!important}
+html body .tz-ok,html body .tz-ok em{color:#141414!important}
+html body li.fam-card :is(h3,p,strong,div){color:#141414!important}
+html body #atelier h2,html body #t-atelier,html body .who h2{color:#FFFFFF!important}
+html body .top.glass,html body .top .glass{box-shadow:0 2px 0 #FFC61A!important;max-width:100%}
+html body .top *{max-width:100%}
+html body .modefix,html body .modeswitch{box-shadow:none!important;border:1.5px solid #FFC61A}
