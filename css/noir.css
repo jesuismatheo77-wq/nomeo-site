@@ -596,3 +596,15 @@ html body #atelier h2,html body #t-atelier,html body .who h2{color:#FFFFFF!impor
 html body .top.glass,html body .top .glass{box-shadow:0 2px 0 #FFC61A!important;max-width:100%}
 html body .top *{max-width:100%}
 html body .modefix,html body .modeswitch{box-shadow:none!important;border:1.5px solid #FFC61A}
+
+/* ---- Audit mode Professionnels ---- */
+html body .mt-row .mt-tx span,html body .mt-row .mt-tx,html body .mt-open{color:#E4E0D4!important}
+html body .mt-row .mt-tx b,html body .mt-row .mt-tx strong{color:#FFFFFF!important}
+html body .pz-chip{background:#262626!important;color:#F6F3EA!important;border:1.5px solid #FFC61A!important}
+html body .pz-chip:hover,html body .pz-chip[aria-pressed=true]{background:#FFC61A!important;color:#141414!important}
+html body .pz-alt,html body .pz-alt a{color:#E4E0D4!important}
+html body .pz-alt a{color:#FFC61A!important;text-decoration:underline}
+html body .steps-h,html body .steps :is(h1,h2,h3){color:#FFFFFF!important}
+html body li.pz-z,html body li.pz-z :is(p,span,strong){color:#141414!important}
+html body #pro .steps-h,html body #pro.dark-band .steps-h,html body #atelier h2,html body #atelier .t-atelier,html body .sec-shop.dark-band .shop-trust,html body .sec-shop.dark-band .shop-none{color:#FFFFFF!important}
+html body .sec-shop.dark-band .shop-trust,html body .sec-shop.dark-band .shop-none{color:#E4E0D4!important}
