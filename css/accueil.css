@@ -37,3 +37,33 @@ html.shop-open .shop-more{margin-bottom:22px}
 @media(max-width:640px){.trustbar{border-radius:22px;justify-content:flex-start;font-size:.88rem;gap:6px 18px;padding:12px 16px}}
 /* Noël masqué du 11 décembre au 31 octobre */
 html.no-noel #b-noel,html.no-noel #shop-grid,html.no-noel [data-f="noel"],html.no-noel #shop-jump a[href="#b-noel"],html.no-noel [data-sug="noel"]{display:none!important}
+
+/* ===== Style plus calme : le jaune est réservé aux boutons d'action ===== */
+:root{--calm-line:#34373D}
+/* cartes et blocs : contour gris fin, plus de contour ni d'ombre jaune */
+html body .pv-feat,html body .pv-feat.pv-dark,html body article.sp,html body .sp.pkc,html body .li-card,html body .trustbar,html body .panel,html body .cart-card,html body .fx-card,html body .cr-teaser,html body .about-contact,html body .steps-list{border:1.5px solid var(--calm-line)!important;box-shadow:none!important}
+html body .hero-fav .hf-img{border:1.5px solid var(--calm-line)!important;box-shadow:none!important}
+html body .fx-drop{border-color:var(--calm-line)!important}
+/* barre du haut, sélecteur de mode, menu, docks, notifications */
+html body .top.glass,html body .modeswitch,html body .modefix,html body .dock,html body .dock.glass,html body .toast,html body .menu-btn{border-color:var(--calm-line)!important;box-shadow:none!important}
+/* boutons : à plat, sans ombre décalée ; secondaires gris, principal jaune */
+html body .btn,html body .btn-y,html body .btn-glass,html body .btn-line,html body .sp .sp-open,html body .copy-mini{box-shadow:none!important}
+html body .btn:hover,html body .sp .sp-open:hover{transform:none!important;box-shadow:none!important;filter:brightness(1.07)}
+html body .btn-glass,html body .btn-line{border-color:var(--calm-line)!important}
+html body .btn-y{border-color:#FFC61A!important}
+/* filtres : gris, la puce active est la seule en jaune */
+html body .shop-filters button{box-shadow:none!important;border:1.5px solid var(--calm-line)!important;color:#F6F3EA!important;background:#1B1B1B!important}
+html body .shop-filters button[aria-pressed=true]{background:#FFC61A!important;color:#16181B!important;border-color:#FFC61A!important}
+/* un seul accent jaune par bloc : le bouton. Prix et coches en neutre */
+html body .feat-trio .pv-price{color:#F6F3EA!important}
+html body .trustbar .i{color:#3FAE7A!important}
+html body .shop-search{box-shadow:none!important;border:1.5px solid var(--calm-line)!important}
+html body section.sec-shop article.sp.sp,html body section.sec-shop .sp.sp,html body section.sec-shop .pkc.pkc{box-shadow:none!important;border:1.5px solid var(--calm-line)!important}
+/* liens de rayons, barre de recherche et filets : neutres */
+html body .shop-jump a{box-shadow:none!important;border:1.5px solid var(--calm-line)!important;background:transparent!important;color:#E4E0D4!important;text-decoration:none}
+html body .sec-shop .shop-sub:after{background:#4A4E55!important;height:4px!important}
+html body .shop-search{background:#1B1B1B!important}
+html body .shop-search input{background:transparent!important;color:#F6F3EA!important;box-shadow:none!important;border:0!important}
+html body .shop-search input::placeholder{color:#9A9588!important}
+html body .shop-search .i{color:#9A9588!important}
+html body section.sec-shop nav.shop-jump a{color:#E4E0D4!important;text-decoration:none!important;border:1.5px solid var(--calm-line)!important;box-shadow:none!important;background:transparent!important}
