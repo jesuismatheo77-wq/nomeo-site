@@ -25,7 +25,7 @@
 /* boutique complète repliée */
 .shop-more{margin:18px 0 6px;display:flex;justify-content:center}
 .shop-more .btn{min-width:min(100%,320px)}
-html:not(.shop-open) .shop-all{display:none}
+html:not(.shop-open) .shop-all{height:0;overflow:hidden;visibility:hidden;margin:0;padding:0;pointer-events:none}
 body.shop-filtering .shop-all{display:block}
 html.shop-open .shop-more{margin-bottom:22px}
 /* signature : les mascottes en bas de page */
@@ -67,3 +67,30 @@ html body .shop-search input{background:transparent!important;color:#F6F3EA!impo
 html body .shop-search input::placeholder{color:#9A9588!important}
 html body .shop-search .i{color:#9A9588!important}
 html body section.sec-shop nav.shop-jump a{color:#E4E0D4!important;text-decoration:none!important;border:1.5px solid var(--calm-line)!important;box-shadow:none!important;background:transparent!important}
+
+/* ===== Créateur de portrait lumineux dans le premier écran ===== */
+html body:not(.zz1):not(.zz2) #litho{display:block!important}
+html body:not(.zz1):not(.zz2) #b-portraits{display:block!important}
+#b-portraits{height:0;overflow:hidden}
+.hero-lab{padding:6px 0 0}
+.hero-lab .lab-h{margin:0 0 6px;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.05}
+.hero-lab .lab-s{margin:0 0 16px;color:#E4E0D4;max-width:62ch;font-size:1rem;line-height:1.4}
+.hero-lab #litho{margin:0}
+.hero-lab .li-card{margin-bottom:0}
+/* premier écran des particuliers : plus court, le créateur prend la place de l'image */
+body:not([data-mode=pro]) .hero{min-height:0!important;padding-bottom:18px!important}
+/* deux favoris côte à côte */
+@media(min-width:900px){.feat-two{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* boutons du créateur lisibles */
+html body #litho .btn-y,html body #litho .btn-y *,html body #litho button[class*=pick],html body #litho label.btn-y{color:#16181B!important}
+html body #litho .li-q,html body #litho .li-q button,html body #litho .li-q span{color:#16181B!important}
+/* premier écran compact pour laisser la place au créateur */
+body:not([data-mode=pro]) .hero-text .actions .only-part{display:none!important}
+@media(min-width:900px){
+  body:not([data-mode=pro]) .hero-text{padding-top:calc(env(safe-area-inset-top,0px) + 104px)}
+  body:not([data-mode=pro]) .hero-text>div{max-width:none;gap:10px}
+  body:not([data-mode=pro]) .hero-text h1{font-size:clamp(2.2rem,3.6vw,3.2rem);max-width:none}
+  body:not([data-mode=pro]) .hero-slogan{font-size:1.15rem}
+}
+@media(min-width:900px){.hero-lab .li-card{grid-template-columns:minmax(0,.78fr) minmax(0,1fr)}}
+@media(min-width:900px){.hero-lab .lab-s{display:none}.hero-lab .lab-h{margin-bottom:14px}}
