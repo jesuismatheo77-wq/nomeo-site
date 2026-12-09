@@ -99,3 +99,8 @@ html body .sp .sp-s input:checked+span{background:#FFC61A!important;color:#16181
 html body .sp .sp-s input:checked+span b,html body .sp .sp-s input:checked+span small{color:#16181B!important}
 html body .sp-host input.sp-t,html body .sp-host input.sp-t2{color:#16181B!important}
 html body .sp-host input.sp-t::placeholder{color:#7A7C82!important;opacity:1}
+
+/* aperçu du portrait : tant qu'aucune photo n'est choisie, le balayage vertical fait défiler la page ;
+   une fois la photo chargée, le doigt sert à la recadrer (sauf sur la zone d'aperçu hors canvas) */
+html body .li-cv{touch-action:pan-y!important}
+html body .li-cv.li-photo{touch-action:none!important}

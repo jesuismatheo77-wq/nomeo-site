@@ -96,7 +96,7 @@
     src.width = Math.round(w * s); src.height = Math.round(h * s);
     sctx.fillStyle = "#F4F1EA"; sctx.fillRect(0, 0, src.width, src.height);
     sctx.drawImage(img, 0, 0, src.width, src.height);
-    st.img = true; st.sample = sample; st.zoom = 1; st.px = 0; st.py = 0; st.up = null; zoom.value = "1";
+    st.img = true; st.sample = sample; cv.classList.toggle("li-photo", !sample); st.zoom = 1; st.px = 0; st.py = 0; st.up = null; zoom.value = "1";
     zoomW.hidden = sample; hint.hidden = !sample;
     if (!sample) { var dir = src.height > src.width ? "v" : "h"; st.port = dir === "v"; gDir.querySelector('[value="' + dir + '"]').checked = true; }
     refresh();
