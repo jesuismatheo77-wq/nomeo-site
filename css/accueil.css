@@ -104,3 +104,9 @@ html body .sp-host input.sp-t::placeholder{color:#7A7C82!important;opacity:1}
    une fois la photo chargée, le doigt sert à la recadrer (sauf sur la zone d'aperçu hors canvas) */
 html body .li-cv{touch-action:pan-y!important}
 html body .li-cv.li-photo{touch-action:none!important}
+
+/* fenêtre de personnalisation : textes et icônes lisibles (clair sur clair corrigé) */
+html body .sp-host .sp-x,html body .sp-host .sp-x svg,html body .sp-host .sp-x use{color:#16181B!important}
+html body .sp-host .fig-hint,html body .sp-host .fig-hint svg,html body .sp-host .fig-hint use{color:#16181B!important}
+html body .sp-host select,html body .sp-host select option{color:#16181B!important}
+html body .sp-host .obj-fig{background:#0B0B0C!important}
