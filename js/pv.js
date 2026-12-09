@@ -5,4 +5,8 @@
 (function(){var h=document.documentElement;
 var d=new Date(),m=d.getMonth(),j=d.getDate();if(!(m===10||(m===11&&j<=10)))h.classList.add("no-noel");
 function carte(id){var n=0;(function w(){var c=document.querySelector('.sp[data-id="'+id+'"]');if(!c){if(n++<80)setTimeout(w,50);return}var k=[].slice.call(c.querySelectorAll("button")).filter(function(x){return/personnaliser/i.test(x.textContent)})[0];if(k)k.click()})()}
-document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("#pv-go,#va-go");if(c){e.stopImmediatePropagation();e.preventDefault();carte(c.id==="pv-go"?"prenom-volume":"vase")}},true)})();
+document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("#pv-go,#va-go,#lm-go");if(c){e.stopImmediatePropagation();e.preventDefault();carte(c.id==="pv-go"?"prenom-volume":c.id==="lm-go"?"lampe-moire":"vase")}},true)})();
+
+/* Lampe moirée : deux formes au choix (flamme par défaut, droite) ; la photo et l'aperçu 3D suivent le choix */
+function lmChoix(h){var r=h.querySelector('input[name="sz-lampe-moire"]:checked');if(!r)return;var id=r.value==="d"?"lampe-moire-d":"lampe-moire",f=h.querySelector(".obj-fig");if(!f||f.getAttribute("data-still")===id)return;var A=window.A77||{},had=!!f.querySelector("canvas");if(had&&A.studio&&A.studio.unmount)A.studio.unmount();f.setAttribute("data-still",id);var b=f.querySelector(".fig-btn");if(b)b.setAttribute("data-open",id);f.classList.remove("has-img");var im=f.querySelector("img.still");if(im&&im.parentNode)im.parentNode.removeChild(im);if(A.applyStills)A.applyStills(h);if(had&&A.studio&&A.studio.mount)setTimeout(function(){A.studio.mount(id,f)},60)}
+["click","change","input"].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target,l=t&&t.closest?t.closest(".sp-s"):null;if(!l)return;var h=l.closest(".sp-host,.sp");if(h&&h.querySelector('input[name="sz-lampe-moire"]'))setTimeout(function(){lmChoix(h)},40)},true)});

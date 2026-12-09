@@ -90,3 +90,12 @@ body:not([data-mode=pro]) .hero-text .actions .only-part{display:none!important}
 }
 @media(min-width:900px){.hero-lab .li-card{grid-template-columns:minmax(0,.78fr) minmax(0,1fr)}}
 @media(min-width:900px){.hero-lab .lab-s{display:none}.hero-lab .lab-h{margin-bottom:14px}}
+
+/* choix de la forme / taille (puces) : lisibles sur fond sombre */
+html body .sp .sp-s span{background:#23262B!important;color:#F6F3EA!important;box-shadow:inset 0 0 0 1.5px #3A3D44!important}
+html body .sp .sp-s b{color:#F6F3EA!important}
+html body .sp .sp-s small{color:#B9B5A8!important}
+html body .sp .sp-s input:checked+span{background:#FFC61A!important;color:#16181B!important;box-shadow:inset 0 0 0 2px #FFC61A!important}
+html body .sp .sp-s input:checked+span b,html body .sp .sp-s input:checked+span small{color:#16181B!important}
+html body .sp-host input.sp-t,html body .sp-host input.sp-t2{color:#16181B!important}
+html body .sp-host input.sp-t::placeholder{color:#7A7C82!important;opacity:1}
