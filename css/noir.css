@@ -617,5 +617,8 @@ html body dialog#cart .req,html body dialog#cart .ferr{color:#B3261E!important}
 html body dialog#cart .btn-line,html body dialog#cart .btn-line *{color:#F6F3EA!important}
 html body dialog#cart .btn-y,html body dialog#cart .btn-y *{color:#16181B!important}
 html body dialog#cart ::placeholder{color:#6B7078!important}
-html body dialog#cart input,html body dialog#cart textarea,html body dialog#cart select{color:#F6F3EA!important;caret-color:#FFC61A}
-html body dialog#cart ::placeholder{color:#9A9588!important}
+html body dialog#cart input,html body dialog#cart textarea,html body dialog#cart select{background:#FFFFFF!important;color:#16181B!important;border:1.5px solid #8A8F98!important;caret-color:#16181B}
+html body dialog#cart input:focus,html body dialog#cart textarea:focus{border-color:#16181B!important}
+html body dialog#cart ::placeholder{color:#6B7078!important}
+html body dialog#cart .cl .obj-fig{background:#FFC61A!important}
+html body dialog#cart .cl .obj-fig .ico{color:#16181B!important;opacity:1}
