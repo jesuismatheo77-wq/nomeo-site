@@ -1,0 +1,39 @@
+/* Accueil resserré : l'objet phare en haut, trois favoris, boutique complète repliée */
+/* objet phare du premier écran */
+.hero-fav{display:grid;gap:14px;justify-items:start}
+.hero-fav .hf-img{width:min(100%,430px);height:auto;border-radius:28px;border:2px solid #FFC61A;box-shadow:6px 6px 0 #FFC61A55;background:#1B1B1B}
+.hero-fav .hf-cap{margin:0;display:grid;gap:2px;color:#F6F3EA}
+.hero-fav .hf-cap b{font-size:1.15rem}
+.hero-fav .hf-cap span{color:#E4E0D4;font-size:.98rem}
+.hero-fav .hf-cta{margin:0;display:flex;flex-wrap:wrap;gap:10px}
+@media(min-width:900px){
+  .hero-fav{display:contents}
+  .hero-fav .hf-img{position:absolute;right:6vw;top:calc(env(safe-area-inset-top,0px) + 118px);width:min(38vw,500px)}
+  .hero-fav .hf-cap{max-width:34ch}
+  .hero-text .actions{order:9}
+}
+/* trois favoris */
+.fav-h{margin:0 0 14px;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.05}
+.feat-trio{grid-template-columns:minmax(0,1fr)}
+.feat-trio .pv-feat{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;padding:14px 14px 18px}
+.feat-trio .pv-feat img{aspect-ratio:4/3;width:100%;max-height:none;height:auto;object-fit:cover;border-radius:16px;background:#141414}
+.feat-trio .pv-txt h2{font-size:1.45rem}
+.feat-trio .pv-txt p{font-size:.98rem}
+.feat-trio .pv-price{margin:0 0 12px;font-weight:800;font-size:1.05rem;color:#FFC61A!important}
+.feat-trio .pv-txt .btn{width:100%;min-height:46px}
+@media(min-width:900px){.feat-trio{grid-template-columns:repeat(3,minmax(0,1fr))}.feat-trio .pv-feat{padding:16px 16px 22px}.feat-trio .pv-txt h2{font-size:1.5rem}}
+/* boutique complète repliée */
+.shop-more{margin:18px 0 6px;display:flex;justify-content:center}
+.shop-more .btn{min-width:min(100%,320px)}
+html:not(.shop-open) .shop-all{display:none}
+body.shop-filtering .shop-all{display:block}
+html.shop-open .shop-more{margin-bottom:22px}
+/* signature : les mascottes en bas de page */
+.sig-trio{display:block;width:min(70vw,340px);height:auto;margin:22px 0 0;pointer-events:none}
+/* bandeau de confiance */
+.trustbar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin:18px auto 0;padding:13px 20px;border-radius:999px;background:#1B1B1B;border:2px solid #FFC61A;color:#F6F3EA;font-size:.92rem;font-weight:600}
+.trustbar span{display:inline-flex;align-items:center;gap:8px}
+.trustbar .i{flex:none;width:16px;height:16px;color:#FFC61A}
+@media(max-width:640px){.trustbar{border-radius:22px;justify-content:flex-start;font-size:.88rem;gap:6px 18px;padding:12px 16px}}
+/* Noël masqué du 11 décembre au 31 octobre */
+html.no-noel #b-noel,html.no-noel #shop-grid,html.no-noel [data-f="noel"],html.no-noel #shop-jump a[href="#b-noel"],html.no-noel [data-sug="noel"]{display:none!important}
