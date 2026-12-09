@@ -608,3 +608,14 @@ html body .steps-h,html body .steps :is(h1,h2,h3){color:#FFFFFF!important}
 html body li.pz-z,html body li.pz-z :is(p,span,strong){color:#141414!important}
 html body #pro .steps-h,html body #pro.dark-band .steps-h,html body #atelier h2,html body #atelier .t-atelier,html body .sec-shop.dark-band .shop-trust,html body .sec-shop.dark-band .shop-none{color:#FFFFFF!important}
 html body .sec-shop.dark-band .shop-trust,html body .sec-shop.dark-band .shop-none{color:#E4E0D4!important}
+
+/* ---- Panier : fenêtre à fond clair, textes foncés (le thème noir les avait rendus blancs) ---- */
+html body dialog#cart,html body dialog#cart *{color:#16181B!important}
+html body dialog#cart small,html body dialog#cart .promo-note,html body dialog#cart .opt,html body dialog#cart .cart-empty,html body dialog#cart .cart-fine,html body dialog#cart .gift-h{color:#33363C!important}
+html body dialog#cart .gift-h b{color:#16181B!important}
+html body dialog#cart .req,html body dialog#cart .ferr{color:#B3261E!important}
+html body dialog#cart .btn-line,html body dialog#cart .btn-line *{color:#F6F3EA!important}
+html body dialog#cart .btn-y,html body dialog#cart .btn-y *{color:#16181B!important}
+html body dialog#cart ::placeholder{color:#6B7078!important}
+html body dialog#cart input,html body dialog#cart textarea,html body dialog#cart select{color:#F6F3EA!important;caret-color:#FFC61A}
+html body dialog#cart ::placeholder{color:#9A9588!important}
