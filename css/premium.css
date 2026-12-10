@@ -1,0 +1,32 @@
+/* ===== Noméo, style premium : une seule échelle typographique, plus d'air, moins de bruit =====
+   Le jaune reste réservé aux boutons d'action et aux états actifs. */
+:root{--pm-line:rgba(255,255,255,.09);--pm-text:rgba(246,243,234,.76);--pm-ink:#F6F3EA}
+
+/* --- Titres : une échelle unique (h1 > h2 > sous-titre > titre de carte) --- */
+html body main h1{font-size:clamp(40px,6.2vw,68px)!important;line-height:1.03!important;letter-spacing:-.028em!important;font-weight:800!important;text-wrap:balance}
+html body main h2{font-size:clamp(28px,4.2vw,42px)!important;line-height:1.1!important;letter-spacing:-.022em!important;font-weight:800!important;text-wrap:balance}
+html body main #pv-feat h2{font-size:clamp(20px,2.4vw,24px)!important;line-height:1.15!important;letter-spacing:-.012em!important;font-weight:750!important}
+html body main h3.shop-sub{font-size:clamp(22px,3vw,28px)!important;line-height:1.15!important;letter-spacing:-.015em!important;font-weight:750!important;text-wrap:balance}
+html body main .shop-grid h3,html body main .shop-grid2 h3,html body main .shop-grid3 h3,html body main .shop-packs h3{font-size:17px!important;line-height:1.25!important;letter-spacing:-.01em!important;font-weight:700!important}
+html body main .steps h3,html body main .steps-list h3{font-size:18px!important;line-height:1.25!important;font-weight:700!important}
+
+/* --- Texte courant : même couleur douce, même interligne, lignes courtes --- */
+html body main p:not([class]){color:var(--pm-text)!important;line-height:1.65!important;text-wrap:pretty}
+html body main :is(.sec,.band,.steps)>.wrap>p:not([class]),html body main .who p:not([class]){max-width:62ch}
+
+/* --- Plus d'air entre les sections --- */
+html body main section.sec:not(.hero){padding-top:clamp(56px,8vw,104px)!important;padding-bottom:clamp(56px,8vw,104px)!important}
+html body main section#boutique{padding-top:clamp(48px,7vw,88px)!important;padding-bottom:clamp(48px,7vw,88px)!important}
+html body main section#comment{margin-top:0!important;padding-top:clamp(48px,7vw,88px)!important;padding-bottom:clamp(56px,8vw,104px)!important}
+html body main .shop-sub{margin-top:clamp(40px,6vw,72px)!important}
+
+/* --- Moins de contours et plus d'ombres dures : un filet fin, c'est tout --- */
+html body details.qa,html body .steps li,html body .steps-list li{box-shadow:none!important;border:1px solid var(--pm-line)!important}
+html body details.qa{border-radius:16px!important;background:rgba(255,255,255,.03)!important}
+html body .obj-fig.has-img{box-shadow:none!important}
+html body main details.qa summary{font-weight:650!important}
+
+/* --- Liens : neutres et soulignés, jaune au survol (le jaune reste pour les actions) --- */
+html body footer a:not(.btn):not([class*=btn]),html body main .about-contact a:not(.btn):not([class*=btn]){color:var(--pm-ink)!important;text-decoration-color:rgba(246,243,234,.38)!important}
+html body footer a:not(.btn):not([class*=btn]):hover,html body main .about-contact a:not(.btn):not([class*=btn]):hover{color:#FFC61A!important;text-decoration-color:#FFC61A!important}
+html body main #shop-all{margin-top:clamp(56px,8vw,96px)!important}
