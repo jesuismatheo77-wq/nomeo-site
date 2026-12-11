@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="css/recherche.css?v=7">
 <link rel="stylesheet" href="css/accueil.css?v=8">
 <link rel="stylesheet" href="css/premium.css?v=2">
+<link rel="stylesheet" href="css/figurine.css?v=1">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -305,7 +306,7 @@
 <section class="sec sec-shop dark-band only-part" id="boutique" aria-labelledby="t-shop">
     <div class="wrap">
     <h2 class="fav-h" id="t-fav">Les favoris</h2>
-    <div class="feat-duo feat-trio" id="pv-feat">
+    <div class="feat-duo feat-trio feat-quad" id="pv-feat">
       <div class="pv-feat">
         <img src="img/feat-lampe.webp?v=2" alt="Lampe flamme allumée dans le noir, un abat-jour à lamelles torsadées, avec un prénom sur le socle" width="1000" height="750" loading="lazy" decoding="async">
         <div class="pv-txt">
@@ -313,6 +314,15 @@
           <p>Un abat-jour à lamelles qui tourne à la main, le motif bouge comme une vague. Flamme ou droite, avec un prénom sur le socle ou rien.</p>
           <p class="pv-price">À partir de 29,99&nbsp;€</p>
           <button type="button" class="btn btn-y" id="lm-go">Choisir ma lampe</button>
+        </div>
+      </div>
+      <div class="pv-feat">
+        <img src="img/feat-figurine.webp" alt="Figurine à grosse tête, pull rayé rouge et blanc, avec une manette à la main" width="1000" height="750" loading="lazy" decoding="async">
+        <div class="pv-txt">
+          <h2>Figurine à ton image</h2>
+          <p>Une grosse tête, des yeux ronds : choisis la peau, les cheveux, la tenue et l’accessoire, et fais-la tourner en 3D avant de commander.</p>
+          <p class="pv-price">À partir de 24,99&nbsp;€</p>
+          <button type="button" class="btn btn-y" data-figurine>Créer ma figurine</button>
         </div>
       </div>
       <div class="pv-feat">
@@ -1292,6 +1302,7 @@
 <script type="text/late" data-src="js/fonts.js?v=c8eb5816"></script>
 <script type="text/late" data-src="js/stage.js?v=audit2"></script>
 <script type="text/late" data-src="js/creator.js?v=8c48e43f"></script>
+<script type="text/late" data-src="js/figurine.js?v=1"></script>
 <script type="text/late" data-src="js/teaser.js?v=841e8f51"></script>
 <script type="text/late" data-src="js/deco.js?v=4ed18bf2"></script>
 <script>(function(){var a=[].slice.call(document.querySelectorAll('script[type="text/late"]'));function o(){a.forEach(function(n){var t=document.createElement("script"),c=n.getAttribute("data-src");c?(t.async=!1,t.src=c):t.text=n.textContent,document.body.appendChild(t)})}function e(){requestAnimationFrame(function(){setTimeout(o,40)})}document.readyState!=="loading"?e():document.addEventListener("DOMContentLoaded",e)})();</script>

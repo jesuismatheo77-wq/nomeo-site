@@ -1,0 +1,29 @@
+/* Outil « Crée ta figurine » : fenêtre plein écran, aperçu 3D à gauche (en haut sur téléphone), choix des pièces à droite. */
+.fg{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#141518;color:#F3F1EA;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fg[hidden]{display:none}
+.fg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(255,255,255,.1)}
+.fg-bar strong{font-size:1.15rem;letter-spacing:.01em}
+.fg-x{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:transparent;color:#F3F1EA;font:inherit;font-size:1.2rem;cursor:pointer}
+.fg-body{flex:1;min-height:0;display:grid;grid-template-rows:minmax(220px,40vh) minmax(0,1fr);overflow:hidden}
+.fg-view{position:relative;background:radial-gradient(ellipse at 50% 38%,#2b2d33 0,#16171b 72%);min-height:0}
+.fg-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.fg-hint{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:.85rem;color:rgba(243,241,234,.62);pointer-events:none}
+.fg-fail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#F3F1EA}
+.fg-opts{overflow:auto;-webkit-overflow-scrolling:touch;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:18px}
+.fg-g{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fg-g[hidden]{display:none}
+.fg-g h3{margin:0;font-size:.95rem;font-weight:700;color:#F3F1EA}
+.fg-row{display:flex;flex-wrap:wrap;gap:8px}
+.fg-chip{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:transparent;color:#F3F1EA;font:inherit;font-size:.95rem;cursor:pointer}
+.fg-chip[aria-pressed="true"]{background:#FFC61A;border-color:#FFC61A;color:#16181B;font-weight:700}
+.fg-sw{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.28);padding:0;cursor:pointer;position:relative}
+.fg-sw[aria-pressed="true"]{outline:3px solid #FFC61A;outline-offset:2px;border-color:#141518}
+.fg-foot{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid rgba(255,255,255,.1);background:#141518}
+.fg-prix{display:inline;font-size:1.3rem;font-weight:800}
+.fg-note{display:inline;font-size:.88rem;color:rgba(243,241,234,.7)}
+.fg-add{min-height:48px;padding:0 22px;border:0;border-radius:12px;background:#FFC61A;color:#16181B;font:inherit;font-weight:800;cursor:pointer}
+.fg-add:focus-visible,.fg-chip:focus-visible,.fg-sw:focus-visible,.fg-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(min-width:860px){.fg-foot{flex-direction:row;align-items:center;justify-content:space-between}.fg-body{grid-template-rows:none;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr)}.fg-opts{border-left:1px solid rgba(255,255,255,.1)}}
+@media(prefers-reduced-motion:reduce){.fg-view canvas{cursor:default}}
+.feat-quad{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.feat-quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
