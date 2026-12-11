@@ -2,26 +2,25 @@
    Ajoute la figurine au panier comme une création sur mesure (window.A77.addCustom) : le prix est confirmé avant impression. */
 (function () {
   "use strict";
-  var PARTS_URL = "js/figurine-parts.json?v=1", KEY = "nomeo-figurine-v1";
+  var PARTS_URL = "js/figurine-parts.json?v=2", KEY = "nomeo-figurine-v2";
   var PRIX = [24.99, 22.99, 21.49, 19.99, 18.99];                                  // 1, 10, 25, 50, 100 pièces
   var COL = { rouge: ["Rouge", "#C2272D"], blanc: ["Blanc", "#F2F0EA"], jaune: ["Jaune", "#F4C20D"], noir: ["Noir", "#1E2024"], vert: ["Vert", "#1B8F4B"],
               bleu: ["Bleu", "#1F5FBF"], orange: ["Orange", "#F07A1A"], gris: ["Gris", "#8B9097"], brun: ["Brun", "#4A2C1A"] };
   var PEAU = { "peau-ivoire": ["Ivoire", "#EDCDB1"], "peau-sable": ["Sable", "#D6A57C"], "peau-caramel": ["Caramel", "#AE7347"], "peau-brun": ["Brun foncé", "#5C3420"] };
   var HAIR = ["noir", "brun", "jaune", "orange", "rouge", "blanc", "gris"], ALL = ["rouge", "blanc", "jaune", "noir", "vert", "bleu", "orange", "gris", "brun"];
-  var DEF = { peau: "peau-sable", yeux: "ronds", bouche: "sourire", cheveux: "courts", cheveux_c: "brun", haut: "raye", haut_c: "rouge", haut_c2: "blanc", bas: "bleu", chaussures: "noir", acc: "", acc_c: "noir" };
+  var DEF = { peau: "peau-sable", yeux: "ronds", bouche: "aucune", cheveux: "courts", cheveux_c: "brun", haut: "raye", haut_c: "rouge", haut_c2: "blanc", bas_type: "long", bas: "bleu", chaussures: "noir" };
   var GROUPS = [
     { k: "peau", t: "Peau", sw: PEAU },
     { k: "yeux", t: "Yeux", ch: [["ronds", "Ronds"], ["contents", "Contents"], ["lunettes", "Lunettes"]] },
-    { k: "bouche", t: "Bouche", ch: [["sourire", "Sourire"], ["ouvert", "Ouverte"], ["neutre", "Neutre"]] },
-    { k: "cheveux", t: "Cheveux ou chapeau", ch: [["aucun", "Aucun"], ["courts", "Cheveux courts"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]] },
+    { k: "bouche", t: "Bouche", ch: [["aucune", "Aucune"], ["sourire", "Sourire"], ["ouvert", "Ouverte"]] },
+    { k: "cheveux", t: "Cheveux ou chapeau", ch: [["aucun", "Aucun"], ["courts", "Courts"], ["pics", "En pics"], ["chignon", "Chignon"], ["queue", "Queue de cheval"], ["afro", "Afro"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]] },
     { k: "cheveux_c", t: "Couleur des cheveux", sw: HAIR, si: function (s) { return s.cheveux !== "aucun"; } },
     { k: "haut", t: "Haut", ch: [["uni", "Uni"], ["raye", "Rayé"]] },
     { k: "haut_c", t: "Couleur du haut", sw: ALL },
     { k: "haut_c2", t: "Couleur des rayures", sw: ALL, si: function (s) { return s.haut === "raye"; } },
-    { k: "bas", t: "Pantalon", sw: ALL },
-    { k: "chaussures", t: "Chaussures", sw: ALL },
-    { k: "acc", t: "Accessoire", ch: [["", "Aucun"], ["ballon", "Ballon"], ["manette", "Manette"], ["tasse", "Tasse"]] },
-    { k: "acc_c", t: "Couleur de l’accessoire", sw: ALL, si: function (s) { return !!s.acc; } }
+    { k: "bas_type", t: "Bas", ch: [["long", "Pantalon"], ["short", "Short"]] },
+    { k: "bas", t: "Couleur du bas", sw: ALL },
+    { k: "chaussures", t: "Chaussures", sw: ALL }
   ];
   var scn, st = load(), root, canvas, three = null, parts = null, mats = {}, meshes = {}, pivot, ren, cam, raf = 0, auto = true, drag = null, lastFocus = null;
 
@@ -40,12 +39,11 @@
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
   function resume() {
-    var o = { "ronds": "yeux ronds", "contents": "yeux contents", "lunettes": "lunettes" }, b = { "sourire": "sourire", "ouvert": "bouche ouverte", "neutre": "bouche neutre" };
+    var o = { "ronds": "yeux ronds", "contents": "yeux contents", "lunettes": "lunettes" }, b = { "aucune": "sans bouche", "sourire": "sourire", "ouvert": "bouche ouverte" };
     var p = ["peau " + nom(st.peau).toLowerCase(), o[st.yeux], b[st.bouche]];
-    if (st.cheveux !== "aucun") p.push({ courts: "cheveux courts", casquette: "casquette", bonnet: "bonnet" }[st.cheveux] + " " + nom(st.cheveux_c).toLowerCase());
+    if (st.cheveux !== "aucun") p.push({ courts: "cheveux courts", pics: "cheveux en pics", chignon: "chignon", queue: "queue de cheval", afro: "afro", casquette: "casquette", bonnet: "bonnet" }[st.cheveux] + " " + nom(st.cheveux_c).toLowerCase());
     p.push("haut " + (st.haut === "raye" ? "rayé " + nom(st.haut_c).toLowerCase() + " et " + nom(st.haut_c2).toLowerCase() : nom(st.haut_c).toLowerCase()));
-    p.push("pantalon " + nom(st.bas).toLowerCase(), "chaussures " + nom(st.chaussures).toLowerCase());
-    if (st.acc) p.push(st.acc + " " + nom(st.acc_c).toLowerCase());
+    p.push((st.bas_type === "short" ? "short " : "pantalon ") + nom(st.bas).toLowerCase(), "chaussures " + nom(st.chaussures).toLowerCase(), "mains vides");
     return "Figurine grosse tête : " + p.join(", ");
   }
 
@@ -110,11 +108,11 @@
   function mat(c, over) { var m = new three.MeshStandardMaterial({ color: c, roughness: .55, metalness: 0 }); if (over) { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; } return m; }
   function initScene() {
     ren = new three.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    var sc = new three.Scene(); cam = new three.PerspectiveCamera(28, 1, 10, 1500); cam.position.set(0, 50, 285); cam.lookAt(0, 43, 0);
+    var sc = new three.Scene(); cam = new three.PerspectiveCamera(28, 1, 10, 1500); cam.position.set(0, 58, 300); cam.lookAt(0, 53, 0);
     sc.add(new three.HemisphereLight(0xffffff, 0x555560, .7)); var d1 = new three.DirectionalLight(0xffffff, .65); d1.position.set(120, 200, 260); sc.add(d1);
     var d2 = new three.DirectionalLight(0xffe2b8, .35); d2.position.set(-200, 80, -120); sc.add(d2);
     pivot = new three.Group(); var model = new three.Group(); model.rotation.x = -Math.PI / 2; pivot.add(model); sc.add(pivot);
-    Object.keys(parts.p).forEach(function (k) { var m = new three.Mesh(geo(parts.p[k]), mat(0xffffff, /^(yeux|bouche|rayures)/.test(k))); m.name = k; meshes[k] = m; model.add(m); });
+    Object.keys(parts.p).forEach(function (k) { var m = new three.Mesh(geo(parts.p[k]), mat(0xffffff, /^(yeux|bouche|rayures|reflets|ceinture)/.test(k))); m.name = k; meshes[k] = m; model.add(m); });
     pivot.rotation.y = -.5; scn = sc; fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(canvas.parentNode); window.addEventListener("resize", fit);
     canvas.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, r: pivot.rotation.y, id: e.pointerId }; auto = false; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
@@ -127,12 +125,13 @@
   function majScene() {
     if (!ren) return; var M = meshes;
     function set(n, c, vis) { if (M[n]) { M[n].material.color.copy(c); M[n].visible = vis !== false; } }
+    var court = st.bas_type === "short";
     set("tete", col(st.peau)); set("main-d", col(st.peau)); set("main-g", col(st.peau)); set("manche-d", col(st.haut_c)); set("manche-g", col(st.haut_c));
-    set("chaussures", col(st.chaussures)); set("pantalon", col(st.bas)); set("haut", col(st.haut_c)); set("rayures", col(st.haut_c2), st.haut === "raye");
-    ["ronds", "contents", "lunettes"].forEach(function (y) { set("yeux-" + y, col("noir"), st.yeux === y); });
-    ["sourire", "ouvert", "neutre"].forEach(function (b) { set("bouche-" + b, col("noir"), st.bouche === b); });
-    ["courts", "casquette", "bonnet"].forEach(function (c) { set("cheveux-" + c, col(st.cheveux_c), st.cheveux === c); });
-    ["ballon", "manette", "tasse"].forEach(function (a) { set("acc-" + a, col(st.acc_c), st.acc === a); });
+    set("chaussures", col(st.chaussures)); set("semelle", col("blanc")); set("pantalon", col(st.bas), !court); set("short", col(st.bas), court); set("jambes", col(st.peau), court);
+    set("haut", col(st.haut_c)); set("rayures", col(st.haut_c2), st.haut === "raye"); set("ceinture", col("noir"), false);
+    ["ronds", "contents", "lunettes"].forEach(function (y) { set("yeux-" + y, col("noir"), st.yeux === y); set("reflets-" + y, col("blanc"), st.yeux === y); });
+    ["sourire", "ouvert"].forEach(function (b) { set("bouche-" + b, col("noir"), st.bouche === b); });
+    ["courts", "pics", "chignon", "queue", "afro", "casquette", "bonnet"].forEach(function (c) { set("cheveux-" + c, col(st.cheveux_c), st.cheveux === c); });
   }
   function tick() { raf = requestAnimationFrame(tick); if (auto && !drag && !matchMedia("(prefers-reduced-motion: reduce)").matches) pivot.rotation.y += .006; ren.render(scn, cam); }
 
