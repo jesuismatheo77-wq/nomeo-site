@@ -1,0 +1,107 @@
+/* Noméo · style « calme » : fond noir chaud, texte crème, peu d'éléments, beaucoup d'air.
+   Le jaune ne reste que sur ce qui fait avancer l'achat (ajouter au panier, payer, envoyer). Chargé en dernier, il surcharge les feuilles précédentes. */
+:root{--cm-bg:#0E0D0C;--cm-bg2:#151412;--cm-ink:#EFE9DB;--cm-soft:#B9B1A0;--cm-mute:#8B8374;--cm-line:rgba(239,233,219,.14);--cm-line2:rgba(239,233,219,.28);--cm-y:#FFC61A}
+html body{background:var(--cm-bg)!important;color:var(--cm-ink)!important;-webkit-font-smoothing:antialiased}
+html body p,html body li{color:var(--cm-soft)}
+html body h1,html body h2,html body h3{color:var(--cm-ink)!important;font-family:"Schibsted Grotesk",system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.025em;text-wrap:balance}
+html body h1{font-size:clamp(2.5rem,7vw,5.2rem)!important;line-height:1.02!important}
+html body h2{font-size:clamp(1.7rem,3.6vw,2.6rem)!important;line-height:1.1!important}
+html body h3{font-size:1.15rem!important;font-weight:600!important;letter-spacing:-.01em}
+
+/* ---- en-tête : une fine barre, sans bulle ---- */
+html body .top.glass,html body header.top{background:rgba(14,13,12,.72)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:0!important;border-bottom:1px solid var(--cm-line)!important;border-radius:0!important;box-shadow:none!important}
+html body .nav a:not(.btn),html body .nav .modeswitch a{color:var(--cm-soft)!important;background:transparent!important;font-weight:500;border-radius:0!important;box-shadow:none!important}
+html body .nav a:not(.btn):hover{color:var(--cm-ink)!important}
+html body .modeswitch{background:transparent!important;border:0!important;box-shadow:none!important;gap:6px}
+html body .modeswitch a[aria-pressed="true"]{color:var(--cm-ink)!important;background:transparent!important;box-shadow:inset 0 -2px 0 var(--cm-y)!important}
+html body .cart-btn,html body .top .btn-y{background:transparent!important;color:var(--cm-ink)!important;border:1px solid var(--cm-line2)!important;box-shadow:none!important}
+html body .cart-btn:hover,html body .top .btn-y:hover{border-color:var(--cm-y)!important}
+html body .cart-btn .badge,html body .top .badge{background:var(--cm-y)!important;color:#1C1704!important}
+html body .menu-btn{background:transparent!important;border:1px solid var(--cm-line2)!important;color:var(--cm-ink)!important}
+
+/* ---- boutons : le crème contourné par défaut, le jaune pour acheter ---- */
+html body .btn-glass,html body .pv-feat .btn,html body .sp .btn,html body .pack .btn,html body .pkc .btn,html body .shop-all .btn-y:not(.sp-add),html body .cr-teaser .btn{background:transparent!important;color:var(--cm-ink)!important;border:1px solid var(--cm-line2)!important;box-shadow:none!important;font-weight:600}
+html body .btn-glass:hover,html body .pv-feat .btn:hover,html body .sp .btn:hover,html body .pack .btn:hover,html body .pkc .btn:hover{border-color:var(--cm-y)!important;color:var(--cm-y)!important}
+html body .sp-add,html body .sp-add.btn-y,html body #maker .btn-y,html body .cart .btn-y,html body .send .btn-y,html body .quote .btn-y{background:var(--cm-y)!important;color:#1C1704!important;border-color:var(--cm-y)!important}
+
+/* ---- sections : de l'air, pas de boîtes ---- */
+html body .sec,html body .band{padding-block:clamp(64px,10vw,128px)!important;background:transparent!important}
+html body .dark-band{background:transparent!important}
+html body .hero-text{padding-top:clamp(28px,6vw,72px)}
+html body .hero-slogan,html body .lead{color:var(--cm-soft)!important;font-size:clamp(1.05rem,2vw,1.3rem);max-width:34em}
+html body .fav-h,html body .shop-head h2{margin-bottom:clamp(24px,4vw,48px)!important}
+html body .trustbar{border:0!important;background:transparent!important;box-shadow:none!important;gap:8px 28px;color:var(--cm-mute)!important}
+html body .trustbar span{color:var(--cm-mute)!important;font-size:.9rem}
+html body .trustbar svg{color:var(--cm-y)!important;opacity:.9}
+
+/* ---- favoris : photo, titre, une phrase ---- */
+html body .feat-duo{gap:clamp(40px,6vw,80px) clamp(24px,4vw,56px)!important}
+html body .pv-feat{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;gap:18px!important}
+html body .pv-feat img{border-radius:10px!important;background:#171614!important}
+html body .pv-feat h2{font-size:clamp(1.5rem,2.6vw,2rem)!important}
+html body .pv-feat p{color:var(--cm-soft)!important;line-height:1.6}
+html body .pv-price{color:var(--cm-ink)!important;font-weight:500!important;font-size:.95rem}
+html body .pv-feat .btn{align-self:start;width:auto!important;min-width:0;padding-inline:26px}
+
+/* ---- boutique : une grille de photos et de noms ---- */
+html body .shop-head p,html body .shop-trust{color:var(--cm-mute)!important}
+html body .shop-trust{display:none}
+html body .shop-search input{background:transparent!important;border:0!important;border-bottom:1px solid var(--cm-line2)!important;border-radius:0!important;color:var(--cm-ink)!important}
+html body .shop-filters button{background:transparent!important;border:0!important;border-radius:0!important;color:var(--cm-mute)!important;font-weight:500;padding-inline:4px;margin-right:14px;box-shadow:none!important}
+html body .shop-filters button[aria-pressed="true"]{color:var(--cm-ink)!important;box-shadow:inset 0 -2px 0 var(--cm-y)!important}
+html body .shop-grid{gap:clamp(28px,4vw,48px) clamp(16px,2.4vw,32px)!important}
+html body .sp{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+html body .sp .obj-fig{border-radius:10px!important;overflow:hidden}
+html body .sp h3{font-size:1rem!important;font-weight:500!important;margin-top:12px}
+html body .sp .sp-p{color:var(--cm-mute)!important;font-weight:400!important;font-size:.92rem}
+html body .sp > .btn:not(.sp-add){margin-top:6px;min-height:40px;font-size:.9rem}
+html body .cat-ban{display:none}
+
+/* ---- packs, à propos, questions, pied de page ---- */
+html body .pack,html body .pkc{background:transparent!important;border:1px solid var(--cm-line)!important;border-radius:12px!important;box-shadow:none!important}
+html body .qa{border:0!important;border-bottom:1px solid var(--cm-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html body .qa summary{color:var(--cm-ink)!important;font-weight:500}
+html body .about .big{font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--cm-ink)!important;font-weight:500;line-height:1.3}
+html body .foot{background:transparent!important;border-top:1px solid var(--cm-line)}
+html body .foot a{color:var(--cm-soft)!important}
+html body .foot a:hover{color:var(--cm-ink)!important}
+html body a:not(.btn){text-decoration-color:var(--cm-line2)}
+html body ::selection{background:var(--cm-y);color:#1C1704}
+@media(prefers-reduced-motion:reduce){html body *{scroll-behavior:auto!important}}
+
+/* ---- corrections après essai ---- */
+html body .top .cart-btn,html body .top .cart-btn *{color:var(--cm-ink)!important}
+html body .top .cart-btn .badge{color:#1C1704!important}
+html body header.top::before,html body header.top::after,html body .top.glass::before,html body .top.glass::after{display:none!important}
+html body .shop-filters button[aria-pressed="true"]{background:transparent!important}
+html body .shop-jump{display:none!important}
+html body .li-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body .li-light{background:rgba(14,13,12,.7)!important;color:var(--cm-ink)!important;border:1px solid var(--cm-line2)!important}
+html body .li-fig{border-radius:10px!important}
+html body .li-sum,html body .li-sum b{color:var(--cm-ink)!important}
+html body .li .btn:not(.li-pick):not(.li-add){background:transparent!important;color:var(--cm-ink)!important;border:1px solid var(--cm-line2)!important}
+html body .li .stepper{background:transparent!important;border:1px solid var(--cm-line2)!important}
+html body .modefix{background:transparent!important;border:0!important;box-shadow:none!important}
+html body .modefix a,html body .modeswitch a{color:var(--cm-soft)!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+html body .modefix a[aria-pressed="true"],html body .modeswitch a[aria-pressed="true"]{color:var(--cm-ink)!important;background:transparent!important;box-shadow:inset 0 -2px 0 var(--cm-y)!important}
+html body .li .btn-glass,html body #litho .btn-glass,html body .li-card .btn:not(.li-pick){border-color:var(--cm-line2)!important}
+@media(max-width:899px){html body .hero-text{padding-top:clamp(64px,18vw,96px)}}
+html body .modefix{background:rgba(14,13,12,.92)!important;border:1px solid var(--cm-line2)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media(max-width:899px){html body .hero-text{padding-top:clamp(112px,30vw,132px)}}
+
+/* ---- mode professionnel : « Comment ça se passe » (les cartes étaient écrasées) ---- */
+html body .steps-list{display:grid!important;grid-template-columns:minmax(0,1fr);gap:40px!important;list-style:none;padding:0!important;margin:0;overflow:visible!important}
+@media(min-width:760px){html body .steps-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body .steps-list > li{display:flex!important;flex-direction:column;align-items:flex-start;gap:14px;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0;width:auto!important;max-width:none!important}
+html body .steps-list .st-img{order:-1;width:auto!important;max-width:100%;height:150px!important;object-fit:contain;position:static!important}
+html body .steps-list > li > b{position:static!important;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--cm-line2)!important;border-radius:50%;background:transparent!important;color:var(--cm-ink)!important;font-weight:500;font-size:.9rem}
+html body .steps-list > li > div{min-width:0}
+html body .steps-list h3{margin:0 0 6px}
+html body .top .btn,html body .top .btn *{color:var(--cm-ink)!important}
+html body .top .btn .badge{color:#1C1704!important}
+html body .steps-list{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+html body .mt-row,html body .mt-open{background:transparent!important;border:1px solid var(--cm-line)!important;box-shadow:none!important;border-radius:12px!important}
+html body .mt-open:hover{border-color:var(--cm-line2)!important}
+html body .mt-ic{background:transparent!important}
+html body details.qa,html body .faq .qa{background:transparent!important;border:0!important;border-bottom:1px solid var(--cm-line)!important;border-radius:0!important;box-shadow:none!important}
+html body footer.foot,html body footer.foot.dark-band{background:transparent!important;border-radius:0!important;border:0!important;border-top:1px solid var(--cm-line)!important;box-shadow:none!important}
