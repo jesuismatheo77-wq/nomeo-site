@@ -1,0 +1,32 @@
+/* Outil « Porte-clés pays » : fenêtre plein écran, aperçu en haut (à gauche sur ordinateur), recherche et liste des pays à côté. */
+.py{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#141518;color:#F3F1EA;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.py[hidden]{display:none}
+.py-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(255,255,255,.12)}
+.py-bar strong{font-size:1.15rem}
+.py-x{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:transparent;color:#F3F1EA;font:inherit;font-size:1.2rem;cursor:pointer}
+.py-body{flex:1;min-height:0;display:grid;grid-template-rows:minmax(190px,34vh) minmax(0,1fr);overflow:hidden}
+.py-view{position:relative;display:flex;flex-direction:column;min-height:0;background:radial-gradient(ellipse at 50% 38%,#ece7dc 0,#cdc7ba 80%);color:#23252a}
+.py-stage{flex:1;min-height:0;padding:14px;display:grid;place-items:center}
+.py-big{max-width:100%;max-height:100%;width:100%;height:100%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.py-info{margin:0;padding:0 16px 10px;text-align:center;font-size:.9rem;color:#33353b}
+.py-fail{margin:0;text-align:center;padding:24px}
+.py-side{display:flex;flex-direction:column;gap:8px;min-height:0;padding:12px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.py-lab{font-size:.95rem;font-weight:700}
+.py-q{min-height:48px;padding:0 14px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:#1d1f24;color:#F3F1EA;font:inherit;font-size:16px;width:100%;box-sizing:border-box}
+.py-q:focus-visible{outline:3px solid #FFC61A;outline-offset:1px}
+.py-cnt{margin:0;font-size:.85rem;color:rgba(243,241,234,.62)}
+.py-list{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;align-content:start;padding:2px 0 16px}
+.py-it{overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:transparent;color:#F3F1EA;font:inherit;cursor:pointer;min-width:0;min-height:44px}
+.py-it[aria-pressed="true"]{border-color:#FFC61A;background:rgba(255,198,26,.12)}
+.py-it:focus-visible,.py-add:focus-visible,.py-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.py-th{display:block;width:100%;height:58px;flex:0 0 58px;overflow:hidden}
+.py svg{overflow:hidden}
+.py-mini{width:100%;height:58px;display:block}
+.py-nm{font-size:.8rem;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.py-foot{display:flex;flex-direction:column;gap:10px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid rgba(255,255,255,.12);background:#141518}
+.py-prix{display:inline;font-size:1.3rem;font-weight:800;margin-right:8px}
+.py-note{display:inline;font-size:.88rem;color:rgba(243,241,234,.7)}
+.py-add{min-height:48px;padding:0 22px;border:0;border-radius:12px;background:#FFC61A;color:#16181B;font:inherit;font-weight:800;cursor:pointer}
+@media(min-width:860px){.py-foot{flex-direction:row;align-items:center;justify-content:space-between}.py-body{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(380px,.9fr)}.py-stage{padding:28px}.py-side{padding-top:16px}}
+.py .py-info{color:#33353b!important}
+.py .py-it{height:auto;max-height:none;min-height:96px}
