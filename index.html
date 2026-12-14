@@ -31,9 +31,9 @@
 <link rel="stylesheet" href="css/recherche.css?v=7">
 <link rel="stylesheet" href="css/accueil.css?v=8">
 <link rel="stylesheet" href="css/premium.css?v=2">
-<link rel="stylesheet" href="css/figurine.css?v=2">
 <link rel="stylesheet" href="css/pays.css?v=5">
 <link rel="stylesheet" href="css/calme.css?v=11">
+<link rel="stylesheet" href="css/tete.css?v=1">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -124,6 +124,25 @@
 
 <a class="skip" href="#haut">Aller au contenu</a>
 <main id="haut" tabindex="-1">
+  <section class="tete-sec only-part" id="tete" aria-labelledby="t-tete">
+    <div class="wrap th-grid">
+      <div class="th-head">
+        <h2 class="th-title" id="t-tete">Ta tête, en porte-clés.</h2>
+        <p class="th-lead">Choisis le style, la coiffure et les couleurs, et fais-la tourner en 3D. Imprimée en 3D et assemblée à la main, dès une seule pièce.</p>
+      </div>
+      <div class="th-view" id="th-view">
+        <img class="th-poster" src="img/tete-poster.webp" alt="Deux porte-clés tête personnalisables, l’un lisse avec un chignon et un nœud rose, l’autre à facettes avec des cheveux jaunes et des lunettes de soleil" width="1200" height="1200" fetchpriority="high" decoding="async">
+        <canvas id="th-canvas" hidden aria-label="Aperçu 3D de ton porte-clés tête, à faire tourner"></canvas>
+        <p class="th-hint">Fais-la tourner avec le doigt ou la souris</p>
+      </div>
+      <div class="th-opts" id="th-opts"></div>
+      <div class="th-buy">
+        <p class="th-prix" id="th-prix">14,99&nbsp;€</p>
+        <button type="button" class="th-add" id="th-add">Ajouter à ma commande</button>
+        <p class="th-note" id="th-note" aria-live="polite">Prix confirmé avant l’impression.</p>
+      </div>
+    </div>
+  </section>
   <section class="hero" id="essayer" aria-labelledby="titre">
     <div class="scene" id="view" data-state="idle">
       <svg class="fallback" viewBox="0 0 400 265" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
@@ -319,12 +338,12 @@
         </div>
       </div>
       <div class="pv-feat">
-        <img src="img/feat-figurine.webp" alt="Figurine à grosse tête, pull rayé rouge et blanc, pantalon bleu" width="1000" height="750" loading="lazy" decoding="async">
+        <img src="img/tete-hero.webp" alt="Deux porte-clés tête personnalisables, l’un lisse avec un chignon et un nœud rose, l’autre à facettes avec des cheveux jaunes et des lunettes de soleil" width="1200" height="900" loading="lazy" decoding="async">
         <div class="pv-txt">
-          <h2>Figurine à ton image</h2>
-          <p>Une grosse tête, des yeux ronds : choisis la peau, les cheveux, la tenue et les couleurs, et fais-la tourner en 3D avant de commander.</p>
-          <p class="pv-price">À partir de 24,99&nbsp;€</p>
-          <button type="button" class="btn btn-y" data-figurine>Créer ma figurine</button>
+          <h2>Porte-clés tête</h2>
+          <p>Ta tête en porte-clés : un style, une coiffure, des lunettes, un accessoire et les couleurs que tu veux. Vois-la tourner en 3D avant de commander.</p>
+          <p class="pv-price">À partir de 14,99&nbsp;€</p>
+          <a class="btn btn-y" href="#tete">Créer ma tête</a>
         </div>
       </div>
       <div class="pv-feat">
@@ -1313,7 +1332,7 @@
 <script type="text/late" data-src="js/fonts.js?v=c8eb5816"></script>
 <script type="text/late" data-src="js/stage.js?v=audit2"></script>
 <script type="text/late" data-src="js/creator.js?v=8c48e43f"></script>
-<script type="text/late" data-src="js/figurine.js?v=2"></script>
+<script type="text/late" data-src="js/tete.js?v=1"></script>
 <script type="text/late" data-src="js/pays.js?v=1"></script>
 <script type="text/late" data-src="js/teaser.js?v=841e8f51"></script>
 <script type="text/late" data-src="js/deco.js?v=4ed18bf2"></script>
