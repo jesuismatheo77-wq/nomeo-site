@@ -155,3 +155,25 @@ html body .sp .sp-3d, html body .sp .sp-safe .text-btn, html body .sp .sp-rw spa
 html body dialog#cart #c-done, html body dialog#cart #c-done p, html body dialog#cart #c-done li, html body dialog#cart #c-done b,
 html body dialog#cart #c-done button{color:#EFE9DB!important}
 html body .cr-hintbar span{color:#fff!important}
+
+/* ===== Panier : même style sombre que le reste du site ===== */
+html body dialog#cart{background:#151412!important;border:1px solid var(--cm-line)!important;box-shadow:0 30px 80px -20px #000c!important}
+html body dialog#cart, html body dialog#cart *{color:var(--cm-ink)!important}
+html body dialog#cart small, html body dialog#cart .promo-note, html body dialog#cart .opt, html body dialog#cart .cart-empty,
+html body dialog#cart .cart-fine, html body dialog#cart .gift-h, html body dialog#cart .cl small{color:var(--cm-soft)!important}
+html body dialog#cart .gift-h b{color:var(--cm-ink)!important}
+html body dialog#cart .req, html body dialog#cart .ferr{color:#ff9d9d!important}
+html body dialog#cart .icon-btn{background:transparent!important;border:1px solid var(--cm-line2)!important}
+html body dialog#cart .cl, html body dialog#cart li.cl{background:rgba(239,233,219,.06)!important;border:1px solid var(--cm-line)!important}
+html body dialog#cart .cl .cl-q button, html body dialog#cart .stepper button{background:transparent!important;border:1px solid var(--cm-line2)!important}
+html body dialog#cart .gift{background:rgba(255,198,26,.10)!important;border:1px solid rgba(255,198,26,.35)!important}
+html body dialog#cart .gift-bar{background:rgba(239,233,219,.14)!important}
+html body dialog#cart .gift-bar i{background:var(--cm-y)!important}
+html body dialog#cart input, html body dialog#cart textarea, html body dialog#cart select{
+  background:#1d1b19!important;border:1px solid var(--cm-line2)!important;color:var(--cm-ink)!important}
+html body dialog#cart input::placeholder, html body dialog#cart textarea::placeholder{color:var(--cm-mute)!important}
+html body dialog#cart .obj-fig, html body dialog#cart .obj-fig *, html body dialog#cart #c-send, html body dialog#cart #c-send *,
+html body dialog#cart .btn-y, html body dialog#cart .btn-y *, html body dialog#cart i.yel, html body dialog#cart .cl .i{color:#16181B!important}
+html body dialog#cart #c-mail, html body dialog#cart .btn-line{background:transparent!important;border:1px solid var(--cm-line2)!important}
+html body dialog#cart .cart-done{background:#1d1b19!important;border:1px solid var(--cm-line)!important}
+html body dialog#cart a:not(.btn){text-decoration-color:var(--cm-line2)}
