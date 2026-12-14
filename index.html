@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="css/premium.css?v=2">
 <link rel="stylesheet" href="css/pays.css?v=5">
 <link rel="stylesheet" href="css/calme.css?v=11">
-<link rel="stylesheet" href="css/tete.css?v=1">
+<link rel="stylesheet" href="css/tete.css?v=5">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -125,21 +125,28 @@
 <a class="skip" href="#haut">Aller au contenu</a>
 <main id="haut" tabindex="-1">
   <section class="tete-sec only-part" id="tete" aria-labelledby="t-tete">
-    <div class="wrap th-grid">
+    <div class="th-sky" id="th-sky"><button type="button" class="th-fl" data-i="0" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="1" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="2" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="3" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="4" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="5" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="6" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="7" aria-label="Essayer cette tête"></button></div>
+    <div class="wrap th-wrap">
       <div class="th-head">
         <h2 class="th-title" id="t-tete">Ta tête, en porte-clés.</h2>
-        <p class="th-lead">Choisis le style, la coiffure et les couleurs, et fais-la tourner en 3D. Imprimée en 3D et assemblée à la main, dès une seule pièce.</p>
+        <p class="th-lead">Compose-la, vois-la tourner, commande.</p>
       </div>
-      <div class="th-view" id="th-view">
-        <img class="th-poster" src="img/tete-poster.webp" alt="Deux porte-clés tête personnalisables, l’un lisse avec un chignon et un nœud rose, l’autre à facettes avec des cheveux jaunes et des lunettes de soleil" width="1200" height="1200" fetchpriority="high" decoding="async">
-        <canvas id="th-canvas" hidden aria-label="Aperçu 3D de ton porte-clés tête, à faire tourner"></canvas>
-        <p class="th-hint">Fais-la tourner avec le doigt ou la souris</p>
-      </div>
-      <div class="th-opts" id="th-opts"></div>
-      <div class="th-buy">
-        <p class="th-prix" id="th-prix">14,99&nbsp;€</p>
-        <button type="button" class="th-add" id="th-add">Ajouter à ma commande</button>
-        <p class="th-note" id="th-note" aria-live="polite">Prix confirmé avant l’impression.</p>
+      <div class="th-app">
+        <div class="th-view" id="th-view">
+          <img class="th-poster" src="img/tete-poster.webp" alt="Deux porte-clés tête personnalisables, l’un lisse avec un chignon et un nœud rose, l’autre à facettes avec des cheveux jaunes et des lunettes de soleil" width="1200" height="1200" fetchpriority="high" decoding="async">
+          <canvas id="th-canvas" hidden aria-label="Aperçu 3D de ton porte-clés tête, à faire tourner"></canvas>
+          <button type="button" class="th-rand" id="th-rand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Au hasard</button>
+          <p class="th-hint">Fais-la tourner avec le doigt ou la souris</p>
+        </div>
+        <div class="th-panel">
+          <div class="th-tabs" id="th-tabs" role="tablist" aria-label="Personnaliser"></div>
+          <div class="th-opts" id="th-opts" role="tabpanel"></div>
+          <div class="th-buy">
+            <p class="th-prix" id="th-prix">14,99&nbsp;€</p>
+            <button type="button" class="th-add" id="th-add">Ajouter à ma commande</button>
+            <p class="th-note" id="th-note" aria-live="polite">Imprimée et assemblée à la main. Prix confirmé avant l’impression.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1332,7 +1339,7 @@
 <script type="text/late" data-src="js/fonts.js?v=c8eb5816"></script>
 <script type="text/late" data-src="js/stage.js?v=audit2"></script>
 <script type="text/late" data-src="js/creator.js?v=8c48e43f"></script>
-<script type="text/late" data-src="js/tete.js?v=1"></script>
+<script type="text/late" data-src="js/tete.js?v=2"></script>
 <script type="text/late" data-src="js/pays.js?v=1"></script>
 <script type="text/late" data-src="js/teaser.js?v=841e8f51"></script>
 <script type="text/late" data-src="js/deco.js?v=4ed18bf2"></script>

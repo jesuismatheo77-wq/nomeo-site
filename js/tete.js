@@ -1,4 +1,5 @@
-/* Noméo · « Ta tête en porte-clés » : aperçu 3D (mêmes formes que les pièces imprimées) + choix, directement sur l'accueil.
+/* Noméo · « Ta tête en porte-clés » : aperçu 3D (mêmes formes que les pièces imprimées) + choix en onglets, sur un seul écran.
+   Têtes flottantes autour du titre : elles sont dessinées par le même moteur 3D (aucune image en plus), et un clic les essaie.
    Ajoute la création au panier comme une création sur mesure (window.A77.addCustom) : le prix est confirmé avant impression. */
 (function () {
   "use strict";
@@ -12,58 +13,87 @@
   var COIFF = [["aucun", "Aucune"], ["courts", "Courts"], ["pics", "En pics"], ["chignon", "Chignon"], ["queue", "Queue de cheval"], ["afro", "Afro"], ["boucles", "Boucles"],
                ["mi-longs", "Mi-longs"], ["carre", "Carré"], ["iroquoise", "Iroquoise"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]];
   var DEF = { style: "galet", peau: "peau-sable", cheveux: "chignon", cheveux_c: "brun", lunettes: "aucune", acc: "aucun", acc_c: "rose" };
-  var GROUPS = [
-    { k: "style", t: "Style", ch: [["galet", "Galet"], ["facette", "Facette"]] },
-    { k: "peau", t: "Peau", sw: PEAU },
-    { k: "cheveux", t: "Coiffure", ch: COIFF },
-    { k: "cheveux_c", t: "Couleur des cheveux", sw: COUL, si: function (s) { return s.cheveux !== "aucun"; } },
-    { k: "lunettes", t: "Lunettes", ch: [["aucune", "Aucune"], ["rondes", "Rondes"], ["carrees", "Carrées"], ["soleil", "De soleil"]] },
-    { k: "acc", t: "Accessoire", ch: [["aucun", "Aucun"], ["noeud", "Nœud"], ["oreilles-chat", "Oreilles de chat"], ["couronne", "Couronne"], ["bandeau", "Bandeau"]] },
-    { k: "acc_c", t: "Couleur de l’accessoire", sw: COUL, si: function (s) { return s.acc !== "aucun"; } }
+  var G = {                                                                          // g : groupes de choix ; chaque onglet en réunit un ou deux
+    style: { t: "Style", ch: [["galet", "Galet"], ["facette", "Facette"]] },
+    peau: { t: "Peau", sw: PEAU },
+    cheveux: { t: "Coiffure", ch: COIFF },
+    cheveux_c: { t: "Couleur", sw: COUL, si: function (s) { return s.cheveux !== "aucun"; } },
+    lunettes: { t: "Lunettes", ch: [["aucune", "Aucune"], ["rondes", "Rondes"], ["carrees", "Carrées"], ["soleil", "De soleil"]] },
+    acc: { t: "Accessoire", ch: [["aucun", "Aucun"], ["noeud", "Nœud"], ["oreilles-chat", "Oreilles de chat"], ["couronne", "Couronne"], ["bandeau", "Bandeau"]] },
+    acc_c: { t: "Couleur", sw: COUL, si: function (s) { return s.acc !== "aucun"; } }
+  };
+  var TABS = [["visage", "Visage", ["style", "peau"]], ["coiffure", "Coiffure", ["cheveux", "cheveux_c"]], ["lunettes", "Lunettes", ["lunettes"]], ["acc", "Accessoire", ["acc", "acc_c"]]];
+  var SPRITES = [                                                                    // les têtes qui flottent autour du titre (clic = les essayer)
+    { style: "galet", peau: "peau-ivoire", cheveux: "chignon", cheveux_c: "brun", lunettes: "aucune", acc: "noeud", acc_c: "rose" },
+    { style: "facette", peau: "peau-caramel", cheveux: "pics", cheveux_c: "jaune", lunettes: "soleil", acc: "aucun", acc_c: "rose" },
+    { style: "galet", peau: "peau-brun", cheveux: "afro", cheveux_c: "noir", lunettes: "aucune", acc: "bandeau", acc_c: "bleu" },
+    { style: "facette", peau: "peau-sable", cheveux: "iroquoise", cheveux_c: "vert", lunettes: "aucune", acc: "aucun", acc_c: "rose" },
+    { style: "galet", peau: "peau-sable", cheveux: "casquette", cheveux_c: "rouge", lunettes: "rondes", acc: "aucun", acc_c: "rose" },
+    { style: "galet", peau: "peau-ivoire", cheveux: "boucles", cheveux_c: "rose", lunettes: "carrees", acc: "aucun", acc_c: "rose" },
+    { style: "facette", peau: "peau-caramel", cheveux: "bonnet", cheveux_c: "bleu", lunettes: "aucune", acc: "aucun", acc_c: "rose" },
+    { style: "galet", peau: "peau-sable", cheveux: "queue", cheveux_c: "orange", lunettes: "aucune", acc: "oreilles-chat", acc_c: "blanc" }
   ];
-  var st = load(), view = document.getElementById("th-view"), canvas = document.getElementById("th-canvas"), optsEl = document.getElementById("th-opts"),
-      note = document.getElementById("th-note"), addBtn = document.getElementById("th-add"), priceEl = document.getElementById("th-prix");
-  var three = null, parts = null, meshes = {}, pivot, ren, cam, scn, raf = 0, drag = null, idleAt = 0, vis = true, ready = false;
+  function valeurs(k) { var g = G[k]; return g.ch ? g.ch.map(function (c) { return c[0]; }) : Array.isArray(g.sw) ? g.sw : Object.keys(g.sw); }
+  var st = load(), tab = "visage", view = document.getElementById("th-view"), canvas = document.getElementById("th-canvas"), optsEl = document.getElementById("th-opts"), tabsEl = document.getElementById("th-tabs"),
+      note = document.getElementById("th-note"), addBtn = document.getElementById("th-add"), priceEl = document.getElementById("th-prix"), randBtn = document.getElementById("th-rand"), sky = document.getElementById("th-sky");
+  var three = null, parts = null, meshes = {}, gcache = {}, pivot, ren, cam, scn, raf = 0, drag = null, idleAt = 0, vis = true, ready = false;
 
   function load() { var s = Object.assign({}, DEF); try { var j = JSON.parse(localStorage.getItem(KEY) || "{}"); Object.keys(DEF).forEach(function (k) { if (typeof j[k] === "string") s[k] = j[k]; }); } catch (e) {} return valid(s); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function valid(s) {
-    GROUPS.forEach(function (g) {
-      var ok = g.ch ? g.ch.map(function (c) { return c[0]; }) : Array.isArray(g.sw) ? g.sw : Object.keys(g.sw);
-      if (ok.indexOf(s[g.k]) < 0) s[g.k] = DEF[g.k];
+    Object.keys(G).forEach(function (k) {
+      var ok = valeurs(k);
+      if (ok.indexOf(s[k]) < 0) s[k] = DEF[k];
     });
     return s;
   }
   function hex(k) { return (COL[k] || PEAU[k] || ["", "#888888"])[1]; }
   function nom(k) { return (COL[k] || PEAU[k] || [k])[0]; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function lib(g, k) { var c = (g.ch || []).filter(function (x) { return x[0] === k; })[0]; return c ? c[1] : k; }
+  function lib(k, v) { var c = (G[k].ch || []).filter(function (x) { return x[0] === v; })[0]; return c ? c[1] : v; }
 
   function resume() {
     var p = ["style " + st.style, "peau " + nom(st.peau).toLowerCase()];
-    p.push(st.cheveux === "aucun" ? "sans coiffure" : "coiffure " + lib(GROUPS[2], st.cheveux).toLowerCase() + " " + nom(st.cheveux_c).toLowerCase());
-    if (st.lunettes !== "aucune") p.push("lunettes " + lib(GROUPS[4], st.lunettes).toLowerCase());
-    if (st.acc !== "aucun") p.push(lib(GROUPS[5], st.acc).toLowerCase() + " " + nom(st.acc_c).toLowerCase());
+    p.push(st.cheveux === "aucun" ? "sans coiffure" : "coiffure " + lib("cheveux", st.cheveux).toLowerCase() + " " + nom(st.cheveux_c).toLowerCase());
+    if (st.lunettes !== "aucune") p.push("lunettes " + lib("lunettes", st.lunettes).toLowerCase());
+    if (st.acc !== "aucun") p.push(lib("acc", st.acc).toLowerCase() + " " + nom(st.acc_c).toLowerCase());
     return "Porte-clés tête : " + p.join(", ");
   }
 
-  // ---------- interface
-  function renderOpts() {
-    if (!optsEl.children.length) GROUPS.forEach(function (g) { var d = el("div", "th-g"); d.dataset.k = g.k; d.appendChild(el("h3", "", g.t)); d.appendChild(el("div", "th-row")); optsEl.appendChild(d); });
-    GROUPS.forEach(function (g) {
-      var d = optsEl.querySelector('.th-g[data-k="' + g.k + '"]'), row = d.querySelector(".th-row"); row.textContent = "";
-      d.hidden = !!(g.si && !g.si(st));
-      if (g.ch) g.ch.forEach(function (c) {
-        var b = el("button", "th-chip", c[1]); b.type = "button"; b.setAttribute("aria-pressed", String(st[g.k] === c[0]));
-        b.addEventListener("click", function () { choisir(g.k, c[0]); }); row.appendChild(b);
-      });
-      else (Array.isArray(g.sw) ? g.sw : Object.keys(g.sw)).forEach(function (k) {
-        var b = el("button", "th-sw"); b.type = "button"; b.style.background = hex(k); b.title = nom(k); b.setAttribute("aria-label", nom(k)); b.setAttribute("aria-pressed", String(st[g.k] === k));
-        b.addEventListener("click", function () { choisir(g.k, k); }); row.appendChild(b);
-      });
+  // ---------- interface : onglets, un seul groupe de choix visible à la fois
+  function renderTabs() {
+    tabsEl.textContent = "";
+    TABS.forEach(function (t) {
+      var b = el("button", "th-tab", t[1]); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(tab === t[0])); b.id = "th-tab-" + t[0];
+      b.addEventListener("click", function () { tab = t[0]; renderTabs(); renderOpts(); }); tabsEl.appendChild(b);
     });
   }
-  function choisir(k, v) { st[k] = v; valid(st); save(); renderOpts(); majScene(); if (note) note.textContent = "Prix confirmé avant l’impression."; }
+  function renderOpts() {
+    optsEl.textContent = ""; optsEl.setAttribute("aria-labelledby", "th-tab-" + tab);
+    var def = TABS.filter(function (t) { return t[0] === tab; })[0];
+    def[2].forEach(function (k) {
+      var g = G[k]; if (g.si && !g.si(st)) return;
+      var d = el("div", "th-g"); d.appendChild(el("h3", "", g.t)); var row = el("div", "th-row"); d.appendChild(row);
+      if (g.ch) g.ch.forEach(function (c) {
+        var b = el("button", "th-chip", c[1]); b.type = "button"; b.setAttribute("aria-pressed", String(st[k] === c[0]));
+        b.addEventListener("click", function () { choisir(k, c[0]); }); row.appendChild(b);
+      });
+      else valeurs(k).forEach(function (v) {
+        var b = el("button", "th-sw"); b.type = "button"; b.style.background = hex(v); b.title = nom(v); b.setAttribute("aria-label", nom(v)); b.setAttribute("aria-pressed", String(st[k] === v));
+        b.addEventListener("click", function () { choisir(k, v); }); row.appendChild(b);
+      });
+      optsEl.appendChild(d);
+    });
+  }
+  function choisir(k, v) { st[k] = v; valid(st); save(); renderOpts(); majScene(); if (note) note.textContent = "Imprimée et assemblée à la main. Prix confirmé avant l’impression."; }
+  function appliquer(cfg) { st = valid(Object.assign({}, cfg)); save(); renderOpts(); majScene(); if (note) note.textContent = "Imprimée et assemblée à la main. Prix confirmé avant l’impression."; }
+  function auHasard() {
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    var coul = pick(COUL), cfg = { style: pick(["galet", "facette"]), peau: pick(Object.keys(PEAU)), cheveux: pick(COIFF)[0], cheveux_c: coul,
+      lunettes: Math.random() < .55 ? "aucune" : pick(["rondes", "carrees", "soleil"]), acc: Math.random() < .5 ? "aucun" : pick(["noeud", "oreilles-chat", "couronne", "bandeau"]), acc_c: pick(COUL) };
+    if (Math.random() < .12) cfg.cheveux = "aucun";
+    appliquer(cfg); idleAt = 0;
+  }
 
   // ---------- 3D
   function decode(b64, Type) { var s = atob(b64), n = s.length, u = new Uint8Array(n); for (var i = 0; i < n; i++) u[i] = s.charCodeAt(i); return new Type(u.buffer); }
@@ -86,35 +116,43 @@
     }
     return [P, N];
   }
-  function geo(name, p) {
+  function geo(name) {                                                              // géométries construites à la demande, puis gardées
+    if (gcache[name] !== undefined) return gcache[name];
+    var p = parts.p[name]; if (!p) return (gcache[name] = null);
     var q = decode(p.v, Uint16Array), f = new Float32Array(q.length);
     for (var i = 0; i < q.length; i += 3) { f[i] = q[i] * p.s + p.o[0]; f[i + 1] = q[i + 1] * p.s + p.o[1]; f[i + 2] = q[i + 2] * p.s + p.o[2]; }
     var r = plis(f, decode(p.t, Uint16Array), /facette/.test(name) ? 12 : 38), g = new three.BufferGeometry();
-    g.setAttribute("position", new three.BufferAttribute(r[0], 3)); g.setAttribute("normal", new three.BufferAttribute(r[1], 3)); return g;
+    g.setAttribute("position", new three.BufferAttribute(r[0], 3)); g.setAttribute("normal", new three.BufferAttribute(r[1], 3)); return (gcache[name] = g);
   }
-  function mesh(name) {                                                     // les maillages se construisent à la demande
+  function material(name) {
+    var m = new three.MeshStandardMaterial({ color: 0xffffff, roughness: .55, metalness: 0 });
+    if (/^(traits|lun-|verres)/.test(name)) { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; }
+    return m;
+  }
+  function liste(s) {                                                               // pièces à montrer pour une configuration : [[maillage, couleur], …]
+    var z = s.style, L = [["tete-" + z, hex(s.peau)], ["traits-" + z, hex("noir")], ["anneau", hex(s.cheveux !== "aucun" ? s.cheveux_c : s.peau)]];
+    if (s.cheveux !== "aucun") L.push(["hair-" + s.cheveux + "-" + z, hex(s.cheveux_c)]);
+    if (s.lunettes !== "aucune") { L.push(["lun-" + s.lunettes + "-" + z, hex("gris")]); if (s.lunettes === "soleil") L.push(["verres-" + z, hex("noir")]); }
+    if (s.acc !== "aucun") L.push(["acc-" + s.acc + "-" + z, hex(s.acc_c)]);
+    return L;
+  }
+  function mesh(name) {
     if (meshes[name] !== undefined) return meshes[name];
-    var p = parts.p[name]; if (!p) return (meshes[name] = null);
-    var over = /^(traits|lun-|verres)/.test(name), m = new three.MeshStandardMaterial({ color: 0xffffff, roughness: .55, metalness: 0 });
-    if (over) { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; }
-    var o = new three.Mesh(geo(name, p), m); o.name = name; o.visible = false; pivot.children[0].add(o); return (meshes[name] = o);
+    var g = geo(name); if (!g) return (meshes[name] = null);
+    var o = new three.Mesh(g, material(name)); o.name = name; o.visible = false; pivot.children[0].add(o); return (meshes[name] = o);
   }
   function majScene() {
-    if (!ready) return;
-    var s = st.style, want = {};
-    function set(n, c) { var m = mesh(n); if (!m) return; m.material.color.set(c); m.visible = true; want[n] = 1; }
-    set("tete-" + s, hex(st.peau)); set("traits-" + s, hex("noir"));
-    set("anneau", hex(st.cheveux !== "aucun" ? st.cheveux_c : st.peau));
-    if (st.cheveux !== "aucun") set("hair-" + st.cheveux + "-" + s, hex(st.cheveux_c));
-    if (st.lunettes !== "aucune") { set("lun-" + st.lunettes + "-" + s, hex("gris")); if (st.lunettes === "soleil") set("verres-" + s, hex("noir")); }
-    if (st.acc !== "aucun") set("acc-" + st.acc + "-" + s, hex(st.acc_c));
+    if (!ready) return; var want = {};
+    liste(st).forEach(function (e) { var m = mesh(e[0]); if (!m) return; m.material.color.set(e[1]); m.visible = true; want[e[0]] = 1; });
     Object.keys(meshes).forEach(function (n) { if (meshes[n] && !want[n]) meshes[n].visible = false; });
+  }
+  function lumieres(sc) {
+    sc.add(new three.HemisphereLight(0xffffff, 0x4a4a52, .5)); var d1 = new three.DirectionalLight(0xffffff, .55); d1.position.set(90, 160, 220); sc.add(d1);
+    var d2 = new three.DirectionalLight(0xffe2b8, .25); d2.position.set(-160, 60, -100); sc.add(d2);
   }
   function initScene() {
     ren = new three.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    scn = new three.Scene(); cam = new three.PerspectiveCamera(26, 1, 10, 1000);
-    scn.add(new three.HemisphereLight(0xffffff, 0x4a4a52, .5)); var d1 = new three.DirectionalLight(0xffffff, .55); d1.position.set(90, 160, 220); scn.add(d1);
-    var d2 = new three.DirectionalLight(0xffe2b8, .25); d2.position.set(-160, 60, -100); scn.add(d2);
+    scn = new three.Scene(); cam = new three.PerspectiveCamera(26, 1, 10, 1000); lumieres(scn);
     pivot = new three.Group(); var model = new three.Group(); model.rotation.x = -Math.PI / 2; pivot.add(model); scn.add(pivot);
     pivot.rotation.y = -.55; ready = true; fit(); majScene();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(view); window.addEventListener("resize", fit);
@@ -123,6 +161,7 @@
     var fin = function (e) { if (drag && e.pointerId === drag.id) { drag = null; idleAt = Date.now() + 3500; } }; canvas.addEventListener("pointerup", fin); canvas.addEventListener("pointercancel", fin);
     if (window.IntersectionObserver) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(view);
     canvas.hidden = false; view.classList.add("is-3d"); tick();
+    setTimeout(flottantes, 250);
   }
   function fit() {
     if (!ren) return; var w = view.clientWidth || 300, h = view.clientHeight || 300; ren.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .85 ? 34 : 26; cam.updateProjectionMatrix();
@@ -132,6 +171,26 @@
     raf = requestAnimationFrame(tick); if (!vis || document.hidden) return;
     if (!drag && Date.now() > idleAt && !matchMedia("(prefers-reduced-motion: reduce)").matches) pivot.rotation.y += .0055;
     ren.render(scn, cam);
+  }
+
+  // ---------- têtes flottantes : une image par tête, dessinée hors écran avec les mêmes pièces 3D
+  function flottantes() {
+    if (!sky) return; var off, sc, cm, i = 0, rot = [-.62, .5, -.35, .66, -.5, .38, -.68, .45];
+    try {
+      off = new three.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); off.setPixelRatio(1); off.setSize(360, 360, false); off.setClearColor(0x000000, 0);
+      sc = new three.Scene(); lumieres(sc); cm = new three.PerspectiveCamera(24, 1, 10, 1000); cm.position.set(0, 24, 134); cm.lookAt(0, 19.5, 0);
+    } catch (e) { return; }
+    (function suite() {
+      if (i >= SPRITES.length) { try { off.dispose(); if (off.forceContextLoss) off.forceContextLoss(); } catch (e) {} return; }
+      var cfg = SPRITES[i], g = new three.Group(), md = new three.Group(), mats = [];
+      md.rotation.x = -Math.PI / 2; g.add(md); g.rotation.y = rot[i % rot.length]; sc.add(g);
+      liste(cfg).forEach(function (e) { var ge = geo(e[0]); if (!ge) return; var m = material(e[0]); m.color.set(e[1]); mats.push(m); md.add(new three.Mesh(ge, m)); });
+      off.render(sc, cm); var url = ""; try { url = off.domElement.toDataURL("image/webp", .92); } catch (e) {}
+      sc.remove(g); mats.forEach(function (m) { m.dispose(); });
+      var b = sky.querySelector('[data-i="' + i + '"]');
+      if (b && url) { var im = new Image(); im.alt = ""; im.width = 360; im.height = 360; im.decoding = "async"; im.src = url; b.appendChild(im); b.classList.add("is-on"); b.addEventListener("click", function () { appliquer(cfg); var v = document.getElementById("th-view"); if (v && v.getBoundingClientRect().top > innerHeight * .6) v.scrollIntoView({ behavior: "smooth", block: "center" }); }); }
+      i++; setTimeout(suite, 60);
+    })();
   }
   function fail() { if (!view.querySelector(".th-fail")) view.appendChild(el("p", "th-fail", "L’aperçu 3D n’a pas pu se charger. Recharge la page : tes choix sont gardés.")); }
   function start() {
@@ -155,6 +214,7 @@
 
   if (priceEl) priceEl.textContent = PRIX[0].toFixed(2).replace(".", ",") + " €";
   if (addBtn) addBtn.addEventListener("click", ajouter);
-  renderOpts(); start();
+  if (randBtn) randBtn.addEventListener("click", auHasard);
+  renderTabs(); renderOpts(); start();
   window.A77 = window.A77 || {}; window.A77.tete = { state: function () { return JSON.parse(JSON.stringify(st)); } };
 })();
