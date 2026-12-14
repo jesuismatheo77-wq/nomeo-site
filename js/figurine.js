@@ -2,13 +2,13 @@
    Ajoute la figurine au panier comme une création sur mesure (window.A77.addCustom) : le prix est confirmé avant impression. */
 (function () {
   "use strict";
-  var PARTS_URL = "js/figurine-parts.json?v=2", KEY = "nomeo-figurine-v2";
+  var PARTS_URL = "js/figurine-parts.json?v=3", KEY = "nomeo-figurine-v3";
   var PRIX = [24.99, 22.99, 21.49, 19.99, 18.99];                                  // 1, 10, 25, 50, 100 pièces
   var COL = { rouge: ["Rouge", "#C2272D"], blanc: ["Blanc", "#F2F0EA"], jaune: ["Jaune", "#F4C20D"], noir: ["Noir", "#1E2024"], vert: ["Vert", "#1B8F4B"],
               bleu: ["Bleu", "#1F5FBF"], orange: ["Orange", "#F07A1A"], gris: ["Gris", "#8B9097"], brun: ["Brun", "#4A2C1A"] };
   var PEAU = { "peau-ivoire": ["Ivoire", "#EDCDB1"], "peau-sable": ["Sable", "#D6A57C"], "peau-caramel": ["Caramel", "#AE7347"], "peau-brun": ["Brun foncé", "#5C3420"] };
   var HAIR = ["noir", "brun", "jaune", "orange", "rouge", "blanc", "gris"], ALL = ["rouge", "blanc", "jaune", "noir", "vert", "bleu", "orange", "gris", "brun"];
-  var DEF = { peau: "peau-sable", yeux: "ronds", bouche: "aucune", cheveux: "courts", cheveux_c: "brun", haut: "raye", haut_c: "rouge", haut_c2: "blanc", bas_type: "long", bas: "bleu", chaussures: "noir" };
+  var DEF = { peau: "peau-sable", yeux: "ronds", bouche: "sourire", cheveux: "courts", cheveux_c: "brun", haut: "raye", haut_c: "rouge", haut_c2: "blanc", bas_type: "long", bas: "bleu", chaussures: "noir" };
   var GROUPS = [
     { k: "peau", t: "Peau", sw: PEAU },
     { k: "yeux", t: "Yeux", ch: [["ronds", "Ronds"], ["contents", "Contents"], ["lunettes", "Lunettes"]] },
