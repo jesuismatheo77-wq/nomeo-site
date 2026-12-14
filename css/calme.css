@@ -105,3 +105,53 @@ html body .mt-open:hover{border-color:var(--cm-line2)!important}
 html body .mt-ic{background:transparent!important}
 html body details.qa,html body .faq .qa{background:transparent!important;border:0!important;border-bottom:1px solid var(--cm-line)!important;border-radius:0!important;box-shadow:none!important}
 html body footer.foot,html body footer.foot.dark-band{background:transparent!important;border-radius:0!important;border:0!important;border-top:1px solid var(--cm-line)!important;box-shadow:none!important}
+
+/* ===== Lisibilité : textes qui disparaissaient (crème sur clair, sombre sur sombre) =====
+   Cause : le mode noir redéfinit --ink et les fonds clairs selon l'endroit, alors que le texte restait
+   blanc ou sombre. On fixe ici fond ET texte ensemble, sans dépendre de --ink. */
+/* petites pastilles : crème + texte sombre */
+html body .pack-fig .mult, html body .sp .sp-x4, html body .tz-cur b, html body .cr-tag, html body .cr-step-t b,
+html body .new-tag, html body .skip{background:#EFE9DB!important;color:#16181B!important}
+/* boutons « sélectionné / ouvert » : crème + texte sombre */
+html body .cr-mode button[aria-pressed="true"], html body .cr-vt button[aria-pressed="true"],
+html body .cr-ptabs button[aria-selected="true"], html body .cr-chip[aria-pressed="true"],
+html body .cr-font.on, html body .fonts input:checked + label, html body .ap input:checked + label,
+html body .cmore[aria-expanded="true"], html body .chip-add[aria-pressed="true"],
+html body .add-btn[aria-pressed="true"], html body .filters button[aria-pressed="true"]{
+  background:#EFE9DB!important;color:#16181B!important}
+html body .cr-mode button[aria-pressed="true"] *, html body .cr-vt button[aria-pressed="true"] *,
+html body .cmore[aria-expanded="true"] *, html body .add-btn[aria-pressed="true"] *, html body .chip-add[aria-pressed="true"] *{color:#16181B!important}
+/* options du portrait lumineux, tuile choisie (fond jaune) */
+html body .li-opts label.sel, html body .li-opts label.sel *{color:#2A2418!important}
+/* tuiles du créateur : jaune quand elles sont ouvertes ou touchées, texte sombre */
+html body .cr-add.on, html body .cr-add.on *, html body .cr-add:active *{color:#16181B!important}
+@media(hover:hover){html body .cr-add:hover *{color:#16181B!important}}
+
+/* bulle de Zeste et encart « Aussi sur demande » (mode pro) : fond jaune pâle, texte sombre */
+html body #pz .pz-b p, html body #pz .pz-b strong, html body #pz .pz-b b{color:#2A2418!important}
+html body #cat aside.item h3, html body #cat aside.item p, html body #cat aside.item small{color:#2A2418!important}
+
+/* menu du téléphone : fond sombre (avant : voile gris clair) */
+html body .menu{background:rgba(14,13,12,.97)!important}
+
+/* pastilles posées sur les images : fond sombre, texte crème */
+html body .sh-hint, html body .fig-hint, html body .cr-dim, html body .cr-vt, html body .cr-hintbar button,
+html body .cr-act, html body .cr-status, html body .sp .sp-x{
+  background:rgba(21,20,18,.82)!important;color:var(--cm-ink)!important;border:1px solid var(--cm-line2)!important}
+html body .cr-status.ok{background:rgba(16,58,34,.92)!important;color:#c6f0d3!important}
+html body .cr-status.warn{background:rgba(72,52,12,.92)!important;color:#ffe3a0!important}
+html body .cr-status.bad, html body .cr-warn, html body .cr-act button.del{background:rgba(74,22,22,.92)!important;color:#ffc9c9!important}
+html body .cr-li.on{background:rgba(48,86,150,.55)!important}
+html body .cr-li .cr-li-n{color:var(--cm-ink)!important}
+html body dialog#sheet .icon-btn{background:rgba(21,20,18,.82)!important;color:var(--cm-ink)!important;border:1px solid var(--cm-line2)!important}
+html body dialog#sheet .icon-btn *{color:var(--cm-ink)!important}
+html body .cr-mini{color:#ffb0b0!important}
+
+/* fenêtre « commande envoyée » et textes sombres sur fond sombre */
+html body .cart-done-h, html body .cart-done-no, html body .cart-done-steps li, html body .cart-done-steps b,
+html body #c-done-ok, html body .pk-more summary{color:var(--cm-ink)!important}
+html body #view .co, html body #view .co span{color:var(--cm-soft)!important}
+html body .sp .sp-3d, html body .sp .sp-safe .text-btn, html body .sp .sp-rw span{color:var(--cm-soft)!important}
+html body dialog#cart #c-done, html body dialog#cart #c-done p, html body dialog#cart #c-done li, html body dialog#cart #c-done b,
+html body dialog#cart #c-done button{color:#EFE9DB!important}
+html body .cr-hintbar span{color:#fff!important}
