@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="css/premium.css?v=2">
 <link rel="stylesheet" href="css/pays.css?v=5">
 <link rel="stylesheet" href="css/calme.css?v=11">
-<link rel="stylesheet" href="css/tete.css?v=5">
+<link rel="stylesheet" href="css/tete.css?v=7">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -125,15 +125,18 @@
 <a class="skip" href="#haut">Aller au contenu</a>
 <main id="haut" tabindex="-1">
   <section class="tete-sec only-part" id="tete" aria-labelledby="t-tete">
-    <div class="th-sky" id="th-sky"><button type="button" class="th-fl" data-i="0" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="1" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="2" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="3" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="4" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="5" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="6" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="7" aria-label="Essayer cette tête"></button></div>
-    <div class="wrap th-wrap">
-      <div class="th-head">
-        <h2 class="th-title" id="t-tete">Ta tête, en porte-clés.</h2>
-        <p class="th-lead">Compose-la, vois-la tourner, commande.</p>
+    <div class="wrap th-hero">
+      <div class="th-hero-txt">
+        <p class="th-kicker">Noméo · objets personnalisés imprimés en 3D</p>
+        <h1 class="th-title" id="t-tete">Ta tête,<br>en porte-clés.</h1>
+        <p class="th-lead">Choisis la peau, la coiffure, les lunettes et les couleurs. On l’imprime en 3D et on l’assemble à la main.</p>
+        <div class="th-cta"><a class="th-go" href="#th-app">Crée la tienne</a><a class="th-alt" href="#boutique">Voir la boutique</a></div>
+        <p class="th-mini">Dès 14,99&nbsp;€ · prix confirmé avant l’impression</p>
       </div>
-      <div class="th-app">
+      <div class="th-exemples" id="th-sky" aria-label="Trois exemples de têtes, touche-en une pour l’essayer"><button type="button" class="th-fl" data-i="0" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="1" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="2" aria-label="Essayer cette tête"></button></div>
+    </div>
+    <div class="wrap th-appwrap"><div class="th-app" id="th-app">
         <div class="th-view" id="th-view">
-          <img class="th-poster" src="img/tete-poster.webp" alt="Deux porte-clés tête personnalisables, l’un lisse avec un chignon et un nœud rose, l’autre à facettes avec des cheveux jaunes et des lunettes de soleil" width="1200" height="1200" fetchpriority="high" decoding="async">
           <canvas id="th-canvas" hidden aria-label="Aperçu 3D de ton porte-clés tête, à faire tourner"></canvas>
           <button type="button" class="th-rand" id="th-rand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Au hasard</button>
           <p class="th-hint">Fais-la tourner avec le doigt ou la souris</p>

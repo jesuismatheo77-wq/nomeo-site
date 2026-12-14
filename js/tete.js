@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var root = document.getElementById("tete"); if (!root) return;
-  var PARTS_URL = "js/tete-parts.json?v=3", KEY = "nomeo-tete-v1";
+  var PARTS_URL = "js/tete-parts.json?v=4", KEY = "nomeo-tete-v1";
   var PRIX = [14.99, 13.49, 12.49, 11.49, 10.49];                                   // 1, 10, 25, 50, 100 pièces
   var COL = { noir: ["Noir", "#1E2024"], brun: ["Brun", "#4A2C1A"], beige: ["Beige", "#D2B58F"], jaune: ["Jaune", "#F4C20D"], orange: ["Orange", "#F07A1A"], rouge: ["Rouge", "#C2272D"],
               rose: ["Rose", "#E76F9A"], blanc: ["Blanc", "#F2F0EA"], gris: ["Gris", "#8B9097"], bleu: ["Bleu", "#1F5FBF"], vert: ["Vert", "#1B8F4B"], menthe: ["Menthe", "#86CDB0"] };
@@ -14,7 +14,6 @@
                ["mi-longs", "Mi-longs"], ["carre", "Carré"], ["iroquoise", "Iroquoise"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]];
   var DEF = { style: "galet", peau: "peau-sable", cheveux: "chignon", cheveux_c: "brun", lunettes: "aucune", acc: "aucun", acc_c: "rose" };
   var G = {                                                                          // g : groupes de choix ; chaque onglet en réunit un ou deux
-    style: { t: "Style", ch: [["galet", "Galet"], ["facette", "Facette"]] },
     peau: { t: "Peau", sw: PEAU },
     cheveux: { t: "Coiffure", ch: COIFF },
     cheveux_c: { t: "Couleur", sw: COUL, si: function (s) { return s.cheveux !== "aucun"; } },
@@ -22,16 +21,11 @@
     acc: { t: "Accessoire", ch: [["aucun", "Aucun"], ["noeud", "Nœud"], ["oreilles-chat", "Oreilles de chat"], ["couronne", "Couronne"], ["bandeau", "Bandeau"]] },
     acc_c: { t: "Couleur", sw: COUL, si: function (s) { return s.acc !== "aucun"; } }
   };
-  var TABS = [["visage", "Visage", ["style", "peau"]], ["coiffure", "Coiffure", ["cheveux", "cheveux_c"]], ["lunettes", "Lunettes", ["lunettes"]], ["acc", "Accessoire", ["acc", "acc_c"]]];
-  var SPRITES = [                                                                    // les têtes qui flottent autour du titre (clic = les essayer)
+  var TABS = [["visage", "Visage", ["peau"]], ["coiffure", "Coiffure", ["cheveux", "cheveux_c"]], ["lunettes", "Lunettes", ["lunettes"]], ["acc", "Accessoire", ["acc", "acc_c"]]];
+  var SPRITES = [                                                                    // les trois exemples du haut de page (clic = les essayer)
     { style: "galet", peau: "peau-ivoire", cheveux: "chignon", cheveux_c: "brun", lunettes: "aucune", acc: "noeud", acc_c: "rose" },
-    { style: "facette", peau: "peau-caramel", cheveux: "pics", cheveux_c: "jaune", lunettes: "soleil", acc: "aucun", acc_c: "rose" },
-    { style: "galet", peau: "peau-brun", cheveux: "afro", cheveux_c: "noir", lunettes: "aucune", acc: "bandeau", acc_c: "bleu" },
-    { style: "facette", peau: "peau-sable", cheveux: "iroquoise", cheveux_c: "vert", lunettes: "aucune", acc: "aucun", acc_c: "rose" },
-    { style: "galet", peau: "peau-sable", cheveux: "casquette", cheveux_c: "rouge", lunettes: "rondes", acc: "aucun", acc_c: "rose" },
-    { style: "galet", peau: "peau-ivoire", cheveux: "boucles", cheveux_c: "rose", lunettes: "carrees", acc: "aucun", acc_c: "rose" },
-    { style: "facette", peau: "peau-caramel", cheveux: "bonnet", cheveux_c: "bleu", lunettes: "aucune", acc: "aucun", acc_c: "rose" },
-    { style: "galet", peau: "peau-sable", cheveux: "queue", cheveux_c: "orange", lunettes: "aucune", acc: "oreilles-chat", acc_c: "blanc" }
+    { style: "galet", peau: "peau-caramel", cheveux: "pics", cheveux_c: "jaune", lunettes: "soleil", acc: "couronne", acc_c: "rouge" },
+    { style: "galet", peau: "peau-brun", cheveux: "afro", cheveux_c: "noir", lunettes: "rondes", acc: "bandeau", acc_c: "bleu" }
   ];
   function valeurs(k) { var g = G[k]; return g.ch ? g.ch.map(function (c) { return c[0]; }) : Array.isArray(g.sw) ? g.sw : Object.keys(g.sw); }
   var st = load(), tab = "visage", view = document.getElementById("th-view"), canvas = document.getElementById("th-canvas"), optsEl = document.getElementById("th-opts"), tabsEl = document.getElementById("th-tabs"),
@@ -89,7 +83,7 @@
   function appliquer(cfg) { st = valid(Object.assign({}, cfg)); save(); renderOpts(); majScene(); if (note) note.textContent = "Imprimée et assemblée à la main. Prix confirmé avant l’impression."; }
   function auHasard() {
     function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-    var coul = pick(COUL), cfg = { style: pick(["galet", "facette"]), peau: pick(Object.keys(PEAU)), cheveux: pick(COIFF)[0], cheveux_c: coul,
+    var coul = pick(COUL), cfg = { style: "galet", peau: pick(Object.keys(PEAU)), cheveux: pick(COIFF)[0], cheveux_c: coul,
       lunettes: Math.random() < .55 ? "aucune" : pick(["rondes", "carrees", "soleil"]), acc: Math.random() < .5 ? "aucun" : pick(["noeud", "oreilles-chat", "couronne", "bandeau"]), acc_c: pick(COUL) };
     if (Math.random() < .12) cfg.cheveux = "aucun";
     appliquer(cfg); idleAt = 0;
@@ -175,10 +169,10 @@
 
   // ---------- têtes flottantes : une image par tête, dessinée hors écran avec les mêmes pièces 3D
   function flottantes() {
-    if (!sky) return; var off, sc, cm, i = 0, rot = [-.62, .5, -.35, .66, -.5, .38, -.68, .45];
+    if (!sky) return; var off, sc, cm, i = 0, rot = [-.55, .35, -.3];
     try {
-      off = new three.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); off.setPixelRatio(1); off.setSize(360, 360, false); off.setClearColor(0x000000, 0);
-      sc = new three.Scene(); lumieres(sc); cm = new three.PerspectiveCamera(24, 1, 10, 1000); cm.position.set(0, 24, 134); cm.lookAt(0, 19.5, 0);
+      off = new three.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); off.setPixelRatio(1); off.setSize(640, 640, false); off.setClearColor(0x000000, 0);
+      sc = new three.Scene(); lumieres(sc); cm = new three.PerspectiveCamera(22, 1, 10, 1000); cm.position.set(0, 24, 134); cm.lookAt(0, 19.5, 0);
     } catch (e) { return; }
     (function suite() {
       if (i >= SPRITES.length) { try { off.dispose(); if (off.forceContextLoss) off.forceContextLoss(); } catch (e) {} return; }
@@ -188,7 +182,7 @@
       off.render(sc, cm); var url = ""; try { url = off.domElement.toDataURL("image/webp", .92); } catch (e) {}
       sc.remove(g); mats.forEach(function (m) { m.dispose(); });
       var b = sky.querySelector('[data-i="' + i + '"]');
-      if (b && url) { var im = new Image(); im.alt = ""; im.width = 360; im.height = 360; im.decoding = "async"; im.src = url; b.appendChild(im); b.classList.add("is-on"); b.addEventListener("click", function () { appliquer(cfg); var v = document.getElementById("th-view"); if (v && v.getBoundingClientRect().top > innerHeight * .6) v.scrollIntoView({ behavior: "smooth", block: "center" }); }); }
+      if (b && url) { var im = new Image(); im.alt = ""; im.width = 640; im.height = 640; im.decoding = "async"; im.src = url; b.appendChild(im); b.classList.add("is-on"); b.addEventListener("click", function () { appliquer(cfg); var v = document.getElementById("th-view"); if (v && v.getBoundingClientRect().top > innerHeight * .6) v.scrollIntoView({ behavior: "smooth", block: "center" }); }); }
       i++; setTimeout(suite, 60);
     })();
   }
