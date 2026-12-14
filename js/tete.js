@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var root = document.getElementById("tete"); if (!root) return;
-  var PARTS_URL = "js/tete-parts.json?v=1", KEY = "nomeo-tete-v1";
+  var PARTS_URL = "js/tete-parts.json?v=3", KEY = "nomeo-tete-v1";
   var PRIX = [14.99, 13.49, 12.49, 11.49, 10.49];                                   // 1, 10, 25, 50, 100 pièces
   var COL = { noir: ["Noir", "#1E2024"], brun: ["Brun", "#4A2C1A"], beige: ["Beige", "#D2B58F"], jaune: ["Jaune", "#F4C20D"], orange: ["Orange", "#F07A1A"], rouge: ["Rouge", "#C2272D"],
               rose: ["Rose", "#E76F9A"], blanc: ["Blanc", "#F2F0EA"], gris: ["Gris", "#8B9097"], bleu: ["Bleu", "#1F5FBF"], vert: ["Vert", "#1B8F4B"], menthe: ["Menthe", "#86CDB0"] };
@@ -126,14 +126,14 @@
   }
   function material(name) {
     var m = new three.MeshStandardMaterial({ color: 0xffffff, roughness: .55, metalness: 0 });
-    if (/^(traits|lun-|verres)/.test(name)) { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; }
+    if (/^(traits|blanc|iris|lun-|verres)/.test(name)) { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; }
     return m;
   }
   function liste(s) {                                                               // pièces à montrer pour une configuration : [[maillage, couleur], …]
-    var z = s.style, L = [["tete-" + z, hex(s.peau)], ["traits-" + z, hex("noir")], ["anneau", hex(s.cheveux !== "aucun" ? s.cheveux_c : s.peau)]];
-    if (s.cheveux !== "aucun") L.push(["hair-" + s.cheveux + "-" + z, hex(s.cheveux_c)]);
-    if (s.lunettes !== "aucune") { L.push(["lun-" + s.lunettes + "-" + z, hex("gris")]); if (s.lunettes === "soleil") L.push(["verres-" + z, hex("noir")]); }
-    if (s.acc !== "aucun") L.push(["acc-" + s.acc + "-" + z, hex(s.acc_c)]);
+    var z = s.style, h = s.cheveux, L = [["tete-" + z, hex(s.peau)], ["blanc-" + z, hex("blanc")], ["iris-" + z, hex("brun")], ["traits-" + z, hex("noir")]];
+    if (h !== "aucun") L.push(["hair-" + h + "-" + z, hex(s.cheveux_c)]); else L.push(["anneau", hex(s.peau)]);      // l'anneau fait partie de la coiffure
+    if (s.lunettes !== "aucune") { L.push(["lun-" + s.lunettes + "-" + z, hex("noir")]); if (s.lunettes === "soleil") L.push(["verres-" + z, hex("noir")]); }
+    if (s.acc !== "aucun") L.push(["acc-" + s.acc + "-" + h + "-" + z, hex(s.acc_c)]);
     return L;
   }
   function mesh(name) {
