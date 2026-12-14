@@ -177,3 +177,9 @@ html body dialog#cart .btn-y, html body dialog#cart .btn-y *, html body dialog#c
 html body dialog#cart #c-mail, html body dialog#cart .btn-line{background:transparent!important;border:1px solid var(--cm-line2)!important}
 html body dialog#cart .cart-done{background:#1d1b19!important;border:1px solid var(--cm-line)!important}
 html body dialog#cart a:not(.btn){text-decoration-color:var(--cm-line2)}
+
+/* ===== Onglets Particuliers / Professionnels : le trait jaune reste à l'intérieur de la pastille =====
+   Avant : ombre interne collée au bord du bouton, donc posée sur le coin arrondi de la pastille.
+   Maintenant : un trait court, rentré de chaque côté et remonté au-dessus du bord. */
+html body .modefix a[aria-pressed="true"],html body .modeswitch a[aria-pressed="true"]{box-shadow:none!important;position:relative}
+html body .modefix a[aria-pressed="true"]::after,html body .modeswitch a[aria-pressed="true"]::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:2px;border-radius:2px;background:var(--cm-y)}
