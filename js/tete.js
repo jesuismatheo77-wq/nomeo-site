@@ -1,4 +1,5 @@
 /* Noméo · « Ta tête en porte-clés » : aperçu 3D (mêmes formes que les pièces imprimées) + choix en onglets, sur un seul écran.
+   Chaque choix (coiffure, lunettes, accessoire, peau) est une petite image de la tête avec ce choix, dessinée par le même moteur 3D.
    Têtes flottantes autour du titre : elles sont dessinées par le même moteur 3D (aucune image en plus), et un clic les essaie.
    Ajoute la création au panier comme une création sur mesure (window.A77.addCustom) : le prix est confirmé avant impression. */
 (function () {
@@ -14,22 +15,30 @@
                ["mi-longs", "Mi-longs"], ["carre", "Carré"], ["iroquoise", "Iroquoise"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]];
   var DEF = { style: "galet", peau: "peau-sable", cheveux: "chignon", cheveux_c: "brun", lunettes: "aucune", acc: "aucun", acc_c: "rose" };
   var G = {                                                                          // g : groupes de choix ; chaque onglet en réunit un ou deux
-    peau: { t: "Peau", sw: PEAU },
+    peau: { t: "Peau", ch: Object.keys(PEAU).map(function (k) { return [k, PEAU[k][0]]; }) },
     cheveux: { t: "Coiffure", ch: COIFF },
     cheveux_c: { t: "Couleur", sw: COUL, si: function (s) { return s.cheveux !== "aucun"; } },
     lunettes: { t: "Lunettes", ch: [["aucune", "Aucune"], ["rondes", "Rondes"], ["carrees", "Carrées"], ["soleil", "De soleil"]] },
     acc: { t: "Accessoire", ch: [["aucun", "Aucun"], ["noeud", "Nœud"], ["oreilles-chat", "Oreilles de chat"], ["couronne", "Couronne"], ["bandeau", "Bandeau"]] },
     acc_c: { t: "Couleur", sw: COUL, si: function (s) { return s.acc !== "aucun"; } }
   };
-  var TABS = [["visage", "Visage", ["peau"]], ["coiffure", "Coiffure", ["cheveux", "cheveux_c"]], ["lunettes", "Lunettes", ["lunettes"]], ["acc", "Accessoire", ["acc", "acc_c"]]];
+  var SV = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICONS = {                                                                      // icônes fixes des onglets (aucune donnée du visiteur)
+    peau: SV + '<circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="11" r=".9" fill="currentColor"/><circle cx="15" cy="11" r=".9" fill="currentColor"/><path d="M9 15c1.6 1.4 4.4 1.4 6 0"/></svg>',
+    coiffure: SV + '<path d="M5 14c0-5.500 3-9 7-9s7 3.500 7 9"/><path d="M5.500 12c3 0 5-2 6-4 1 2.500 3.500 4 7 4"/><path d="M6 14v4m12-4v4"/></svg>',
+    lunettes: SV + '<circle cx="7" cy="13.500" r="3.500"/><circle cx="17" cy="13.500" r="3.500"/><path d="M10.500 13c1-.8 2-.8 3 0M3.500 12.500 2 9.500m18.500 3L22 9.500"/></svg>',
+    acc: SV + '<path d="M4 18V8l4.500 4L12 5l3.500 7L20 8v10z"/><path d="M4 21h16"/></svg>'
+  };
+  var TABS = [["peau", "Peau", ["peau"]], ["coiffure", "Coiffure", ["cheveux_c", "cheveux"]], ["lunettes", "Lunettes", ["lunettes"]], ["acc", "Accessoire", ["acc_c", "acc"]]];
   var SPRITES = [                                                                    // les trois exemples du haut de page (clic = les essayer)
     { style: "galet", peau: "peau-ivoire", cheveux: "chignon", cheveux_c: "brun", lunettes: "aucune", acc: "noeud", acc_c: "rose" },
     { style: "galet", peau: "peau-caramel", cheveux: "pics", cheveux_c: "jaune", lunettes: "soleil", acc: "couronne", acc_c: "rouge" },
     { style: "galet", peau: "peau-brun", cheveux: "afro", cheveux_c: "noir", lunettes: "rondes", acc: "bandeau", acc_c: "bleu" }
   ];
   function valeurs(k) { var g = G[k]; return g.ch ? g.ch.map(function (c) { return c[0]; }) : Array.isArray(g.sw) ? g.sw : Object.keys(g.sw); }
-  var st = load(), tab = "visage", view = document.getElementById("th-view"), canvas = document.getElementById("th-canvas"), optsEl = document.getElementById("th-opts"), tabsEl = document.getElementById("th-tabs"),
-      note = document.getElementById("th-note"), addBtn = document.getElementById("th-add"), priceEl = document.getElementById("th-prix"), randBtn = document.getElementById("th-rand"), sky = document.getElementById("th-sky");
+  var st = load(), tab = "peau", view = document.getElementById("th-view"), canvas = document.getElementById("th-canvas"), optsEl = document.getElementById("th-opts"), tabsEl = document.getElementById("th-tabs"),
+      note = document.getElementById("th-note"), addBtn = document.getElementById("th-add"), nextBtn = document.getElementById("th-next"), randBtn = document.getElementById("th-rand"), sky = document.getElementById("th-sky");
+  var pend = [], tiles = [], sw = [], colH = {}, lastSig = "", vgo = false, tren = null, tsc = null, tcam = null, tqid = 0;
   var three = null, parts = null, meshes = {}, gcache = {}, pivot, ren, cam, scn, raf = 0, drag = null, idleAt = 0, vis = true, ready = false;
 
   function load() { var s = Object.assign({}, DEF); try { var j = JSON.parse(localStorage.getItem(KEY) || "{}"); Object.keys(DEF).forEach(function (k) { if (typeof j[k] === "string") s[k] = j[k]; }); } catch (e) {} return valid(s); }
@@ -54,33 +63,55 @@
     return "Porte-clés tête : " + p.join(", ");
   }
 
-  // ---------- interface : onglets, un seul groupe de choix visible à la fois
+  // ---------- interface : 4 onglets (icône + nom) ; dans chaque onglet, une grille d'images cliquables (et une rangée de couleurs en haut)
+  function tabDef() { return TABS.filter(function (t) { return t[0] === tab; })[0]; }
+  function tabIdx() { return TABS.map(function (t) { return t[0]; }).indexOf(tab); }
+  function sig() { return tab + "|" + tabDef()[2].filter(function (k) { return !G[k].si || G[k].si(st); }).join(","); }
+  function aller(id) { tab = id; renderTabs(); renderOpts(); majNext(); }
+  function majNext() { if (nextBtn) nextBtn.hidden = tabIdx() >= TABS.length - 1; }
   function renderTabs() {
     tabsEl.textContent = "";
     TABS.forEach(function (t) {
-      var b = el("button", "th-tab", t[1]); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(tab === t[0])); b.id = "th-tab-" + t[0];
-      b.addEventListener("click", function () { tab = t[0]; renderTabs(); renderOpts(); }); tabsEl.appendChild(b);
+      var b = el("button", "th-tab"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(tab === t[0])); b.id = "th-tab-" + t[0];
+      b.innerHTML = ICONS[t[0]]; b.appendChild(el("span", "", t[1]));                  // l'icône est un texte fixe du fichier, jamais une donnée du visiteur
+      b.addEventListener("click", function () { aller(t[0]); }); tabsEl.appendChild(b);
     });
   }
   function renderOpts() {
-    optsEl.textContent = ""; optsEl.setAttribute("aria-labelledby", "th-tab-" + tab);
-    var def = TABS.filter(function (t) { return t[0] === tab; })[0];
-    def[2].forEach(function (k) {
+    optsEl.textContent = ""; optsEl.setAttribute("aria-labelledby", "th-tab-" + tab); optsEl.scrollTop = 0;
+    tiles = []; sw = []; colH = {}; lastSig = sig();
+    tabDef()[2].forEach(function (k) {
       var g = G[k]; if (g.si && !g.si(st)) return;
-      var d = el("div", "th-g"); d.appendChild(el("h3", "", g.t)); var row = el("div", "th-row"); d.appendChild(row);
-      if (g.ch) g.ch.forEach(function (c) {
-        var b = el("button", "th-chip", c[1]); b.type = "button"; b.setAttribute("aria-pressed", String(st[k] === c[0]));
-        b.addEventListener("click", function () { choisir(k, c[0]); }); row.appendChild(b);
-      });
-      else valeurs(k).forEach(function (v) {
-        var b = el("button", "th-sw"); b.type = "button"; b.style.background = hex(v); b.title = nom(v); b.setAttribute("aria-label", nom(v)); b.setAttribute("aria-pressed", String(st[k] === v));
-        b.addEventListener("click", function () { choisir(k, v); }); row.appendChild(b);
-      });
+      var d = el("div", "th-g" + (g.sw ? " th-col" : "")), h = el("h3", "", g.t); d.appendChild(h);
+      if (g.ch) {
+        var grid = el("div", "th-grid"); d.appendChild(grid);
+        g.ch.forEach(function (c) {
+          var b = el("button", "th-tile"); b.type = "button"; b.setAttribute("aria-pressed", String(st[k] === c[0]));
+          var cv = document.createElement("canvas"); cv.width = cv.height = 192; cv.setAttribute("aria-hidden", "true"); b.appendChild(cv); b.appendChild(el("span", "th-tl", c[1]));
+          b.addEventListener("click", function () { choisir(k, c[0]); }); grid.appendChild(b); tiles.push({ b: b, k: k, v: c[0], cv: cv });
+        });
+      } else {
+        colH[k] = h; var row = el("div", "th-row"); d.appendChild(row);
+        valeurs(k).forEach(function (v) {
+          var b = el("button", "th-sw"); b.type = "button"; b.style.background = hex(v); b.title = nom(v); b.setAttribute("aria-label", nom(v)); b.setAttribute("aria-pressed", String(st[k] === v));
+          b.addEventListener("click", function () { choisir(k, v); }); row.appendChild(b); sw.push({ b: b, k: k, v: v });
+        });
+      }
       optsEl.appendChild(d);
     });
+    majUI(); vignettes();
   }
-  function choisir(k, v) { st[k] = v; valid(st); save(); renderOpts(); majScene(); if (note) note.textContent = "Imprimée et assemblée à la main. Prix confirmé avant l’impression."; }
-  function appliquer(cfg) { st = valid(Object.assign({}, cfg)); save(); renderOpts(); majScene(); if (note) note.textContent = "Imprimée et assemblée à la main. Prix confirmé avant l’impression."; }
+  function majUI() {
+    tiles.forEach(function (t) { t.b.setAttribute("aria-pressed", String(st[t.k] === t.v)); });
+    sw.forEach(function (t) { t.b.setAttribute("aria-pressed", String(st[t.k] === t.v)); });
+    Object.keys(colH).forEach(function (k) { colH[k].textContent = G[k].t + " · " + nom(st[k]); });
+  }
+  function choisir(k, v) {
+    st[k] = v; valid(st); save();
+    if (sig() !== lastSig) renderOpts(); else { majUI(); if (G[k].sw) vignettes(); }   // choisir dans une grille ne change pas ses propres images ; changer une couleur, si
+    majScene(); if (note) note.textContent = "Imprimée à la main · prix confirmé avant l’impression";
+  }
+  function appliquer(cfg) { st = valid(Object.assign({}, cfg)); save(); renderOpts(); majScene(); if (note) note.textContent = "Imprimée à la main · prix confirmé avant l’impression"; }
   function auHasard() {
     function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
     var coul = pick(COUL), cfg = { style: "galet", peau: pick(Object.keys(PEAU)), cheveux: pick(COIFF)[0], cheveux_c: coul,
@@ -155,7 +186,7 @@
     var fin = function (e) { if (drag && e.pointerId === drag.id) { drag = null; idleAt = Date.now() + 3500; } }; canvas.addEventListener("pointerup", fin); canvas.addEventListener("pointercancel", fin);
     if (window.IntersectionObserver) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(view);
     canvas.hidden = false; view.classList.add("is-3d"); tick();
-    setTimeout(flottantes, 250);
+    setTimeout(flottantes, 250); setTimeout(function () { vgo = true; vignettes(); }, 900);
   }
   function fit() {
     if (!ren) return; var w = view.clientWidth || 300, h = view.clientHeight || 300; ren.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .85 ? 34 : 26; cam.updateProjectionMatrix();
@@ -187,6 +218,29 @@
     })();
   }
   function fail() { if (!view.querySelector(".th-fail")) view.appendChild(el("p", "th-fail", "L’aperçu 3D n’a pas pu se charger. Recharge la page : tes choix sont gardés.")); }
+  // ---------- vignettes : chaque choix est dessiné sur la tête actuelle (hors écran, une image par image d'écran pour ne pas figer la page)
+  function vignetteInit() {
+    if (tren) return true;
+    try {
+      tren = new three.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); tren.setPixelRatio(1); tren.setSize(192, 192, false); tren.setClearColor(0x000000, 0);
+      tsc = new three.Scene(); lumieres(tsc); tcam = new three.PerspectiveCamera(22, 1, 10, 1000);
+    } catch (e) { tren = null; return false; }
+    return true;
+  }
+  function dessine(t) {
+    var cfg = Object.assign({}, st); cfg[t.k] = t.v; var face = tab === "lunettes";
+    var g = new three.Group(), md = new three.Group(), mats = []; md.rotation.x = -Math.PI / 2; g.add(md); g.rotation.y = face ? -.3 : -.5; tsc.add(g);
+    liste(cfg).forEach(function (e) { var ge = geo(e[0]); if (!ge) return; var m = material(e[0]); m.color.set(e[1]); mats.push(m); md.add(new three.Mesh(ge, m)); });
+    if (face) { tcam.position.set(0, 20, 100); tcam.lookAt(0, 16.5, 0); } else { tcam.position.set(0, 24, 134); tcam.lookAt(0, 19.5, 0); }
+    tren.render(tsc, tcam);
+    var cx = t.cv.getContext("2d"); if (cx) { cx.clearRect(0, 0, 192, 192); cx.drawImage(tren.domElement, 0, 0, 192, 192); t.cv.classList.add("is-on"); }
+    tsc.remove(g); mats.forEach(function (m) { m.dispose(); });
+  }
+  function vignettes() {
+    if (!ready || !vgo || !tiles.length || !vignetteInit()) return;
+    var id = ++tqid, q = tiles.slice();
+    (function suite() { if (id !== tqid) return; var t = q.shift(); if (!t) return; try { dessine(t); } catch (e) {} requestAnimationFrame(suite); })();
+  }
   function start() {
     var t0 = Date.now(), wait = function () {
       if (window.THREE) {
@@ -206,9 +260,9 @@
     if (note) note.textContent = "Ajouté à ta commande. Tu peux en composer un autre.";
   }
 
-  if (priceEl) priceEl.textContent = PRIX[0].toFixed(2).replace(".", ",") + " €";
   if (addBtn) addBtn.addEventListener("click", ajouter);
   if (randBtn) randBtn.addEventListener("click", auHasard);
-  renderTabs(); renderOpts(); start();
+  if (nextBtn) nextBtn.addEventListener("click", function () { var i = tabIdx() + 1; if (i < TABS.length) aller(TABS[i][0]); });
+  renderTabs(); renderOpts(); majNext(); start();
   window.A77 = window.A77 || {}; window.A77.tete = { state: function () { return JSON.parse(JSON.stringify(st)); } };
 })();
