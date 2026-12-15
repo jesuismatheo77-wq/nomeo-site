@@ -52,6 +52,7 @@ html body #tete .th-tab[aria-selected="true"]{color:var(--cm-ink)!important;bord
 /* choix : liste qui défile à l'intérieur du panneau */
 #tete .th-opts{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:0 1px 8px;-webkit-overflow-scrolling:touch}
 #tete .th-g{display:flex;flex-direction:column;gap:7px;min-width:0}
+html body #tete .th-aide{margin:-3px 0 2px;font-size:.76rem;line-height:1.35;color:var(--cm-soft)!important}
 html body #tete .th-g h3{margin:0;font-size:.84rem!important;font-weight:500!important;color:var(--cm-soft)!important}
 #tete .th-g.th-col{position:sticky;top:0;z-index:2;background:var(--cm-bg);padding:10px 0 6px}
 #tete .th-opts>.th-g:first-child:not(.th-col){padding-top:10px}
