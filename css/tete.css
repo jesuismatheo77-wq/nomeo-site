@@ -90,3 +90,70 @@ html body #tete .th-add:hover{filter:brightness(1.05)}
   #tete .th-sw{width:34px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){#tete .th-fl.is-on{animation:none}#tete .th-poster,#tete .th-fl{transition:none}#tete #th-canvas{cursor:default}}
+
+
+/* ===== v12 : parcours guidé (une question à la fois), tout dans le premier écran ===== */
+#tete{padding:124px 0 clamp(28px,5vw,56px)}
+#tete .th-hero{grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px}
+#tete .th-kicker{display:none}
+html body #tete .th-title{margin:0 0 4px;font-size:clamp(1.7rem,7.4vw,2.5rem)!important;line-height:1.02!important}
+html body #tete .th-lead{display:none}
+#tete .th-exemples{min-height:0;width:min(46vw,190px);justify-content:flex-end;align-items:center}
+#tete .th-fl{flex:0 0 44%;max-width:86px}
+#tete .th-fl:nth-child(2){flex-basis:48%;max-width:96px;margin-inline:-8%}
+#tete .th-app{height:calc(100svh - 226px);min-height:540px;max-height:800px}
+#tete .th-view{height:clamp(170px,27svh,300px)}
+
+/* progression : 6 pastilles numérotées, cliquables */
+#tete .th-tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:2px 0 6px}
+html body #tete .th-tab{min-height:44px;padding:2px 0;border:0!important;border-radius:12px;background:transparent!important;gap:2px}
+#tete .th-dot{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--cm-line2);font-size:.78rem;font-weight:600;color:var(--cm-soft)}
+html body #tete .th-tab[data-done="true"] .th-dot{background:var(--cm-y);border-color:var(--cm-y);color:#1C1704}
+html body #tete .th-tab[aria-current="step"] .th-dot{border-color:var(--cm-y);color:var(--cm-ink);box-shadow:0 0 0 3px rgba(255,198,26,.22)}
+#tete .th-tn{display:none;font-size:.72rem;color:var(--cm-mute)}
+html body #tete .th-tab[aria-current="step"] .th-tn{color:var(--cm-ink)}
+
+/* la question */
+#tete .th-q{padding:4px 0 2px}
+html body #tete .th-step{margin:0 0 2px;font-size:.78rem;color:var(--cm-mute)}
+html body #tete .th-qt{margin:0;font-size:clamp(1.3rem,5.2vw,1.7rem)!important;font-weight:500!important;letter-spacing:-.02em;line-height:1.1}
+#tete .th-grid.th-big{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tete .th-g h3{font-size:.8rem!important}
+#tete .th-peau{width:62px;height:62px}
+#tete .th-g.th-col:has(.th-peau){position:static}
+#tete .th-g:has(.th-peau) .th-row{flex-wrap:wrap;overflow:visible;gap:12px;padding:8px 2px 10px}
+
+/* résumé final */
+#tete .th-recap{display:flex;flex-direction:column;gap:6px;padding-top:6px}
+html body #tete .th-rr{display:grid;grid-template-columns:5.5rem minmax(0,1fr) auto;align-items:center;gap:8px;min-height:48px;padding:6px 12px;border:1px solid var(--cm-line2);border-radius:12px;background:#161411!important;color:var(--cm-ink)!important;font:inherit;text-align:left;cursor:pointer}
+html body #tete .th-rr:hover{border-color:var(--cm-ink)}
+#tete .th-rk{font-size:.8rem;color:var(--cm-mute)}
+#tete .th-rv{font-size:.95rem;font-weight:500;overflow-wrap:anywhere}
+#tete .th-rm{font-size:.78rem;color:var(--cm-y)}
+html body #tete .th-rp{margin:6px 0 0;font-size:.8rem;line-height:1.35;color:var(--cm-soft)!important}
+
+/* boutons : « Suivant » est l'action principale */
+html body #tete .th-next{flex:1 1 auto;border:0!important;background:var(--cm-y)!important;color:#1C1704!important;font-weight:700}
+html body #tete .th-next:hover{filter:brightness(1.05)}
+html body #tete .th-prev{flex:0 0 auto;min-height:52px;padding:0 20px;border:1px solid var(--cm-line2);border-radius:14px;background:transparent!important;color:var(--cm-ink)!important;font:inherit;font-weight:500;cursor:pointer}
+html body #tete .th-prev:hover{border-color:var(--cm-ink)}
+html body #tete .th-prev[hidden],html body #tete .th-add[hidden]{display:none}
+#tete .th-prev:focus-visible,#tete .th-rr:focus-visible{outline:3px solid #fff;outline-offset:2px}
+html body #tete .th-alt{display:inline;min-height:0;padding:0;border:0;color:var(--cm-y)!important;text-decoration:underline;background:transparent!important}
+
+@media(min-width:900px){
+  #tete{padding-top:92px}
+  #tete .th-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-bottom:10px}
+  html body #tete .th-title{font-size:clamp(2.2rem,3.6vw,3rem)!important}
+  #tete .th-title br{display:none}
+  html body #tete .th-lead{display:block;margin:0;max-width:30em;font-size:1rem}
+  #tete .th-kicker{display:block;margin:0 0 8px}
+  #tete .th-exemples{width:auto;min-height:132px;justify-content:center}
+  #tete .th-fl{flex-basis:26%;max-width:128px}#tete .th-fl:nth-child(2){flex-basis:30%;max-width:150px}
+  #tete .th-app{height:clamp(480px,calc(100svh - 262px),680px);min-height:0}
+  #tete .th-view{height:auto}
+  #tete .th-tn{display:block}
+  #tete .th-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #tete .th-grid.th-big{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tete .th-peau{width:56px;height:56px}
+}

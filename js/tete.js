@@ -1,4 +1,4 @@
-/* Noméo · « Ta tête en porte-clés » : aperçu 3D (mêmes formes que les pièces imprimées) + choix en onglets, sur un seul écran.
+/* Noméo · « Ta tête en porte-clés » : aperçu 3D (mêmes formes que les pièces imprimées) + parcours guidé en 6 étapes, une question à la fois, sur un seul écran.
    Chaque choix (coiffure, lunettes, accessoire, peau) est une petite image de la tête avec ce choix, dessinée par le même moteur 3D.
    Têtes flottantes autour du titre : elles sont dessinées par le même moteur 3D (aucune image en plus), et un clic les essaie.
    Ajoute la création au panier comme une création sur mesure (window.A77.addCustom) : le prix est confirmé avant impression. */
@@ -31,15 +31,22 @@
     lunettes: SV + '<circle cx="7" cy="13.500" r="3.500"/><circle cx="17" cy="13.500" r="3.500"/><path d="M10.500 13c1-.8 2-.8 3 0M3.500 12.500 2 9.500m18.500 3L22 9.500"/></svg>',
     acc: SV + '<path d="M4 18V8l4.500 4L12 5l3.500 7L20 8v10z"/><path d="M4 21h16"/></svg>'
   };
-  var TABS = [["visage", "Visage", ["peau", "yeux", "bouche"]], ["coiffure", "Coiffure", ["cheveux_c", "cheveux"]], ["lunettes", "Lunettes", ["lunettes"]], ["acc", "Accessoire", ["acc_c", "acc"]]];
+  var TABS = [                                                                       // étapes du parcours : [id, nom court, groupes, question]
+    ["peau", "Peau", ["peau"], "Quelle couleur de peau ?"],
+    ["visage", "Visage", ["yeux", "bouche"], "Quel visage ?"],
+    ["coiffure", "Coiffure", ["cheveux_c", "cheveux"], "Quelle coiffure ?"],
+    ["lunettes", "Lunettes", ["lunettes"], "Des lunettes ?"],
+    ["acc", "Accessoire", ["acc_c", "acc"], "Un accessoire ?"],
+    ["fin", "Terminé", [], "C’est prêt !"]
+  ];
   var SPRITES = [                                                                    // les trois exemples du haut de page (clic = les essayer)
     { peau: "peau-ivoire", yeux: "croix", bouche: "non", cheveux: "chignon", cheveux_c: "brun", lunettes: "aucune", acc: "noeud", acc_c: "rose" },
     { peau: "peau-caramel", yeux: "ovales", bouche: "oui", cheveux: "pics", cheveux_c: "jaune", lunettes: "soleil", acc: "couronne", acc_c: "rouge" },
     { peau: "peau-brun", yeux: "croix", bouche: "oui", cheveux: "afro", cheveux_c: "noir", lunettes: "rondes", acc: "bandeau", acc_c: "bleu" }
   ];
   function valeurs(k) { var g = G[k]; return g.ch ? g.ch.map(function (c) { return c[0]; }) : Array.isArray(g.sw) ? g.sw : Object.keys(g.sw); }
-  var st = load(), tab = "visage", view = document.getElementById("th-view"), canvas = document.getElementById("th-canvas"), optsEl = document.getElementById("th-opts"), tabsEl = document.getElementById("th-tabs"),
-      note = document.getElementById("th-note"), addBtn = document.getElementById("th-add"), nextBtn = document.getElementById("th-next"), randBtn = document.getElementById("th-rand"), sky = document.getElementById("th-sky");
+  var st = load(), tab = "peau", view = document.getElementById("th-view"), canvas = document.getElementById("th-canvas"), optsEl = document.getElementById("th-opts"), tabsEl = document.getElementById("th-tabs"),
+      note = document.getElementById("th-note"), addBtn = document.getElementById("th-add"), nextBtn = document.getElementById("th-next"), prevBtn = document.getElementById("th-prev"), randBtn = document.getElementById("th-rand"), sky = document.getElementById("th-sky");
   var pend = [], tiles = [], sw = [], colH = {}, lastSig = "", vgo = false, tren = null, tsc = null, tcam = null, tqid = 0;
   var three = null, parts = null, meshes = {}, gcache = {}, pivot, ren, cam, scn, raf = 0, drag = null, idleAt = 0, vis = true, ready = false;
 
@@ -65,28 +72,47 @@
     return "Porte-clés tête : " + p.join(", ");
   }
 
-  // ---------- interface : 4 onglets (icône + nom) ; dans chaque onglet, une grille d'images cliquables (et une rangée de couleurs en haut)
+  // ---------- interface : parcours guidé. Une question à la fois (grosses images), l'aperçu reste visible, « Suivant » avance, la dernière étape ajoute au panier
   function tabDef() { return TABS.filter(function (t) { return t[0] === tab; })[0]; }
   function tabIdx() { return TABS.map(function (t) { return t[0]; }).indexOf(tab); }
   function sig() { return tab + "|" + tabDef()[2].filter(function (k) { return !G[k].si || G[k].si(st); }).join(","); }
   function aller(id) { tab = id; renderTabs(); renderOpts(); majNext(); }
-  function majNext() { if (nextBtn) nextBtn.hidden = tabIdx() >= TABS.length - 1; }
-  function renderTabs() {
+  function majNext() {
+    var i = tabIdx(), fin = i >= TABS.length - 1;
+    if (nextBtn) { nextBtn.hidden = fin; nextBtn.textContent = i === TABS.length - 2 ? "Voir le résumé" : "Suivant"; }
+    if (addBtn) addBtn.hidden = !fin;
+    if (prevBtn) prevBtn.hidden = i === 0;
+  }
+  function renderTabs() {                                                            // barre de progression : une pastille par étape, cliquable
     tabsEl.textContent = "";
-    TABS.forEach(function (t) {
-      var b = el("button", "th-tab"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(tab === t[0])); b.id = "th-tab-" + t[0];
-      b.innerHTML = ICONS[t[0]]; b.appendChild(el("span", "", t[1]));                  // l'icône est un texte fixe du fichier, jamais une donnée du visiteur
+    TABS.forEach(function (t, i) {
+      var b = el("button", "th-tab"); b.type = "button"; b.setAttribute("aria-label", "Étape " + (i + 1) + " sur " + TABS.length + " : " + t[1]); b.id = "th-tab-" + t[0];
+      b.setAttribute("aria-current", tab === t[0] ? "step" : "false"); b.dataset.done = String(i < tabIdx());
+      b.appendChild(el("span", "th-dot", String(i + 1))); b.appendChild(el("span", "th-tn", t[1]));
       b.addEventListener("click", function () { aller(t[0]); }); tabsEl.appendChild(b);
     });
   }
+  function recap() {
+    var d = el("div", "th-recap"), rows = [["peau", "Peau", nom(st.peau)], ["visage", "Yeux", lib("yeux", st.yeux)], ["visage", "Bouche", lib("bouche", st.bouche)],
+      ["coiffure", "Coiffure", st.cheveux === "aucun" ? "Aucune" : lib("cheveux", st.cheveux) + " · " + nom(st.cheveux_c)], ["lunettes", "Lunettes", lib("lunettes", st.lunettes)],
+      ["acc", "Accessoire", st.acc === "aucun" ? "Aucun" : lib("acc", st.acc) + " · " + nom(st.acc_c)]];
+    rows.forEach(function (r) {
+      var b = el("button", "th-rr"); b.type = "button"; b.appendChild(el("span", "th-rk", r[1])); b.appendChild(el("span", "th-rv", r[2])); b.appendChild(el("span", "th-rm", "Modifier"));
+      b.addEventListener("click", function () { aller(r[0]); }); d.appendChild(b);
+    });
+    d.appendChild(el("p", "th-rp", "Dès 14,99 € l’unité · prix confirmé avant l’impression. Les yeux sont peints à la main."));
+    return d;
+  }
   function renderOpts() {
-    optsEl.textContent = ""; optsEl.setAttribute("aria-labelledby", "th-tab-" + tab); optsEl.scrollTop = 0;
+    optsEl.textContent = ""; optsEl.scrollTop = 0;
     tiles = []; sw = []; colH = {}; lastSig = sig();
+    var i = tabIdx(), q = el("div", "th-q"); q.appendChild(el("p", "th-step", "Étape " + (i + 1) + " sur " + TABS.length)); q.appendChild(el("h2", "th-qt", tabDef()[3])); optsEl.appendChild(q);
+    if (tab === "fin") { optsEl.appendChild(recap()); majUI(); return; }
     tabDef()[2].forEach(function (k) {
       var g = G[k]; if (g.si && !g.si(st)) return;
       var d = el("div", "th-g" + (g.sw ? " th-col" : "")), h = el("h3", "", g.t); d.appendChild(h); if (g.n) d.appendChild(el("p", "th-aide", g.n));
       if (g.ch) {
-        var grid = el("div", "th-grid"); d.appendChild(grid);
+        var grid = el("div", "th-grid" + (g.ch.length <= 4 ? " th-big" : "")); d.appendChild(grid);
         g.ch.forEach(function (c) {
           var b = el("button", "th-tile"); b.type = "button"; b.setAttribute("aria-pressed", String(st[k] === c[0]));
           var cv = document.createElement("canvas"); cv.width = cv.height = 192; cv.setAttribute("aria-hidden", "true"); b.appendChild(cv); b.appendChild(el("span", "th-tl", c[1]));
@@ -96,6 +122,7 @@
         colH[k] = h; var row = el("div", "th-row"); d.appendChild(row);
         valeurs(k).forEach(function (v) {
           var b = el("button", "th-sw"); b.type = "button"; b.style.background = hex(v); b.title = nom(v); b.setAttribute("aria-label", nom(v)); b.setAttribute("aria-pressed", String(st[k] === v));
+          if (k === "peau") b.classList.add("th-peau");
           b.addEventListener("click", function () { choisir(k, v); }); row.appendChild(b); sw.push({ b: b, k: k, v: v });
         });
       }
@@ -193,7 +220,7 @@
     setTimeout(flottantes, 250); setTimeout(function () { vgo = true; vignettes(); }, 900);
   }
   function fit() {
-    if (!ren) return; var w = view.clientWidth || 300, h = view.clientHeight || 300; ren.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .85 ? 34 : 26; cam.updateProjectionMatrix();
+    if (!ren) return; var w = view.clientWidth || 300, h = view.clientHeight || 300; ren.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .85 ? 36 : 33; cam.updateProjectionMatrix();
     cam.position.set(0, 25, 128); cam.lookAt(0, 19.5, 0);
   }
   function tick() {
@@ -267,6 +294,7 @@
   if (addBtn) addBtn.addEventListener("click", ajouter);
   if (randBtn) randBtn.addEventListener("click", auHasard);
   if (nextBtn) nextBtn.addEventListener("click", function () { var i = tabIdx() + 1; if (i < TABS.length) aller(TABS[i][0]); });
+  if (prevBtn) prevBtn.addEventListener("click", function () { var i = tabIdx() - 1; if (i >= 0) aller(TABS[i][0]); });
   renderTabs(); renderOpts(); majNext(); start();
   window.A77 = window.A77 || {}; window.A77.tete = { state: function () { return JSON.parse(JSON.stringify(st)); } };
 })();
