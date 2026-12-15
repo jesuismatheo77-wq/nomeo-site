@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="css/premium.css?v=2">
 <link rel="stylesheet" href="css/pays.css?v=5">
 <link rel="stylesheet" href="css/calme.css?v=11">
-<link rel="stylesheet" href="css/tete.css?v=15">
+<link rel="stylesheet" href="css/tete.css?v=17">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -124,36 +124,7 @@
 
 <a class="skip" href="#haut">Aller au contenu</a>
 <main id="haut" tabindex="-1">
-  <section class="tete-sec only-part" id="tete" aria-labelledby="t-tete">
-    <div class="wrap th-hero">
-      <div class="th-hero-txt">
-        <p class="th-kicker">Noméo · objets personnalisés imprimés en 3D</p>
-        <h1 class="th-title" id="t-tete">Crée ton <br>porte-clés tête.</h1>
-        <p class="th-lead">Six choix, un aperçu 3D en direct. On l’imprime, on peint les yeux et on l’assemble à la main. <a class="th-alt" href="#boutique">Voir la boutique</a></p>
-      </div>
-      <div class="th-exemples" id="th-sky" aria-label="Trois exemples de têtes, touche-en une pour l’essayer"><button type="button" class="th-fl" data-i="0" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="1" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="2" aria-label="Essayer cette tête"></button></div>
-    </div>
-    <div class="wrap th-appwrap"><div class="th-app" id="th-app">
-        <div class="th-view" id="th-view">
-          <canvas id="th-canvas" hidden aria-label="Aperçu 3D de ton porte-clés tête, à faire tourner"></canvas>
-          <button type="button" class="th-rand" id="th-rand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Au hasard</button>
-          <p class="th-hint">Fais-la tourner avec le doigt ou la souris</p>
-        </div>
-        <div class="th-panel">
-          <div class="th-tabs" id="th-tabs" aria-label="Étapes de la personnalisation"></div>
-          <div class="th-opts" id="th-opts"></div>
-          <div class="th-buy">
-            <div class="th-btns">
-              <button type="button" class="th-prev" id="th-prev" hidden>Retour</button>
-              <button type="button" class="th-next" id="th-next">Suivant</button>
-              <button type="button" class="th-add" id="th-add" hidden>Ajouter · 14,99&nbsp;€</button>
-            </div>
-            <p class="th-note" id="th-note" aria-live="polite">Imprimée en 3D, yeux peints à la main · prix confirmé avant l’impression</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  
   <section class="hero" id="essayer" aria-labelledby="titre">
     <div class="scene" id="view" data-state="idle">
       <svg class="fallback" viewBox="0 0 400 265" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
@@ -191,7 +162,7 @@
         <p class="hero-slogan only-part">Des cadeaux à votre nom, imprimés en 3D.</p>
         <p class="lead" hidden>Sous-verres, chevalets, porte-clés, plaques, signalétique&nbsp;: dessinés à vos couleurs et imprimés en 3D, d’une seule pièce à une série.</p>
         <p class="lead" id="lead-part">Boules de Noël, cœurs, porte-clés, plaques, dès 2,99&nbsp;€ la pièce. Écrivez votre nom, l’aperçu 3D vous montre l’objet avant l’impression. Livraison offerte dès 50&nbsp;€.</p>
-        <p class="actions"><a class="btn btn-glass only-part" href="#metiers" data-mode-go="pro">Je suis un professionnel</a><a class="btn btn-y only-pro" href="#parler">Demander une maquette gratuite <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-glass only-pro" href="#metiers">Voir les objets</a></p>
+        <p class="actions"><a class="btn btn-y only-part" href="#favoris">Voir les créations</a><a class="btn btn-glass only-part" href="#metiers" data-mode-go="pro">Je suis un professionnel</a><a class="btn btn-y only-pro" href="#parler">Demander une maquette gratuite <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-glass only-pro" href="#metiers">Voir les objets</a></p>
         <ul class="hp-facts only-pro"><li><b>Maquette 3D offerte</b><span>Vous validez avant toute impression</span></li><li><b>Dès 1 pièce</b><span>Le prix baisse avec la série</span></li><li><b>Votre logo redessiné</b><span>Une simple photo suffit</span></li></ul>
         <div class="hp-collage only-pro" aria-hidden="true"><span class="hp-o hp-o1 has-img" data-still="chevalet"><img class="still" src="img/stills/chevalet.webp" alt="" loading="lazy" decoding="async"></span><span class="hp-o hp-o2 has-img" data-still="sous-verre"><img class="still" src="img/stills/sous-verre.webp" alt="" loading="lazy" decoding="async"></span><span class="hp-o hp-o3 has-img" data-still="porte-cles"><img class="still" src="img/stills/porte-cles.webp" alt="" loading="lazy" decoding="async"></span><span class="hp-o hp-o4 has-img" data-still="qr"><img class="still" src="img/stills/qr.webp" alt="" loading="lazy" decoding="async"></span><span class="hp-o hp-o5 has-img" data-still="badge"><img class="still" src="img/stills/badge.webp" alt="" loading="lazy" decoding="async"></span></div>
       </div>
@@ -287,6 +258,59 @@
       </form>
     </div>
   </section>
+  <section class="sec sec-shop dark-band only-part" id="favoris" aria-labelledby="t-fav">
+    <div class="wrap">
+    <h2 class="fav-h" id="t-fav">Les favoris</h2>
+    <div class="feat-duo feat-trio feat-quad" id="pv-feat">
+      <div class="pv-feat pv-tete">
+        <div class="th-exemples" id="th-sky" aria-label="Trois exemples de têtes, touche-en une pour l’essayer"><button type="button" class="th-fl" data-i="0" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="1" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="2" aria-label="Essayer cette tête"></button></div>
+        <div class="pv-txt">
+          <h2>Porte-clés tête</h2>
+          <p>Ta tête en porte-clés : peau, coiffure, lunettes, accessoire et couleurs. Tu la vois tourner en 3D avant de commander.</p>
+          <p class="pv-price">À partir de 14,99&nbsp;€</p>
+          <button type="button" class="btn btn-y" data-tete-open>Créer ma tête</button>
+        </div>
+      </div>
+      <div class="pv-feat">
+        <img src="img/feat-lampe.webp?v=2" alt="Lampe flamme allumée dans le noir, un abat-jour à lamelles torsadées, avec un prénom sur le socle" width="1000" height="750" loading="lazy" decoding="async">
+        <div class="pv-txt">
+          <h2>Lampe moirée</h2>
+          <p>Un abat-jour à lamelles qui tourne à la main, le motif bouge comme une vague. Flamme ou droite, avec un prénom sur le socle ou rien.</p>
+          <p class="pv-price">À partir de 29,99&nbsp;€</p>
+          <button type="button" class="btn btn-y" id="lm-go">Choisir ma lampe</button>
+        </div>
+      </div>
+      
+      <div class="pv-feat">
+        <img src="img/stills/prenom-volume.webp" alt="Un prénom en lettres 3D sur son socle" width="600" height="375" loading="lazy" decoding="async">
+        <div class="pv-txt">
+          <h2>Prénom en volume</h2>
+          <p>Son prénom en grosses lettres 3D, à poser sur une étagère. Imprimé et verni à la main.</p>
+          <p class="pv-price">À partir de 8,99&nbsp;€</p>
+          <button type="button" class="btn btn-y" id="pv-go">Personnaliser</button>
+        </div>
+      </div>
+      <div class="pv-feat">
+        <img src="img/feat-vase.webp?v=2" alt="Trois vases torsadés jaune, blanc et rouge, chacun avec un prénom en relief" width="1000" height="750" loading="lazy" decoding="async">
+        <div class="pv-txt">
+          <h2>Vase à son prénom</h2>
+          <p>Une forme torsadée, un prénom discret, trois tailles. Imprimé et fini à la main.</p>
+          <p class="pv-price">À partir de 11,99&nbsp;€</p>
+          <button type="button" class="btn btn-y" id="va-go">Choisir mon vase</button>
+        </div>
+      </div>
+      <div class="pv-feat">
+        <img src="img/feat-pays.webp" alt="Porte-clés en relief de la France, jaune sur socle noir, avec son anneau" width="1000" height="750" loading="lazy" decoding="async">
+        <div class="pv-txt">
+          <h2>Porte-clés pays</h2>
+          <p>Le contour en relief de n’importe quel pays, avec ses montagnes. Cherche le tien dans la liste de 232 pays, vois-le avant de commander.</p>
+          <p class="pv-price">À partir de 7,99&nbsp;€</p>
+          <button type="button" class="btn btn-y" data-pays>Choisir mon pays</button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
   <section class="hero-lab only-part" id="portrait" aria-labelledby="t-lab">
     <div class="wrap">
       <span id="b-portraits"></span>
@@ -337,54 +361,6 @@
   <div class="wrap only-part"><div class="trustbar" role="list" aria-label="Nos engagements"><span role="listitem"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Fait main en France</span><span role="listitem"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Aperçu 3D avant impression</span><span role="listitem"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Modif. ou annulation avant impression</span></div></div>
 <section class="sec sec-shop dark-band only-part" id="boutique" aria-labelledby="t-shop">
     <div class="wrap">
-    <h2 class="fav-h" id="t-fav">Les favoris</h2>
-    <div class="feat-duo feat-trio feat-quad" id="pv-feat">
-      <div class="pv-feat">
-        <img src="img/feat-lampe.webp?v=2" alt="Lampe flamme allumée dans le noir, un abat-jour à lamelles torsadées, avec un prénom sur le socle" width="1000" height="750" loading="lazy" decoding="async">
-        <div class="pv-txt">
-          <h2>Lampe moirée</h2>
-          <p>Un abat-jour à lamelles qui tourne à la main, le motif bouge comme une vague. Flamme ou droite, avec un prénom sur le socle ou rien.</p>
-          <p class="pv-price">À partir de 29,99&nbsp;€</p>
-          <button type="button" class="btn btn-y" id="lm-go">Choisir ma lampe</button>
-        </div>
-      </div>
-      <div class="pv-feat">
-        <img src="img/tete-hero.webp" alt="Deux porte-clés tête personnalisables, l’un lisse avec un chignon et un nœud rose, l’autre à facettes avec des cheveux jaunes et des lunettes de soleil" width="1200" height="900" loading="lazy" decoding="async">
-        <div class="pv-txt">
-          <h2>Porte-clés tête</h2>
-          <p>Ta tête en porte-clés : un style, une coiffure, des lunettes, un accessoire et les couleurs que tu veux. Vois-la tourner en 3D avant de commander.</p>
-          <p class="pv-price">À partir de 14,99&nbsp;€</p>
-          <a class="btn btn-y" href="#tete">Créer ma tête</a>
-        </div>
-      </div>
-      <div class="pv-feat">
-        <img src="img/stills/prenom-volume.webp" alt="Un prénom en lettres 3D sur son socle" width="600" height="375" loading="lazy" decoding="async">
-        <div class="pv-txt">
-          <h2>Prénom en volume</h2>
-          <p>Son prénom en grosses lettres 3D, à poser sur une étagère. Imprimé et verni à la main.</p>
-          <p class="pv-price">À partir de 8,99&nbsp;€</p>
-          <button type="button" class="btn btn-y" id="pv-go">Personnaliser</button>
-        </div>
-      </div>
-      <div class="pv-feat">
-        <img src="img/feat-vase.webp?v=2" alt="Trois vases torsadés jaune, blanc et rouge, chacun avec un prénom en relief" width="1000" height="750" loading="lazy" decoding="async">
-        <div class="pv-txt">
-          <h2>Vase à son prénom</h2>
-          <p>Une forme torsadée, un prénom discret, trois tailles. Imprimé et fini à la main.</p>
-          <p class="pv-price">À partir de 11,99&nbsp;€</p>
-          <button type="button" class="btn btn-y" id="va-go">Choisir mon vase</button>
-        </div>
-      </div>
-      <div class="pv-feat">
-        <img src="img/feat-pays.webp" alt="Porte-clés en relief de la France, jaune sur socle noir, avec son anneau" width="1000" height="750" loading="lazy" decoding="async">
-        <div class="pv-txt">
-          <h2>Porte-clés pays</h2>
-          <p>Le contour en relief de n’importe quel pays, avec ses montagnes. Cherche le tien dans la liste de 232 pays, vois-le avant de commander.</p>
-          <p class="pv-price">À partir de 7,99&nbsp;€</p>
-          <button type="button" class="btn btn-y" data-pays>Choisir mon pays</button>
-        </div>
-      </div>
-    </div>
     <div class="shop-all" id="shop-all">
       <div class="shop-head">
         <h2 id="t-shop">Toute la boutique</h2>
@@ -1204,6 +1180,29 @@
   </div>
 </footer>
 
+<section class="tete-sec only-part" id="tete" role="dialog" aria-modal="true" aria-labelledby="t-tete" aria-hidden="true">
+    <div class="wrap th-bar"><h2 class="th-bar-t" id="t-tete">Ton porte-clés tête</h2><button type="button" class="th-close" id="th-close" aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Fermer</span></button></div>
+    <div class="wrap th-appwrap"><div class="th-app" id="th-app">
+        <div class="th-view" id="th-view">
+          <canvas id="th-canvas" hidden aria-label="Aperçu 3D de ton porte-clés tête, à faire tourner"></canvas>
+          <button type="button" class="th-rand" id="th-rand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Au hasard</button>
+          <p class="th-hint">Fais-la tourner avec le doigt ou la souris</p>
+        </div>
+        <div class="th-panel">
+          <div class="th-tabs" id="th-tabs" aria-label="Étapes de la personnalisation"></div>
+          <div class="th-opts" id="th-opts"></div>
+          <div class="th-buy">
+            <div class="th-btns">
+              <button type="button" class="th-prev" id="th-prev" hidden>Retour</button>
+              <button type="button" class="th-next" id="th-next">Suivant</button>
+              <button type="button" class="th-add" id="th-add" hidden>Ajouter · 14,99&nbsp;€</button>
+            </div>
+            <p class="th-note" id="th-note" aria-live="polite">Imprimée en 3D, yeux peints à la main · prix confirmé avant l’impression</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 <dialog class="menu" id="menu" aria-label="Menu">
   <div class="menu-in">
     <div class="menu-top">
@@ -1343,7 +1342,7 @@
 <script type="text/late" data-src="js/fonts.js?v=c8eb5816"></script>
 <script type="text/late" data-src="js/stage.js?v=audit2"></script>
 <script type="text/late" data-src="js/creator.js?v=8c48e43f"></script>
-<script type="text/late" data-src="js/tete.js?v=13"></script>
+<script type="text/late" data-src="js/tete.js?v=14"></script>
 <script type="text/late" data-src="js/pays.js?v=1"></script>
 <script type="text/late" data-src="js/teaser.js?v=841e8f51"></script>
 <script type="text/late" data-src="js/deco.js?v=4ed18bf2"></script>

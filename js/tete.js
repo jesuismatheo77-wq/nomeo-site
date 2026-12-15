@@ -1,4 +1,4 @@
-/* Noméo · « Ta tête en porte-clés » : aperçu 3D (mêmes formes que les pièces imprimées) + parcours guidé en 6 étapes, une question à la fois, sur un seul écran.
+/* Noméo · « Ta tête en porte-clés » : aperçu 3D (mêmes formes que les pièces imprimées) + parcours guidé en 6 étapes, une question à la fois, sur un seul écran, dans une fenêtre plein écran (ouverte par « Créer ma tête »).
    Chaque choix (coiffure, lunettes, accessoire, peau) est une petite image de la tête avec ce choix, dessinée par le même moteur 3D.
    Têtes flottantes autour du titre : elles sont dessinées par le même moteur 3D (aucune image en plus), et un clic les essaie.
    Ajoute la création au panier comme une création sur mesure (window.A77.addCustom) : le prix est confirmé avant impression. */
@@ -244,7 +244,7 @@
       off.render(sc, cm); var url = ""; try { url = off.domElement.toDataURL("image/webp", .92); } catch (e) {}
       sc.remove(g); mats.forEach(function (m) { m.dispose(); });
       var b = sky.querySelector('[data-i="' + i + '"]');
-      if (b && url) { var im = new Image(); im.alt = ""; im.width = 640; im.height = 640; im.decoding = "async"; im.src = url; b.appendChild(im); b.classList.add("is-on"); b.addEventListener("click", function () { appliquer(cfg); var v = document.getElementById("th-view"); if (v && v.getBoundingClientRect().top > innerHeight * .6) v.scrollIntoView({ behavior: "smooth", block: "center" }); }); }
+      if (b && url) { var im = new Image(); im.alt = ""; im.width = 640; im.height = 640; im.decoding = "async"; im.src = url; b.appendChild(im); b.classList.add("is-on"); b.addEventListener("click", function () { appliquer(cfg); ouvrir(b); }); }
       i++; setTimeout(suite, 60);
     })();
   }
@@ -289,12 +289,40 @@
     var code = JSON.stringify(st);
     api.addCustom({ key: "t" + hash(code), label: "Porte-clés tête", desc: resume().slice(0, 300), combo: "jaune-noir", qty: 1, tiers: PRIX, code: "tete:" + code });
     if (note) note.textContent = "Ajouté à ta commande. Tu peux en composer un autre.";
+    fermer(); var c = document.getElementById("cart"), cb = document.getElementById("cart-open"); if (cb && c && !c.open) setTimeout(function () { if (!c.open) cb.click(); }, 60);
   }
 
   if (addBtn) addBtn.addEventListener("click", ajouter);
   if (randBtn) randBtn.addEventListener("click", auHasard);
   if (nextBtn) nextBtn.addEventListener("click", function () { var i = tabIdx() + 1; if (i < TABS.length) aller(TABS[i][0]); });
   if (prevBtn) prevBtn.addEventListener("click", function () { var i = tabIdx() - 1; if (i >= 0) aller(TABS[i][0]); });
+
+  // ---------- fenêtre plein écran : le configurateur s'ouvre depuis la carte « Porte-clés tête » (ou une tête d'exemple), plus en haut de l'accueil
+  var ouvert = false, opener = null, pousse = false, inertes = [];
+  function rendreInerte(on) {
+    if (on) { inertes = []; Array.prototype.forEach.call(document.body.children, function (n) { if (n === root || /^(SCRIPT|STYLE|LINK|DIALOG|NOSCRIPT)$/.test(n.tagName) || n.inert) return; n.inert = true; inertes.push(n); }); }
+    else { inertes.forEach(function (n) { n.inert = false; }); inertes = []; }
+  }
+  function ouvrir(src) {
+    if (ouvert) return; ouvert = true; opener = src || document.activeElement;
+    document.documentElement.classList.add("th-open"); root.setAttribute("aria-hidden", "false"); rendreInerte(true); root.scrollTop = 0;
+    if (location.hash !== "#tete") { try { history.pushState({ th: 1 }, "", "#tete"); pousse = true; } catch (e) {} }
+    var c = document.getElementById("th-close"); if (c) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+    try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+  }
+  function fermer(depuisHistorique) {
+    if (!ouvert) return; ouvert = false;
+    document.documentElement.classList.remove("th-open"); root.setAttribute("aria-hidden", "true"); rendreInerte(false);
+    if (!depuisHistorique && location.hash === "#tete") { try { if (pousse) history.back(); else history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+    pousse = false;
+    if (opener && opener.focus && document.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-tete-open]"); if (b) { e.preventDefault(); ouvrir(b); } });
+  var cl = document.getElementById("th-close"); if (cl) cl.addEventListener("click", function () { fermer(); });
+  document.addEventListener("keydown", function (e) { if (ouvert && e.key === "Escape") { e.preventDefault(); fermer(); } });
+  function surHistorique() { if (location.hash === "#tete") ouvrir(); else fermer(true); }
+  window.addEventListener("popstate", surHistorique); window.addEventListener("hashchange", surHistorique);
+  if (location.hash === "#tete") ouvrir();
   renderTabs(); renderOpts(); majNext(); start();
   window.A77 = window.A77 || {}; window.A77.tete = { state: function () { return JSON.parse(JSON.stringify(st)); } };
 })();
