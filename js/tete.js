@@ -5,38 +5,46 @@
 (function () {
   "use strict";
   var root = document.getElementById("tete"); if (!root) return;
-  var PARTS_URL = "js/tete-parts.json?v=9", KEY = "nomeo-tete-v1";
+  var PARTS_URL = "js/tete-parts.json?v=10", KEY = "nomeo-tete-v1";
   var PRIX = [14.99, 13.49, 12.49, 11.49, 10.49];                                   // 1, 10, 25, 50, 100 pièces
   var COL = { noir: ["Noir", "#1E2024"], brun: ["Brun", "#4A2C1A"], beige: ["Beige", "#D2B58F"], jaune: ["Jaune", "#F4C20D"], orange: ["Orange", "#F07A1A"], rouge: ["Rouge", "#C2272D"],
               rose: ["Rose", "#E76F9A"], blanc: ["Blanc", "#F2F0EA"], gris: ["Gris", "#8B9097"], bleu: ["Bleu", "#1F5FBF"], vert: ["Vert", "#1B8F4B"], menthe: ["Menthe", "#86CDB0"] };
   var PEAU = { "peau-ivoire": ["Ivoire", "#EDCDB1"], "peau-sable": ["Sable", "#D6A57C"], "peau-caramel": ["Caramel", "#AE7347"], "peau-brun": ["Brun foncé", "#5C3420"] };
   var COUL = Object.keys(COL);
   var COIFF = [["aucun", "Aucune"], ["courts", "Courts"], ["pics", "En pics"], ["chignon", "Chignon"], ["queue", "Queue de cheval"], ["afro", "Afro"], ["boucles", "Boucles"],
-               ["carre", "Carré"], ["mi-longs", "Ondulés"], ["longs", "Longs à raie"], ["iroquoise", "Iroquoise"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]];
-  var DEF = { peau: "peau-sable", yeux: "croix", bouche: "oui", cheveux: "chignon", cheveux_c: "brun", lunettes: "aucune", acc: "aucun", acc_c: "rose" };
+               ["carre", "Carré"], ["mi-longs", "Ondulés"], ["longs", "Longs à raie"], ["iroquoise", "Iroquoise"]];
+  var CHAP = [["aucun", "Aucun"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]];
+  var DEF = { peau: "peau-sable", yeux: "croix", bouche: "oui", cheveux: "chignon", cheveux_c: "brun", chapeau: "aucun", chapeau_c: "rouge", pompon_c: "blanc", lunettes: "aucune", acc: "aucun", acc_c: "rose" };
   var G = {                                                                          // g : groupes de choix ; chaque onglet en réunit un ou deux
     peau: { t: "Peau", sw: Object.keys(PEAU) },
     yeux: { t: "Yeux", n: "Les yeux sont peints à la main sur ta tête.", ch: [["croix", "En croix"], ["ovales", "Ovales"]] },
     bouche: { t: "Bouche", ch: [["oui", "Avec bouche"], ["non", "Sans bouche"]] },
+    coiff_x: { t: "Coiffure", txt: "Tu as choisi un chapeau : il cache les cheveux. Choisis une coiffure pour l’enlever.", si: function (s) { return s.chapeau !== "aucun"; } },
     cheveux: { t: "Coiffure", ch: COIFF },
-    cheveux_c: { t: "Couleur", sw: COUL, si: function (s) { return s.cheveux !== "aucun"; } },
+    cheveux_c: { t: "Couleur", sw: COUL, si: function (s) { return s.cheveux !== "aucun" && s.chapeau === "aucun"; } },
+    chapeau: { t: "Chapeau", ch: CHAP },
+    chapeau_c: { t: "Couleur du chapeau", sw: COUL, si: function (s) { return s.chapeau !== "aucun"; } },
+    pompon_c: { t: "Couleur du pompon", sw: COUL, si: function (s) { return s.chapeau === "bonnet"; } },
     lunettes: { t: "Lunettes", ch: [["aucune", "Aucune"], ["rondes", "Rondes"], ["carrees", "Carrées"], ["soleil", "De soleil"]] },
-    acc: { t: "Accessoire", ch: [["aucun", "Aucun"], ["noeud", "Nœud"], ["oreilles-chat", "Oreilles de chat"], ["couronne", "Couronne"], ["bandeau", "Bandeau"]] },
-    acc_c: { t: "Couleur", sw: COUL, si: function (s) { return s.acc !== "aucun"; } }
+    acc_x: { t: "Accessoire", txt: "Pas d’accessoire avec un chapeau : il passerait à travers. Enlève le chapeau pour en choisir un.", si: function (s) { return s.chapeau !== "aucun"; } },
+    acc: { t: "Accessoire", ch: [["aucun", "Aucun"], ["noeud", "Nœud"], ["oreilles-chat", "Oreilles de chat"], ["couronne", "Couronne"], ["bandeau", "Bandeau"]], si: function (s) { return s.chapeau === "aucun"; } },
+    acc_c: { t: "Couleur", sw: COUL, si: function (s) { return s.acc !== "aucun" && s.chapeau === "aucun"; } }
   };
   var SV = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var ICONS = {                                                                      // icônes fixes des onglets (aucune donnée du visiteur)
     visage: SV + '<circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="11" r=".9" fill="currentColor"/><circle cx="15" cy="11" r=".9" fill="currentColor"/><path d="M9 15c1.6 1.4 4.4 1.4 6 0"/></svg>',
     coiffure: SV + '<path d="M5 14c0-5.500 3-9 7-9s7 3.500 7 9"/><path d="M5.500 12c3 0 5-2 6-4 1 2.500 3.500 4 7 4"/><path d="M6 14v4m12-4v4"/></svg>',
+    chapeau: SV + '<path d="M5 15c0-5 3-8 7-8s7 3 7 8"/><path d="M3.500 15h17M16 15c1.500 0 4 .8 4.500 2"/><circle cx="12" cy="5.500" r="1.300"/></svg>',
     lunettes: SV + '<circle cx="7" cy="13.500" r="3.500"/><circle cx="17" cy="13.500" r="3.500"/><path d="M10.500 13c1-.8 2-.8 3 0M3.500 12.500 2 9.500m18.500 3L22 9.500"/></svg>',
     acc: SV + '<path d="M4 18V8l4.500 4L12 5l3.500 7L20 8v10z"/><path d="M4 21h16"/></svg>'
   };
   var TABS = [                                                                       // étapes du parcours : [id, nom court, groupes, question]
     ["peau", "Peau", ["peau"], "Quelle couleur de peau ?"],
     ["visage", "Visage", ["yeux", "bouche"], "Quel visage ?"],
-    ["coiffure", "Coiffure", ["cheveux_c", "cheveux"], "Quelle coiffure ?"],
+    ["coiffure", "Coiffure", ["coiff_x", "cheveux_c", "cheveux"], "Quelle coiffure ?"],
+    ["chapeau", "Chapeau", ["chapeau", "chapeau_c", "pompon_c"], "Un chapeau ?"],
     ["lunettes", "Lunettes", ["lunettes"], "Des lunettes ?"],
-    ["acc", "Accessoire", ["acc_c", "acc"], "Un accessoire ?"],
+    ["acc", "Accessoire", ["acc_x", "acc_c", "acc"], "Un accessoire ?"],
     ["fin", "Terminé", [], "C’est prêt !"]
   ];
   var SPRITES = [                                                                    // les trois exemples du haut de page (clic = les essayer)
@@ -44,19 +52,20 @@
     { peau: "peau-caramel", yeux: "ovales", bouche: "oui", cheveux: "pics", cheveux_c: "jaune", lunettes: "soleil", acc: "couronne", acc_c: "rouge" },
     { peau: "peau-brun", yeux: "croix", bouche: "oui", cheveux: "afro", cheveux_c: "noir", lunettes: "rondes", acc: "bandeau", acc_c: "bleu" }
   ];
-  function valeurs(k) { var g = G[k]; return g.ch ? g.ch.map(function (c) { return c[0]; }) : Array.isArray(g.sw) ? g.sw : Object.keys(g.sw); }
+  function valeurs(k) { var g = G[k]; if (g.txt) return []; return g.ch ? g.ch.map(function (c) { return c[0]; }) : Array.isArray(g.sw) ? g.sw : Object.keys(g.sw); }
   var st = load(), tab = "peau", view = document.getElementById("th-view"), canvas = document.getElementById("th-canvas"), optsEl = document.getElementById("th-opts"), tabsEl = document.getElementById("th-tabs"),
       note = document.getElementById("th-note"), addBtn = document.getElementById("th-add"), nextBtn = document.getElementById("th-next"), prevBtn = document.getElementById("th-prev"), randBtn = document.getElementById("th-rand"), sky = document.getElementById("th-sky");
   var pend = [], tiles = [], sw = [], colH = {}, lastSig = "", vgo = false, tren = null, tsc = null, tcam = null, tqid = 0;
   var three = null, parts = null, meshes = {}, gcache = {}, pivot, ren, cam, scn, raf = 0, drag = null, idleAt = 0, vis = true, ready = false;
 
-  function load() { var s = Object.assign({}, DEF); try { var j = JSON.parse(localStorage.getItem(KEY) || "{}"); Object.keys(DEF).forEach(function (k) { if (typeof j[k] === "string") s[k] = j[k]; }); } catch (e) {} return valid(s); }
+  function load() { var s = Object.assign({}, DEF); try { var j = JSON.parse(localStorage.getItem(KEY) || "{}"); Object.keys(DEF).forEach(function (k) { if (typeof j[k] === "string") s[k] = j[k]; }); if (j.cheveux === "casquette" || j.cheveux === "bonnet") { s.chapeau = j.cheveux; s.chapeau_c = j.cheveux_c || s.chapeau_c; s.cheveux = DEF.cheveux; } } catch (e) {} return valid(s); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function valid(s) {
     Object.keys(G).forEach(function (k) {
-      var ok = valeurs(k);
+      if (G[k].txt) return; var ok = valeurs(k);
       if (ok.indexOf(s[k]) < 0) s[k] = DEF[k];
     });
+    if (s.chapeau !== "aucun") s.acc = "aucun";                                      // un accessoire traverserait le chapeau : impossible
     return s;
   }
   function hex(k) { return (COL[k] || PEAU[k] || ["", "#888888"])[1]; }
@@ -66,7 +75,8 @@
 
   function resume() {
     var p = ["peau " + nom(st.peau).toLowerCase(), "yeux " + (st.yeux === "ovales" ? "ovales" : "en croix") + " (peints à la main)", st.bouche === "non" ? "sans bouche" : "avec bouche"];
-    p.push(st.cheveux === "aucun" ? "sans coiffure" : "coiffure " + lib("cheveux", st.cheveux).toLowerCase() + " " + nom(st.cheveux_c).toLowerCase());
+    if (st.chapeau !== "aucun") p.push(lib("chapeau", st.chapeau).toLowerCase() + " " + nom(st.chapeau_c).toLowerCase() + (st.chapeau === "bonnet" ? ", pompon " + nom(st.pompon_c).toLowerCase() : ""));
+    else p.push(st.cheveux === "aucun" ? "sans coiffure" : "coiffure " + lib("cheveux", st.cheveux).toLowerCase() + " " + nom(st.cheveux_c).toLowerCase());
     if (st.lunettes !== "aucune") p.push("lunettes " + lib("lunettes", st.lunettes).toLowerCase());
     if (st.acc !== "aucun") p.push(lib("acc", st.acc).toLowerCase() + " " + nom(st.acc_c).toLowerCase());
     return "Porte-clés tête : " + p.join(", ");
@@ -94,7 +104,8 @@
   }
   function recap() {
     var d = el("div", "th-recap"), rows = [["peau", "Peau", nom(st.peau)], ["visage", "Yeux", lib("yeux", st.yeux)], ["visage", "Bouche", lib("bouche", st.bouche)],
-      ["coiffure", "Coiffure", st.cheveux === "aucun" ? "Aucune" : lib("cheveux", st.cheveux) + " · " + nom(st.cheveux_c)], ["lunettes", "Lunettes", lib("lunettes", st.lunettes)],
+      ["coiffure", "Coiffure", st.chapeau !== "aucun" ? "Cachée par le chapeau" : st.cheveux === "aucun" ? "Aucune" : lib("cheveux", st.cheveux) + " · " + nom(st.cheveux_c)],
+      ["chapeau", "Chapeau", st.chapeau === "aucun" ? "Aucun" : lib("chapeau", st.chapeau) + " · " + nom(st.chapeau_c) + (st.chapeau === "bonnet" ? " · pompon " + nom(st.pompon_c).toLowerCase() : "")], ["lunettes", "Lunettes", lib("lunettes", st.lunettes)],
       ["acc", "Accessoire", st.acc === "aucun" ? "Aucun" : lib("acc", st.acc) + " · " + nom(st.acc_c)]];
     rows.forEach(function (r) {
       var b = el("button", "th-rr"); b.type = "button"; b.appendChild(el("span", "th-rk", r[1])); b.appendChild(el("span", "th-rv", r[2])); b.appendChild(el("span", "th-rm", "Modifier"));
@@ -110,11 +121,12 @@
     if (tab === "fin") { optsEl.appendChild(recap()); majUI(); return; }
     tabDef()[2].forEach(function (k) {
       var g = G[k]; if (g.si && !g.si(st)) return;
+      if (g.txt) { var dx = el("div", "th-g"); dx.appendChild(el("h3", "", g.t)); dx.appendChild(el("p", "th-aide", g.txt)); optsEl.appendChild(dx); return; }
       var d = el("div", "th-g" + (g.sw ? " th-col" : "")), h = el("h3", "", g.t); d.appendChild(h); if (g.n) d.appendChild(el("p", "th-aide", g.n));
       if (g.ch) {
         var grid = el("div", "th-grid" + (g.ch.length <= 4 ? " th-big" : "")); d.appendChild(grid);
         g.ch.forEach(function (c) {
-          var b = el("button", "th-tile"); b.type = "button"; b.setAttribute("aria-pressed", String(st[k] === c[0]));
+          var b = el("button", "th-tile"); b.type = "button"; b.setAttribute("aria-pressed", String(st[k] === c[0] && !(k === "cheveux" && st.chapeau !== "aucun")));
           var cv = document.createElement("canvas"); cv.width = cv.height = 192; cv.setAttribute("aria-hidden", "true"); b.appendChild(cv); b.appendChild(el("span", "th-tl", c[1]));
           b.addEventListener("click", function () { choisir(k, c[0]); }); grid.appendChild(b); tiles.push({ b: b, k: k, v: c[0], cv: cv });
         });
@@ -131,21 +143,22 @@
     majUI(); vignettes();
   }
   function majUI() {
-    tiles.forEach(function (t) { t.b.setAttribute("aria-pressed", String(st[t.k] === t.v)); });
+    tiles.forEach(function (t) { t.b.setAttribute("aria-pressed", String(st[t.k] === t.v && !(t.k === "cheveux" && st.chapeau !== "aucun"))); });
     sw.forEach(function (t) { t.b.setAttribute("aria-pressed", String(st[t.k] === t.v)); });
     Object.keys(colH).forEach(function (k) { colH[k].textContent = G[k].t + " · " + nom(st[k]); });
   }
   function choisir(k, v) {
-    st[k] = v; valid(st); save();
+    st[k] = v; if (k === "cheveux") st.chapeau = "aucun"; valid(st); save();
     if (sig() !== lastSig) renderOpts(); else { majUI(); if (G[k].sw) vignettes(); }   // choisir dans une grille ne change pas ses propres images ; changer une couleur, si
     majScene(); if (note) note.textContent = "Imprimée en 3D, yeux peints à la main · prix confirmé avant l’impression";
   }
   function appliquer(cfg) { st = valid(Object.assign({}, cfg)); save(); renderOpts(); majScene(); if (note) note.textContent = "Imprimée en 3D, yeux peints à la main · prix confirmé avant l’impression"; }
   function auHasard() {
     function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-    var coul = pick(COUL), cfg = { peau: pick(Object.keys(PEAU)), yeux: pick(["croix", "ovales"]), bouche: Math.random() < .6 ? "oui" : "non", cheveux: pick(COIFF)[0], cheveux_c: coul,
+    var coul = pick(COUL), cfg = { peau: pick(Object.keys(PEAU)), yeux: pick(["croix", "ovales"]), bouche: Math.random() < .6 ? "oui" : "non", cheveux: pick(COIFF)[0], cheveux_c: coul, chapeau: "aucun", chapeau_c: pick(COUL), pompon_c: pick(["blanc", "blanc", "jaune", "rouge", "rose"]),
       lunettes: Math.random() < .55 ? "aucune" : pick(["rondes", "carrees", "soleil"]), acc: Math.random() < .5 ? "aucun" : pick(["noeud", "oreilles-chat", "couronne", "bandeau"]), acc_c: pick(COUL) };
     if (Math.random() < .12) cfg.cheveux = "aucun";
+    if (Math.random() < .2) { cfg.chapeau = pick(["casquette", "bonnet"]); cfg.acc = "aucun"; }
     appliquer(cfg); idleAt = 0;
   }
 
@@ -184,12 +197,13 @@
     return m;
   }
   function liste(s) {                                                               // pièces à montrer pour une configuration : [[maillage, couleur], …]
-    var h = s.cheveux, L = [["tete-lisse", hex(s.peau)], ["sourcils", hex("noir")]];
+    var cp = s.chapeau || "aucun", h = cp !== "aucun" ? cp : s.cheveux, hc = cp !== "aucun" ? s.chapeau_c : s.cheveux_c, ac = cp !== "aucun" ? "aucun" : s.acc, L = [["tete-lisse", hex(s.peau)], ["sourcils", hex("noir")]];
     if (s.bouche !== "non") L.push(["bouche", hex("noir")]);
     if (s.yeux === "ovales") L.push(["yeux-blanc", hex("blanc")], ["yeux-iris", hex("brun")], ["yeux-pupille", hex("noir")]); else L.push(["yeux-croix", hex("noir")]);
-    if (h !== "aucun") L.push(["hair-" + h + "-lisse", hex(s.cheveux_c)]); else L.push(["anneau", hex(s.peau)]);      // l'anneau fait partie de la coiffure
+    if (h !== "aucun") L.push(["hair-" + h + "-lisse", hex(hc)]); else L.push(["anneau", hex(s.peau)]);
+    if (h === "bonnet") L.push(["pompon-bonnet-lisse", hex(s.pompon_c || "blanc")]);      // l'anneau fait partie de la coiffure
     if (s.lunettes !== "aucune") { L.push(["lun-" + s.lunettes + "-lisse", hex("noir")]); if (s.lunettes === "soleil") L.push(["verres-lisse", hex("noir")]); }
-    if (s.acc !== "aucun") L.push(["acc-" + s.acc + "-" + h + "-lisse", hex(s.acc_c)]);
+    if (ac !== "aucun") L.push(["acc-" + ac + "-" + h + "-lisse", hex(s.acc_c)]);
     return L;
   }
   function mesh(name) {
@@ -286,7 +300,8 @@
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(36); }
   function ajouter() {
     var api = window.A77; if (!api || !api.addCustom) { if (note) note.textContent = "Le panier n’est pas encore prêt, réessaie dans un instant."; return; }
-    var code = JSON.stringify(st);
+    var o = Object.assign({}, st); if (o.chapeau !== "aucun") { o.cheveux = o.chapeau; o.cheveux_c = o.chapeau_c; o.acc = "aucun"; } else o.pompon_c = "blanc"; delete o.chapeau; delete o.chapeau_c;
+    var code = JSON.stringify(o);
     api.addCustom({ key: "t" + hash(code), label: "Porte-clés tête", desc: resume().slice(0, 300), combo: "jaune-noir", qty: 1, tiers: PRIX, code: "tete:" + code });
     if (note) note.textContent = "Ajouté à ta commande. Tu peux en composer un autre.";
     fermer(); var c = document.getElementById("cart"), cb = document.getElementById("cart-open"); if (cb && c && !c.open) setTimeout(function () { if (!c.open) cb.click(); }, 60);

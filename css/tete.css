@@ -105,7 +105,7 @@ html body #tete .th-lead{display:none}
 #tete .th-view{height:clamp(170px,27svh,300px)}
 
 /* progression : 6 pastilles numérotées, cliquables */
-#tete .th-tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:2px 0 6px}
+#tete .th-tabs{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:2px 0 6px}
 html body #tete .th-tab{min-height:44px;padding:2px 0;border:0!important;border-radius:12px;background:transparent!important;gap:2px}
 #tete .th-dot{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--cm-line2);font-size:.78rem;font-weight:600;color:var(--cm-soft)}
 html body #tete .th-tab[data-done="true"] .th-dot{background:var(--cm-y);border-color:var(--cm-y);color:#1C1704}
