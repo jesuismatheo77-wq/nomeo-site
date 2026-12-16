@@ -5,14 +5,14 @@
 (function () {
   "use strict";
   var root = document.getElementById("tete"); if (!root) return;
-  var PARTS_URL = "js/tete-parts.json?v=8", KEY = "nomeo-tete-v1";
+  var PARTS_URL = "js/tete-parts.json?v=9", KEY = "nomeo-tete-v1";
   var PRIX = [14.99, 13.49, 12.49, 11.49, 10.49];                                   // 1, 10, 25, 50, 100 pièces
   var COL = { noir: ["Noir", "#1E2024"], brun: ["Brun", "#4A2C1A"], beige: ["Beige", "#D2B58F"], jaune: ["Jaune", "#F4C20D"], orange: ["Orange", "#F07A1A"], rouge: ["Rouge", "#C2272D"],
               rose: ["Rose", "#E76F9A"], blanc: ["Blanc", "#F2F0EA"], gris: ["Gris", "#8B9097"], bleu: ["Bleu", "#1F5FBF"], vert: ["Vert", "#1B8F4B"], menthe: ["Menthe", "#86CDB0"] };
   var PEAU = { "peau-ivoire": ["Ivoire", "#EDCDB1"], "peau-sable": ["Sable", "#D6A57C"], "peau-caramel": ["Caramel", "#AE7347"], "peau-brun": ["Brun foncé", "#5C3420"] };
   var COUL = Object.keys(COL);
   var COIFF = [["aucun", "Aucune"], ["courts", "Courts"], ["pics", "En pics"], ["chignon", "Chignon"], ["queue", "Queue de cheval"], ["afro", "Afro"], ["boucles", "Boucles"],
-               ["mi-longs", "Mi-longs"], ["carre", "Carré"], ["iroquoise", "Iroquoise"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]];
+               ["carre", "Carré"], ["mi-longs", "Ondulés"], ["longs", "Longs à raie"], ["iroquoise", "Iroquoise"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]];
   var DEF = { peau: "peau-sable", yeux: "croix", bouche: "oui", cheveux: "chignon", cheveux_c: "brun", lunettes: "aucune", acc: "aucun", acc_c: "rose" };
   var G = {                                                                          // g : groupes de choix ; chaque onglet en réunit un ou deux
     peau: { t: "Peau", sw: Object.keys(PEAU) },
