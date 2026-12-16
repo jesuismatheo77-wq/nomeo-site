@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var root = document.getElementById("tete"); if (!root) return;
-  var PARTS_URL = "js/tete-parts.json?v=10", KEY = "nomeo-tete-v1";
+  var PARTS_URL = "js/tete-parts.json?v=11", KEY = "nomeo-tete-v1";
   var PRIX = [14.99, 13.49, 12.49, 11.49, 10.49];                                   // 1, 10, 25, 50, 100 pièces
   var COL = { noir: ["Noir", "#1E2024"], brun: ["Brun", "#4A2C1A"], beige: ["Beige", "#D2B58F"], jaune: ["Jaune", "#F4C20D"], orange: ["Orange", "#F07A1A"], rouge: ["Rouge", "#C2272D"],
               rose: ["Rose", "#E76F9A"], blanc: ["Blanc", "#F2F0EA"], gris: ["Gris", "#8B9097"], bleu: ["Bleu", "#1F5FBF"], vert: ["Vert", "#1B8F4B"], menthe: ["Menthe", "#86CDB0"] };
@@ -13,6 +13,7 @@
   var COUL = Object.keys(COL);
   var COIFF = [["aucun", "Aucune"], ["courts", "Courts"], ["pics", "En pics"], ["chignon", "Chignon"], ["queue", "Queue de cheval"], ["afro", "Afro"], ["boucles", "Boucles"],
                ["carre", "Carré"], ["mi-longs", "Ondulés"], ["longs", "Longs à raie"], ["iroquoise", "Iroquoise"]];
+  var SANS_BR = ["carre", "mi-longs", "longs", "boucles", "afro"];                      // coiffures qui couvrent les tempes : lunettes sans branches
   var CHAP = [["aucun", "Aucun"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]];
   var DEF = { peau: "peau-sable", yeux: "croix", bouche: "oui", cheveux: "chignon", cheveux_c: "brun", chapeau: "aucun", chapeau_c: "rouge", pompon_c: "blanc", lunettes: "aucune", acc: "aucun", acc_c: "rose" };
   var G = {                                                                          // g : groupes de choix ; chaque onglet en réunit un ou deux
@@ -28,7 +29,7 @@
     lunettes: { t: "Lunettes", ch: [["aucune", "Aucune"], ["rondes", "Rondes"], ["carrees", "Carrées"], ["soleil", "De soleil"]] },
     acc_x: { t: "Accessoire", txt: "Pas d’accessoire avec un chapeau : il passerait à travers. Enlève le chapeau pour en choisir un.", si: function (s) { return s.chapeau !== "aucun"; } },
     acc: { t: "Accessoire", ch: [["aucun", "Aucun"], ["noeud", "Nœud"], ["oreilles-chat", "Oreilles de chat"], ["couronne", "Couronne"], ["bandeau", "Bandeau"]], si: function (s) { return s.chapeau === "aucun"; } },
-    acc_c: { t: "Couleur", sw: COUL, si: function (s) { return s.acc !== "aucun" && s.chapeau === "aucun"; } }
+    acc_c: { t: "Couleur", sw: COUL, si: function (s) { return s.acc !== "aucun" && s.acc !== "couronne" && s.chapeau === "aucun"; } }
   };
   var SV = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var ICONS = {                                                                      // icônes fixes des onglets (aucune donnée du visiteur)
@@ -65,6 +66,7 @@
       if (G[k].txt) return; var ok = valeurs(k);
       if (ok.indexOf(s[k]) < 0) s[k] = DEF[k];
     });
+    if (s.acc === "couronne") s.acc_c = "jaune";                                      // la couronne n'existe qu'en jaune
     if (s.chapeau !== "aucun") s.acc = "aucun";                                      // un accessoire traverserait le chapeau : impossible
     return s;
   }
@@ -202,7 +204,7 @@
     if (s.yeux === "ovales") L.push(["yeux-blanc", hex("blanc")], ["yeux-iris", hex("brun")], ["yeux-pupille", hex("noir")]); else L.push(["yeux-croix", hex("noir")]);
     if (h !== "aucun") L.push(["hair-" + h + "-lisse", hex(hc)]); else L.push(["anneau", hex(s.peau)]);
     if (h === "bonnet") L.push(["pompon-bonnet-lisse", hex(s.pompon_c || "blanc")]);      // l'anneau fait partie de la coiffure
-    if (s.lunettes !== "aucune") { L.push(["lun-" + s.lunettes + "-lisse", hex("noir")]); if (s.lunettes === "soleil") L.push(["verres-lisse", hex("noir")]); }
+    if (s.lunettes !== "aucune") { L.push(["lun-" + s.lunettes + (SANS_BR.indexOf(h) >= 0 ? "-sb" : "") + "-lisse", hex("noir")]); if (s.lunettes === "soleil") L.push(["verres-lisse", hex("noir")]); }
     if (ac !== "aucun") L.push(["acc-" + ac + "-" + h + "-lisse", hex(s.acc_c)]);
     return L;
   }

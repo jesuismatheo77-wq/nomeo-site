@@ -63,7 +63,7 @@ html body #tete .th-tile[aria-pressed="true"]{border-color:var(--cm-y);backgroun
 #tete .th-tile canvas{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:10px;opacity:0;transition:opacity .25s ease}
 #tete .th-tile canvas.is-on{opacity:1}
 #tete .th-tile[aria-pressed="true"]::after{content:"";position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;background:var(--cm-y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1704' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/12px no-repeat}
-#tete .th-row{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-2px;padding:3px 2px 5px;-webkit-overflow-scrolling:touch}
+#tete .th-row{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;margin-inline:-2px;padding:3px 2px 5px;-webkit-overflow-scrolling:touch}
 #tete .th-row::-webkit-scrollbar{display:none}
 #tete .th-sw{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid rgba(239,233,219,.3);padding:0;cursor:pointer;transition:transform .15s}
 #tete .th-sw:hover{transform:scale(1.06)}
