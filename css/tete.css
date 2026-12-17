@@ -240,3 +240,15 @@ html body #tete .th-tile{padding:5px 5px 8px;border-radius:16px;gap:3px}
   #tete .th-note{display:none}                                             /* le prix confirmé avant impression est rappelé dans le récapitulatif */
   #tete .th-buy{padding-top:8px}
 }
+
+/* ===== v20 : les couleurs ne prennent plus la moitié de l'écran : une seule ligne, et les choix (images) gardent la place ===== */
+#tete .th-g.th-col{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:10px;row-gap:4px;padding:6px 0 4px}
+#tete .th-g.th-col>h3{margin:0;font-size:.82rem;font-weight:600;white-space:nowrap}
+#tete .th-g.th-col>.th-aide{margin:0;font-size:.72rem;text-align:right;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tete .th-g.th-col>.th-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:0;padding:0}
+#tete .th-g.th-col>.th-row .th-sw{width:100%;height:auto;aspect-ratio:1;max-width:36px;justify-self:center}
+#tete .th-g.th-col>.th-row:has(.th-peau){grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#tete .th-g.th-col>.th-row .th-sw.th-peau{width:100%;max-width:none;aspect-ratio:1.5;border-radius:14px}
+@media(max-width:700px){#tete .th-g.th-col>.th-aide{display:none}}
+#tete .th-grid.th-tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tete .th-grid.th-tri .th-tl{font-size:.9rem;font-weight:600}
