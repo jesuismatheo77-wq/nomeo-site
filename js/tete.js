@@ -11,7 +11,7 @@
               rose: ["Rose", "#E76F9A"], blanc: ["Blanc", "#F2F0EA"], gris: ["Gris", "#8B9097"], bleu: ["Bleu", "#1F5FBF"], vert: ["Vert", "#1B8F4B"], menthe: ["Menthe", "#86CDB0"] };
   var PEAU = { "peau-ivoire": ["Ivoire", "#EDCDB1"], "peau-sable": ["Sable", "#D6A57C"], "peau-caramel": ["Caramel", "#AE7347"], "peau-brun": ["Brun foncé", "#5C3420"] };
   var COUL = Object.keys(COL);
-  var COIFF = [["aucun", "Aucune"], ["courts", "Courts"], ["pics", "En pics"], ["chignon", "Chignon"], ["queue", "Queue de cheval"], ["afro", "Afro"], ["boucles", "Boucles"],
+  var COIFF = [["aucun", "Aucune"], ["courts", "Courts"], ["pics", "Fluffy"], ["chignon", "Chignon"], ["queue", "Queue de cheval"], ["afro", "Afro"], ["boucles", "Boucles"],
                ["carre", "Carré"], ["mi-longs", "Ondulés"], ["longs", "Longs à raie"], ["mulet", "Mulet"], ["iroquoise", "Iroquoise"]];
   var SANS_BR = ["carre", "mi-longs", "longs", "boucles", "afro"];                      // coiffures qui couvrent les tempes : lunettes sans branches
   var CHAP = [["aucun", "Aucun"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]];
