@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var root = document.getElementById("tete"); if (!root) return;
-  var PARTS_URL = "js/tete-parts.json?v=17", KEY = "nomeo-tete-v1";
+  var PARTS_URL = "js/tete-parts.json?v=18", KEY = "nomeo-tete-v1";
   var PRIX = [14.99, 13.49, 12.49, 11.49, 10.49];                                   // 1, 10, 25, 50, 100 pièces
   var COL = { noir: ["Noir", "#1E2024"], brun: ["Brun", "#4A2C1A"], beige: ["Beige", "#D2B58F"], jaune: ["Jaune", "#F4C20D"], orange: ["Orange", "#F07A1A"], rouge: ["Rouge", "#C2272D"],
               rose: ["Rose", "#E76F9A"], blanc: ["Blanc", "#F2F0EA"], gris: ["Gris", "#8B9097"], bleu: ["Bleu", "#1F5FBF"], vert: ["Vert", "#1B8F4B"], menthe: ["Menthe", "#86CDB0"] };
@@ -16,14 +16,13 @@
   var SANS_BR = ["carre", "mi-longs", "longs", "boucles", "afro"];                      // coiffures qui couvrent les tempes : lunettes sans branches
   var CHAP = [["aucun", "Aucun"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]];
   var BARBE = [["aucune", "Aucune"], ["moustache", "Moustache"], ["guidon", "Moustache à guidon"], ["bouc", "Bouc"], ["bouc-complet", "Bouc complet"], ["favoris", "Favoris"], ["collier", "Collier"], ["courte", "Barbe courte"], ["pleine", "Barbe pleine"], ["longue", "Barbe longue"]];
-  var POUR = [["homme", "Homme"], ["femme", "Femme"], ["enfant", "Enfant"]];                  // première question : elle trie les coiffures et décide s'il y a des barbes
+  var POUR = [["homme", "Homme"], ["femme", "Femme"]];                  // première question : elle trie les coiffures et décide s'il y a des barbes
   var COIFF_POUR = { homme: ["aucun", "courts", "pics", "mulet", "iroquoise", "afro", "boucles", "chignon", "queue", "mi-longs"],
-                     femme: ["aucun", "courts", "carre", "mi-longs", "longs", "queue", "chignon", "boucles", "afro"],
-                     enfant: ["aucun", "courts", "pics", "queue", "chignon", "boucles", "afro", "carre"] };
+                     femme: ["aucun", "courts", "carre", "mi-longs", "longs", "queue", "chignon", "boucles", "afro"] };
   var cur = null;
   var DEF = { pour: "homme", peau: "peau-sable", yeux: "croix", bouche: "oui", cheveux: "chignon", cheveux_c: "brun", chapeau: "aucun", chapeau_c: "rouge", pompon_c: "blanc", barbe: "aucune", lunettes: "aucune", acc: "aucun", acc_c: "rose" };
   var G = {                                                                          // g : groupes de choix ; chaque onglet en réunit un ou deux
-    pour: { t: "Pour qui ?", ch: POUR, n: "Ça trie les coiffures proposées ensuite. Les barbes sont proposées aux hommes." },
+    pour: { t: "Pour qui ?", ch: POUR, n: "Ça trie les coiffures proposées ensuite. Les barbes sont proposées pour Homme." },
     peau: { t: "Peau", sw: Object.keys(PEAU) },
     yeux: { t: "Yeux", n: "Les yeux sont peints à la main sur ta tête.", ch: [["croix", "En croix"], ["ovales", "Ovales"]] },
     bouche: { t: "Bouche", ch: [["oui", "Avec bouche"], ["non", "Sans bouche"]] },
@@ -70,7 +69,7 @@
   ];
   var SPRITES = [                                                                    // les trois exemples du haut de page (clic = les essayer)
     { pour: "femme", peau: "peau-ivoire", yeux: "croix", bouche: "non", cheveux: "chignon", cheveux_c: "brun", lunettes: "aucune", acc: "noeud", acc_c: "rose" },
-    { pour: "enfant", peau: "peau-caramel", yeux: "ovales", bouche: "oui", cheveux: "pics", cheveux_c: "jaune", lunettes: "soleil", acc: "couronne", acc_c: "rouge" },
+    { pour: "homme", peau: "peau-caramel", yeux: "ovales", bouche: "oui", cheveux: "pics", cheveux_c: "jaune", lunettes: "soleil", acc: "couronne", acc_c: "rouge" },
     { pour: "homme", peau: "peau-brun", yeux: "croix", bouche: "oui", cheveux: "afro", cheveux_c: "noir", barbe: "courte", lunettes: "rondes", acc: "aucun", acc_c: "bleu" }
   ];
   function valeurs(k) { var g = G[k]; if (g.txt) return []; return g.ch ? g.ch.map(function (c) { return c[0]; }) : Array.isArray(g.sw) ? g.sw : Object.keys(g.sw); }
@@ -183,7 +182,7 @@
       var d = el("div", "th-g" + (g.sw ? " th-col" : "")), h = el("h3", g.ch && nbGrilles === 1 ? "sr" : "", g.t); d.appendChild(h);
       var aide = typeof g.n === "function" ? g.n(st) : g.n; if (aide) d.appendChild(el("p", "th-aide", aide));
       if (g.ch) {
-        var grid = el("div", "th-grid" + (g.ch.length === 3 && k === "pour" ? " th-tri" : g.ch.length <= 4 ? " th-big" : "")); d.appendChild(grid);
+        var grid = el("div", "th-grid" + (g.ch.length <= 4 ? " th-big" : "")); d.appendChild(grid);
         g.ch.forEach(function (c) {
           var b = el("button", "th-tile"); b.type = "button";
           var cv = document.createElement("canvas"); cv.width = cv.height = 224; cv.setAttribute("aria-hidden", "true"); b.appendChild(cv); b.appendChild(el("span", "th-tl", c[1]));
@@ -215,7 +214,7 @@
   function appliquer(cfg) { st = valid(Object.assign({}, cfg)); save(); renderOpts(); majScene(); if (note) note.textContent = "Imprimée en 3D, yeux peints à la main · prix confirmé avant l’impression"; }
   function auHasard() {
     function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-    var po = pick(["homme", "femme", "enfant"]), coul = pick(COUL), cfg = { pour: po, peau: pick(Object.keys(PEAU)), yeux: pick(["croix", "ovales"]), bouche: Math.random() < .6 ? "oui" : "non", cheveux: pick(COIFF_POUR[po].map(function (c) { return [c]; }))[0], cheveux_c: coul, chapeau: "aucun", chapeau_c: pick(COUL), pompon_c: pick(["blanc", "blanc", "jaune", "rouge", "rose"]),
+    var po = pick(["homme", "femme"]), coul = pick(COUL), cfg = { pour: po, peau: pick(Object.keys(PEAU)), yeux: pick(["croix", "ovales"]), bouche: Math.random() < .6 ? "oui" : "non", cheveux: pick(COIFF_POUR[po].map(function (c) { return [c]; }))[0], cheveux_c: coul, chapeau: "aucun", chapeau_c: pick(COUL), pompon_c: pick(["blanc", "blanc", "jaune", "rouge", "rose"]),
       lunettes: Math.random() < .55 ? "aucune" : pick(["rondes", "carrees", "soleil"]), acc: Math.random() < .5 ? "aucun" : pick(["noeud", "oreilles-chat", "couronne"]), acc_c: pick(COUL), barbe: po === "homme" && Math.random() < .4 ? pick(BARBE.slice(1))[0] : "aucune" };
     if (Math.random() < .12) cfg.cheveux = "aucun";
     if (Math.random() < .2) { cfg.chapeau = pick(["casquette", "bonnet"]); cfg.acc = "aucun"; }
@@ -349,7 +348,7 @@
   }
   function dessine(t) {
     var cfg = Object.assign({}, st); cfg[t.k] = t.v; if (t.k === "cheveux") cfg.chapeau = "aucun";
-    if (t.k === "pour") Object.assign(cfg, { chapeau: "aucun", acc: "aucun", lunettes: "aucune", cheveux: { homme: "courts", femme: "longs", enfant: "pics" }[t.v], barbe: t.v === "homme" ? "courte" : "aucune", cheveux_c: t.v === "femme" ? "brun" : cfg.cheveux_c }); var F = FOC[FOC_TAB[tab] || "face"];
+    if (t.k === "pour") Object.assign(cfg, { chapeau: "aucun", acc: "aucun", lunettes: "aucune", cheveux: { homme: "courts", femme: "longs" }[t.v], barbe: t.v === "homme" ? "courte" : "aucune", cheveux_c: t.v === "femme" ? "brun" : cfg.cheveux_c }); var F = FOC[FOC_TAB[tab] || "face"];
     var g = new three.Group(), md = new three.Group(), mats = []; md.rotation.x = -Math.PI / 2; g.add(md); g.rotation.y = F.ty; tsc.add(g);
     liste(cfg).forEach(function (e) { var ge = geo(e[0]); if (!ge) return; var m = material(e[0]); m.color.set(e[1]); mats.push(m); md.add(new three.Mesh(ge, m)); });
     tcam.position.set(F.tp[0], F.tp[1], F.tp[2]); tcam.lookAt(F.tt[0], F.tt[1], F.tt[2]);
