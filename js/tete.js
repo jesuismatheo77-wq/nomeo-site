@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var root = document.getElementById("tete"); if (!root) return;
-  var PARTS_URL = "js/tete-parts.json?v=13", KEY = "nomeo-tete-v1";
+  var PARTS_URL = "js/tete-parts.json?v=15", KEY = "nomeo-tete-v1";
   var PRIX = [14.99, 13.49, 12.49, 11.49, 10.49];                                   // 1, 10, 25, 50, 100 pièces
   var COL = { noir: ["Noir", "#1E2024"], brun: ["Brun", "#4A2C1A"], beige: ["Beige", "#D2B58F"], jaune: ["Jaune", "#F4C20D"], orange: ["Orange", "#F07A1A"], rouge: ["Rouge", "#C2272D"],
               rose: ["Rose", "#E76F9A"], blanc: ["Blanc", "#F2F0EA"], gris: ["Gris", "#8B9097"], bleu: ["Bleu", "#1F5FBF"], vert: ["Vert", "#1B8F4B"], menthe: ["Menthe", "#86CDB0"] };
@@ -15,7 +15,8 @@
                ["carre", "Carré"], ["mi-longs", "Ondulés"], ["longs", "Longs à raie"], ["mulet", "Mulet"], ["iroquoise", "Iroquoise"]];
   var SANS_BR = ["carre", "mi-longs", "longs", "boucles", "afro"];                      // coiffures qui couvrent les tempes : lunettes sans branches
   var CHAP = [["aucun", "Aucun"], ["casquette", "Casquette"], ["bonnet", "Bonnet"]];
-  var DEF = { peau: "peau-sable", yeux: "croix", bouche: "oui", cheveux: "chignon", cheveux_c: "brun", chapeau: "aucun", chapeau_c: "rouge", pompon_c: "blanc", lunettes: "aucune", acc: "aucun", acc_c: "rose" };
+  var BARBE = [["aucune", "Aucune"], ["moustache", "Moustache"], ["bouc", "Bouc"], ["bouc-complet", "Bouc complet"], ["courte", "Barbe courte"], ["pleine", "Barbe pleine"]];
+  var DEF = { peau: "peau-sable", yeux: "croix", bouche: "oui", cheveux: "chignon", cheveux_c: "brun", chapeau: "aucun", chapeau_c: "rouge", pompon_c: "blanc", barbe: "aucune", lunettes: "aucune", acc: "aucun", acc_c: "rose" };
   var G = {                                                                          // g : groupes de choix ; chaque onglet en réunit un ou deux
     peau: { t: "Peau", sw: Object.keys(PEAU) },
     yeux: { t: "Yeux", n: "Les yeux sont peints à la main sur ta tête.", ch: [["croix", "En croix"], ["ovales", "Ovales"]] },
@@ -26,6 +27,8 @@
     chapeau: { t: "Chapeau", ch: CHAP },
     chapeau_c: { t: "Couleur du chapeau", sw: COUL, si: function (s) { return s.chapeau !== "aucun"; } },
     pompon_c: { t: "Couleur du pompon", sw: COUL, si: function (s) { return s.chapeau === "bonnet"; } },
+    barbe: { t: "Barbe", ch: BARBE },
+    barbe_c: { t: "Couleur", key: "cheveux_c", sw: COUL, si: function (s) { return s.barbe !== "aucune"; }, n: function (s) { return s.chapeau === "aucun" && s.cheveux !== "aucun" ? "Même couleur que les cheveux." : "Couleur de la barbe."; } },
     lunettes: { t: "Lunettes", ch: [["aucune", "Aucune"], ["rondes", "Rondes"], ["carrees", "Carrées"], ["soleil", "De soleil"]] },
     acc_x: { t: "Accessoire", txt: "Pas d’accessoire avec un chapeau : il passerait à travers. Enlève le chapeau pour en choisir un.", si: function (s) { return s.chapeau !== "aucun"; } },
     acc: { t: "Accessoire", ch: [["aucun", "Aucun"], ["noeud", "Nœud"], ["oreilles-chat", "Oreilles de chat"], ["couronne", "Couronne"], ["bandeau", "Bandeau"]], si: function (s) { return s.chapeau === "aucun"; } },
@@ -37,13 +40,21 @@
     coiffure: SV + '<path d="M5 14c0-5.500 3-9 7-9s7 3.500 7 9"/><path d="M5.500 12c3 0 5-2 6-4 1 2.500 3.500 4 7 4"/><path d="M6 14v4m12-4v4"/></svg>',
     chapeau: SV + '<path d="M5 15c0-5 3-8 7-8s7 3 7 8"/><path d="M3.500 15h17M16 15c1.500 0 4 .8 4.500 2"/><circle cx="12" cy="5.500" r="1.300"/></svg>',
     lunettes: SV + '<circle cx="7" cy="13.500" r="3.500"/><circle cx="17" cy="13.500" r="3.500"/><path d="M10.500 13c1-.8 2-.8 3 0M3.500 12.500 2 9.500m18.500 3L22 9.500"/></svg>',
-    acc: SV + '<path d="M4 18V8l4.500 4L12 5l3.500 7L20 8v10z"/><path d="M4 21h16"/></svg>'
+    acc: SV + '<path d="M4 18V8l4.500 4L12 5l3.500 7L20 8v10z"/><path d="M4 21h16"/></svg>',
+    peau: SV + '<path d="M12 3.500c3.500 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2.500-6 6-10z"/></svg>',
+    barbe: SV + '<path d="M5 8c0 7 1.500 12 7 12s7-5 7-12"/><path d="M8.500 13c2 1.200 5 1.200 7 0"/><path d="M9.500 16.500c1.500.8 3.500.8 5 0"/></svg>',
+    fin: SV + '<path d="M5 12.500l4.500 4.500L19 7.500"/></svg>'
   };
+  // cadrages (unités de l'aperçu : base plate à 0, tête haute d'environ 32) : p = caméra, t = point visé, yaw = rotation de la tête ; tp/tt/ty = mêmes réglages pour les petites images des choix
+  var FOC = { face: { p: [0, 28, 92], t: [0, 19, 0], yaw: -.3, tp: [0, 24, 98], tt: [0, 18.7, 0], ty: -.3 }, haut: { p: [0, 56, 96], t: [0, 26, 0], yaw: -.9, tp: [0, 64, 111], tt: [0, 25.7, 0], ty: -.95 },
+    bas: { p: [0, 20, 78], t: [0, 10, 0], yaw: -.3, tp: [0, 17, 87], tt: [0, 10.9, 0], ty: -.3 }, tout: { p: [0, 34, 118], t: [0, 22, 0], yaw: -.55, tp: [0, 24, 134], tt: [0, 19.5, 0], ty: -.5 } };
+  var FOC_TAB = { peau: "face", visage: "face", coiffure: "haut", chapeau: "haut", barbe: "bas", lunettes: "face", acc: "haut", fin: "tout" };
   var TABS = [                                                                       // étapes du parcours : [id, nom court, groupes, question]
     ["peau", "Peau", ["peau"], "Quelle couleur de peau ?"],
     ["visage", "Visage", ["yeux", "bouche"], "Quel visage ?"],
     ["coiffure", "Coiffure", ["coiff_x", "cheveux_c", "cheveux"], "Quelle coiffure ?"],
     ["chapeau", "Chapeau", ["chapeau", "chapeau_c", "pompon_c"], "Un chapeau ?"],
+    ["barbe", "Barbe", ["barbe_c", "barbe"], "Une barbe ?"],
     ["lunettes", "Lunettes", ["lunettes"], "Des lunettes ?"],
     ["acc", "Accessoire", ["acc_x", "acc_c", "acc"], "Un accessoire ?"],
     ["fin", "Terminé", [], "C’est prêt !"]
@@ -51,7 +62,7 @@
   var SPRITES = [                                                                    // les trois exemples du haut de page (clic = les essayer)
     { peau: "peau-ivoire", yeux: "croix", bouche: "non", cheveux: "chignon", cheveux_c: "brun", lunettes: "aucune", acc: "noeud", acc_c: "rose" },
     { peau: "peau-caramel", yeux: "ovales", bouche: "oui", cheveux: "pics", cheveux_c: "jaune", lunettes: "soleil", acc: "couronne", acc_c: "rouge" },
-    { peau: "peau-brun", yeux: "croix", bouche: "oui", cheveux: "afro", cheveux_c: "noir", lunettes: "rondes", acc: "bandeau", acc_c: "bleu" }
+    { peau: "peau-brun", yeux: "croix", bouche: "oui", cheveux: "afro", cheveux_c: "noir", barbe: "courte", lunettes: "rondes", acc: "bandeau", acc_c: "bleu" }
   ];
   function valeurs(k) { var g = G[k]; if (g.txt) return []; return g.ch ? g.ch.map(function (c) { return c[0]; }) : Array.isArray(g.sw) ? g.sw : Object.keys(g.sw); }
   var st = load(), tab = "peau", view = document.getElementById("th-view"), canvas = document.getElementById("th-canvas"), optsEl = document.getElementById("th-opts"), tabsEl = document.getElementById("th-tabs"),
@@ -63,13 +74,22 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function valid(s) {
     Object.keys(G).forEach(function (k) {
-      if (G[k].txt) return; var ok = valeurs(k);
+      if (G[k].txt || G[k].key) return; var ok = valeurs(k);
       if (ok.indexOf(s[k]) < 0) s[k] = DEF[k];
     });
     if (s.acc === "couronne") s.acc_c = "jaune";                                      // la couronne n'existe qu'en jaune
     if (s.chapeau !== "aucun") s.acc = "aucun";                                      // un accessoire traverserait le chapeau : impossible
+    if (nbCouleurs(s) > 4 && s.chapeau === "bonnet") s.pompon_c = s.chapeau_c;       // l'imprimante a 4 filaments : peau, noir, bonnet et barbe laissent le pompon de la couleur du bonnet
     return s;
   }
+  function nbCouleurs(s) {                                                           // filaments utilisés (l'imprimante en a 4) : peau, noir (sourcils), cheveux ou chapeau, accessoire ou pompon, barbe
+    var c = {}; c[s.peau] = 1; c.noir = 1;
+    if (s.chapeau !== "aucun") { c[s.chapeau_c] = 1; if (s.chapeau === "bonnet") c[s.pompon_c] = 1; } else { if (s.cheveux !== "aucun") c[s.cheveux_c] = 1; if (s.acc !== "aucun") c[s.acc_c] = 1; }
+    if (s.barbe && s.barbe !== "aucune") c[s.cheveux_c] = 1;
+    return Object.keys(c).length;
+  }
+  function refuse(k, v) { if (k !== "pompon_c") return false;                        // seul le pompon peut dépasser 4 couleurs : changer une autre couleur le ramène (voir valid)
+    var s = Object.assign({}, st); s[k] = v; return nbCouleurs(s) > 4; }
   function hex(k) { return (COL[k] || PEAU[k] || ["", "#888888"])[1]; }
   function nom(k) { return (COL[k] || PEAU[k] || [k])[0]; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -79,6 +99,7 @@
     var p = ["peau " + nom(st.peau).toLowerCase(), "yeux " + (st.yeux === "ovales" ? "ovales" : "en croix") + " (peints à la main)", st.bouche === "non" ? "sans bouche" : "avec bouche"];
     if (st.chapeau !== "aucun") p.push(lib("chapeau", st.chapeau).toLowerCase() + " " + nom(st.chapeau_c).toLowerCase() + (st.chapeau === "bonnet" ? ", pompon " + nom(st.pompon_c).toLowerCase() : ""));
     else p.push(st.cheveux === "aucun" ? "sans coiffure" : "coiffure " + lib("cheveux", st.cheveux).toLowerCase() + " " + nom(st.cheveux_c).toLowerCase());
+    if (st.barbe !== "aucune") p.push(lib("barbe", st.barbe).toLowerCase() + " " + nom(st.cheveux_c).toLowerCase());
     if (st.lunettes !== "aucune") p.push("lunettes " + lib("lunettes", st.lunettes).toLowerCase());
     if (st.acc !== "aucun") p.push(lib("acc", st.acc).toLowerCase() + " " + nom(st.acc_c).toLowerCase());
     return "Porte-clés tête : " + p.join(", ");
@@ -88,26 +109,48 @@
   function tabDef() { return TABS.filter(function (t) { return t[0] === tab; })[0]; }
   function tabIdx() { return TABS.map(function (t) { return t[0]; }).indexOf(tab); }
   function sig() { return tab + "|" + tabDef()[2].filter(function (k) { return !G[k].si || G[k].si(st); }).join(","); }
-  function aller(id) { tab = id; renderTabs(); renderOpts(); majNext(); }
+  var menuOuvert = false;
+  function aller(id) { tab = id; menuOuvert = false; renderTabs(); renderOpts(); majNext(); cadre(true); }
   function majNext() {
     var i = tabIdx(), fin = i >= TABS.length - 1;
     if (nextBtn) { nextBtn.hidden = fin; nextBtn.textContent = i === TABS.length - 2 ? "Voir le résumé" : "Suivant"; }
     if (addBtn) addBtn.hidden = !fin;
     if (prevBtn) prevBtn.hidden = i === 0;
   }
-  function renderTabs() {                                                            // barre de progression : une pastille par étape, cliquable
+  function resumeEtape(id) {                                                         // une ligne qui dit ce qui est choisi dans cette étape
+    var c = st.chapeau !== "aucun";
+    if (id === "peau") return nom(st.peau);
+    if (id === "visage") return (st.yeux === "ovales" ? "Yeux ovales" : "Yeux en croix") + (st.bouche === "non" ? ", sans bouche" : "");
+    if (id === "coiffure") return c ? "Cachée par le chapeau" : st.cheveux === "aucun" ? "Aucune" : lib("cheveux", st.cheveux) + " · " + nom(st.cheveux_c).toLowerCase();
+    if (id === "chapeau") return st.chapeau === "aucun" ? "Aucun" : lib("chapeau", st.chapeau) + " · " + nom(st.chapeau_c).toLowerCase();
+    if (id === "barbe") return st.barbe === "aucune" ? "Aucune" : lib("barbe", st.barbe);
+    if (id === "lunettes") return lib("lunettes", st.lunettes);
+    if (id === "acc") return c ? "Impossible avec un chapeau" : st.acc === "aucun" ? "Aucun" : lib("acc", st.acc) + (st.acc === "couronne" ? "" : " · " + nom(st.acc_c).toLowerCase());
+    return "Voir le récapitulatif";
+  }
+  function renderTabs() {                                                            // un bandeau (comme sur le personnaliseur Funko) : on touche le nom de l'étape pour changer de catégorie
     tabsEl.textContent = "";
-    TABS.forEach(function (t, i) {
-      var b = el("button", "th-tab"); b.type = "button"; b.setAttribute("aria-label", "Étape " + (i + 1) + " sur " + TABS.length + " : " + t[1]); b.id = "th-tab-" + t[0];
-      b.setAttribute("aria-current", tab === t[0] ? "step" : "false"); b.dataset.done = String(i < tabIdx());
-      b.appendChild(el("span", "th-dot", String(i + 1))); b.appendChild(el("span", "th-tn", t[1]));
-      b.addEventListener("click", function () { aller(t[0]); }); tabsEl.appendChild(b);
+    var i = tabIdx(), t = tabDef();
+    var ban = el("button", "th-cat"); ban.type = "button"; ban.id = "th-cat"; ban.setAttribute("aria-expanded", String(menuOuvert)); ban.setAttribute("aria-controls", "th-menu");
+    ban.appendChild(el("span", "th-cat-n", "Étape " + (i + 1) + " sur " + TABS.length)); ban.appendChild(el("span", "th-cat-t", t[1]));
+    var ch = document.createElementNS("http://www.w3.org/2000/svg", "svg"); ch.setAttribute("viewBox", "0 0 24 24"); ch.setAttribute("aria-hidden", "true"); ch.setAttribute("class", "th-cat-c");
+    var pa = document.createElementNS("http://www.w3.org/2000/svg", "path"); pa.setAttribute("d", "M6 9l6 6 6-6"); pa.setAttribute("fill", "none"); pa.setAttribute("stroke", "currentColor"); pa.setAttribute("stroke-width", "2.6"); pa.setAttribute("stroke-linecap", "round"); pa.setAttribute("stroke-linejoin", "round"); ch.appendChild(pa); ban.appendChild(ch);
+    ban.addEventListener("click", function () { menuOuvert = !menuOuvert; renderTabs(); });
+    tabsEl.appendChild(ban);
+    var m = el("div", "th-menu"); m.id = "th-menu"; m.hidden = !menuOuvert;
+    TABS.forEach(function (x, k) {
+      var b = el("button", "th-mi"); b.type = "button"; b.id = "th-tab-" + x[0]; b.setAttribute("aria-current", tab === x[0] ? "step" : "false");
+      var ic = el("span", "th-mi-i"); ic.innerHTML = ICONS[x[0]] || ""; b.appendChild(ic);
+      var tx = el("span", "th-mi-t"); tx.appendChild(el("b", "", x[1])); tx.appendChild(el("small", "", resumeEtape(x[0]))); b.appendChild(tx);
+      b.addEventListener("click", function () { aller(x[0]); }); m.appendChild(b);
     });
+    tabsEl.appendChild(m);
   }
   function recap() {
     var d = el("div", "th-recap"), rows = [["peau", "Peau", nom(st.peau)], ["visage", "Yeux", lib("yeux", st.yeux)], ["visage", "Bouche", lib("bouche", st.bouche)],
       ["coiffure", "Coiffure", st.chapeau !== "aucun" ? "Cachée par le chapeau" : st.cheveux === "aucun" ? "Aucune" : lib("cheveux", st.cheveux) + " · " + nom(st.cheveux_c)],
-      ["chapeau", "Chapeau", st.chapeau === "aucun" ? "Aucun" : lib("chapeau", st.chapeau) + " · " + nom(st.chapeau_c) + (st.chapeau === "bonnet" ? " · pompon " + nom(st.pompon_c).toLowerCase() : "")], ["lunettes", "Lunettes", lib("lunettes", st.lunettes)],
+      ["chapeau", "Chapeau", st.chapeau === "aucun" ? "Aucun" : lib("chapeau", st.chapeau) + " · " + nom(st.chapeau_c) + (st.chapeau === "bonnet" ? " · pompon " + nom(st.pompon_c).toLowerCase() : "")],
+      ["barbe", "Barbe", st.barbe === "aucune" ? "Aucune" : lib("barbe", st.barbe) + " · " + nom(st.cheveux_c)], ["lunettes", "Lunettes", lib("lunettes", st.lunettes)],
       ["acc", "Accessoire", st.acc === "aucun" ? "Aucun" : lib("acc", st.acc) + " · " + nom(st.acc_c)]];
     rows.forEach(function (r) {
       var b = el("button", "th-rr"); b.type = "button"; b.appendChild(el("span", "th-rk", r[1])); b.appendChild(el("span", "th-rv", r[2])); b.appendChild(el("span", "th-rm", "Modifier"));
@@ -119,25 +162,27 @@
   function renderOpts() {
     optsEl.textContent = ""; optsEl.scrollTop = 0;
     tiles = []; sw = []; colH = {}; lastSig = sig();
-    var i = tabIdx(), q = el("div", "th-q"); q.appendChild(el("p", "th-step", "Étape " + (i + 1) + " sur " + TABS.length)); q.appendChild(el("h2", "th-qt", tabDef()[3])); optsEl.appendChild(q);
+    optsEl.appendChild(el("h2", "sr", tabDef()[3]));                                 // la question reste lue par les lecteurs d'écran
     if (tab === "fin") { optsEl.appendChild(recap()); majUI(); return; }
-    tabDef()[2].forEach(function (k) {
-      var g = G[k]; if (g.si && !g.si(st)) return;
+    var vus = tabDef()[2].filter(function (k) { return !G[k].si || G[k].si(st); }), nbGrilles = vus.filter(function (k) { return G[k].ch; }).length;
+    vus.forEach(function (k) {
+      var g = G[k], K = g.key || k;
       if (g.txt) { var dx = el("div", "th-g"); dx.appendChild(el("h3", "", g.t)); dx.appendChild(el("p", "th-aide", g.txt)); optsEl.appendChild(dx); return; }
-      var d = el("div", "th-g" + (g.sw ? " th-col" : "")), h = el("h3", "", g.t); d.appendChild(h); if (g.n) d.appendChild(el("p", "th-aide", g.n));
+      var d = el("div", "th-g" + (g.sw ? " th-col" : "")), h = el("h3", g.ch && nbGrilles === 1 ? "sr" : "", g.t); d.appendChild(h);
+      var aide = typeof g.n === "function" ? g.n(st) : g.n; if (aide) d.appendChild(el("p", "th-aide", aide));
       if (g.ch) {
         var grid = el("div", "th-grid" + (g.ch.length <= 4 ? " th-big" : "")); d.appendChild(grid);
         g.ch.forEach(function (c) {
-          var b = el("button", "th-tile"); b.type = "button"; b.setAttribute("aria-pressed", String(st[k] === c[0] && !(k === "cheveux" && st.chapeau !== "aucun")));
-          var cv = document.createElement("canvas"); cv.width = cv.height = 192; cv.setAttribute("aria-hidden", "true"); b.appendChild(cv); b.appendChild(el("span", "th-tl", c[1]));
+          var b = el("button", "th-tile"); b.type = "button";
+          var cv = document.createElement("canvas"); cv.width = cv.height = 224; cv.setAttribute("aria-hidden", "true"); b.appendChild(cv); b.appendChild(el("span", "th-tl", c[1]));
           b.addEventListener("click", function () { choisir(k, c[0]); }); grid.appendChild(b); tiles.push({ b: b, k: k, v: c[0], cv: cv });
         });
       } else {
         colH[k] = h; var row = el("div", "th-row"); d.appendChild(row);
         valeurs(k).forEach(function (v) {
-          var b = el("button", "th-sw"); b.type = "button"; b.style.background = hex(v); b.title = nom(v); b.setAttribute("aria-label", nom(v)); b.setAttribute("aria-pressed", String(st[k] === v));
-          if (k === "peau") b.classList.add("th-peau");
-          b.addEventListener("click", function () { choisir(k, v); }); row.appendChild(b); sw.push({ b: b, k: k, v: v });
+          var b = el("button", "th-sw"); b.type = "button"; b.style.background = hex(v); b.title = nom(v); b.setAttribute("aria-label", nom(v));
+          if (K === "peau") b.classList.add("th-peau");
+          b.addEventListener("click", function () { choisir(K, v); }); row.appendChild(b); sw.push({ b: b, k: K, v: v, g: k });
         });
       }
       optsEl.appendChild(d);
@@ -146,10 +191,11 @@
   }
   function majUI() {
     tiles.forEach(function (t) { t.b.setAttribute("aria-pressed", String(st[t.k] === t.v && !(t.k === "cheveux" && st.chapeau !== "aucun"))); });
-    sw.forEach(function (t) { t.b.setAttribute("aria-pressed", String(st[t.k] === t.v)); });
-    Object.keys(colH).forEach(function (k) { colH[k].textContent = G[k].t + " · " + nom(st[k]); });
+    sw.forEach(function (t) { var no = st[t.k] !== t.v && refuse(t.k, t.v); t.b.setAttribute("aria-pressed", String(st[t.k] === t.v)); t.b.setAttribute("aria-disabled", String(no)); t.b.title = no ? nom(t.v) + " : 4 couleurs au maximum sur l’imprimante" : nom(t.v); });
+    Object.keys(colH).forEach(function (k) { colH[k].textContent = G[k].t + " · " + nom(st[G[k].key || k]); });
   }
   function choisir(k, v) {
+    if (refuse(k, v) && st[k] !== v) { if (note) note.textContent = "L’imprimante utilise 4 couleurs au maximum : cette couleur en ferait 5. Garde une couleur déjà choisie."; return; }
     st[k] = v; if (k === "cheveux") st.chapeau = "aucun"; valid(st); save();
     if (sig() !== lastSig) renderOpts(); else { majUI(); if (G[k].sw) vignettes(); }   // choisir dans une grille ne change pas ses propres images ; changer une couleur, si
     majScene(); if (note) note.textContent = "Imprimée en 3D, yeux peints à la main · prix confirmé avant l’impression";
@@ -158,7 +204,7 @@
   function auHasard() {
     function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
     var coul = pick(COUL), cfg = { peau: pick(Object.keys(PEAU)), yeux: pick(["croix", "ovales"]), bouche: Math.random() < .6 ? "oui" : "non", cheveux: pick(COIFF)[0], cheveux_c: coul, chapeau: "aucun", chapeau_c: pick(COUL), pompon_c: pick(["blanc", "blanc", "jaune", "rouge", "rose"]),
-      lunettes: Math.random() < .55 ? "aucune" : pick(["rondes", "carrees", "soleil"]), acc: Math.random() < .5 ? "aucun" : pick(["noeud", "oreilles-chat", "couronne", "bandeau"]), acc_c: pick(COUL) };
+      lunettes: Math.random() < .55 ? "aucune" : pick(["rondes", "carrees", "soleil"]), acc: Math.random() < .5 ? "aucun" : pick(["noeud", "oreilles-chat", "couronne", "bandeau"]), acc_c: pick(COUL), barbe: Math.random() < .35 ? pick(BARBE.slice(1))[0] : "aucune" };
     if (Math.random() < .12) cfg.cheveux = "aucun";
     if (Math.random() < .2) { cfg.chapeau = pick(["casquette", "bonnet"]); cfg.acc = "aucun"; }
     appliquer(cfg); idleAt = 0;
@@ -203,7 +249,8 @@
     if (s.bouche !== "non") L.push(["bouche", hex("noir")]);
     if (s.yeux === "ovales") L.push(["yeux-blanc", hex("blanc")], ["yeux-iris", hex("brun")], ["yeux-pupille", hex("noir")]); else L.push(["yeux-croix", hex("noir")]);
     if (h !== "aucun") L.push(["hair-" + h + "-lisse", hex(hc)]); else L.push(["anneau", hex(s.peau)]);
-    if (h === "bonnet") L.push(["pompon-bonnet-lisse", hex(s.pompon_c || "blanc")]);      // l'anneau fait partie de la coiffure
+    if (h === "bonnet") L.push(["pompon-bonnet-lisse", hex(s.pompon_c || "blanc")]);
+    if (s.barbe && s.barbe !== "aucune") L.push(["beard-" + s.barbe + "-lisse", hex(s.cheveux_c)]);      // l'anneau fait partie de la coiffure
     if (s.lunettes !== "aucune") { L.push(["lun-" + s.lunettes + (SANS_BR.indexOf(h) >= 0 ? "-sb" : "") + "-lisse", hex("noir")]); if (s.lunettes === "soleil") L.push(["verres-lisse", hex("noir")]); }
     if (ac !== "aucun") L.push(["acc-" + ac + "-" + h + "-lisse", hex(s.acc_c)]);
     return L;
@@ -228,7 +275,7 @@
     pivot = new three.Group(); var model = new three.Group(); model.rotation.x = -Math.PI / 2; pivot.add(model); scn.add(pivot);
     pivot.rotation.y = -.55; ready = true; fit(); majScene();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(view); window.addEventListener("resize", fit);
-    canvas.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, r: pivot.rotation.y, id: e.pointerId }; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
+    canvas.addEventListener("pointerdown", function (e) { yawTo = null; drag = { x: e.clientX, r: pivot.rotation.y, id: e.pointerId }; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
     canvas.addEventListener("pointermove", function (e) { if (drag && e.pointerId === drag.id) { pivot.rotation.y = drag.r + (e.clientX - drag.x) * .012; idleAt = Date.now() + 3500; } });
     var fin = function (e) { if (drag && e.pointerId === drag.id) { drag = null; idleAt = Date.now() + 3500; } }; canvas.addEventListener("pointerup", fin); canvas.addEventListener("pointercancel", fin);
     if (window.IntersectionObserver) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(view);
@@ -237,11 +284,25 @@
   }
   function fit() {
     if (!ren) return; var w = view.clientWidth || 300, h = view.clientHeight || 300; ren.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < .85 ? 36 : 33; cam.updateProjectionMatrix();
-    cam.position.set(0, 25, 128); cam.lookAt(0, 19.5, 0);
+    poseCam();
+  }
+  var camCur = { p: FOC.tout.p.slice(), t: FOC.tout.t.slice() }, camTo = { p: FOC.tout.p.slice(), t: FOC.tout.t.slice() }, yawTo = null;
+  function cadre(anime) {                                                            // chaque étape recadre l'aperçu sur la zone qu'on règle (cheveux vus d'en haut, visage de près, menton pour la barbe)
+    var F = FOC[FOC_TAB[tab] || "tout"]; camTo = { p: F.p.slice(), t: F.t.slice() };
+    if (anime) { yawTo = F.yaw; idleAt = Date.now() + 5000; } else camCur = { p: F.p.slice(), t: F.t.slice() };
+    if (ready) poseCam();
+  }
+  function poseCam() {                                                               // sur un aperçu en hauteur (ordinateur) la caméra recule pour que la tête reste entière
+    var k = Math.max(1, 1.2 / (cam.aspect || 1)), t = camCur.t, p = camCur.p;
+    cam.position.set(t[0] + (p[0] - t[0]) * k, t[1] + (p[1] - t[1]) * k, t[2] + (p[2] - t[2]) * k); cam.lookAt(t[0], t[1], t[2]);
   }
   function tick() {
     raf = requestAnimationFrame(tick); if (!vis || document.hidden) return;
-    if (!drag && Date.now() > idleAt && !matchMedia("(prefers-reduced-motion: reduce)").matches) pivot.rotation.y += .0055;
+    var i, reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (i = 0; i < 3; i++) { camCur.p[i] += (camTo.p[i] - camCur.p[i]) * (reduit ? 1 : .14); camCur.t[i] += (camTo.t[i] - camCur.t[i]) * (reduit ? 1 : .14); }
+    poseCam();
+    if (yawTo !== null && !drag) { var d = Math.atan2(Math.sin(yawTo - pivot.rotation.y), Math.cos(yawTo - pivot.rotation.y)); if (reduit || Math.abs(d) < .02) { pivot.rotation.y = yawTo; yawTo = null; } else pivot.rotation.y += d * .12; }
+    else if (!drag && Date.now() > idleAt && !reduit) pivot.rotation.y += .0055;
     ren.render(scn, cam);
   }
 
@@ -269,18 +330,18 @@
   function vignetteInit() {
     if (tren) return true;
     try {
-      tren = new three.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); tren.setPixelRatio(1); tren.setSize(192, 192, false); tren.setClearColor(0x000000, 0);
+      tren = new three.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); tren.setPixelRatio(1); tren.setSize(224, 224, false); tren.setClearColor(0x000000, 0);
       tsc = new three.Scene(); lumieres(tsc); tcam = new three.PerspectiveCamera(22, 1, 10, 1000);
     } catch (e) { tren = null; return false; }
     return true;
   }
   function dessine(t) {
-    var cfg = Object.assign({}, st); cfg[t.k] = t.v; var face = tab === "lunettes" || tab === "visage";
-    var g = new three.Group(), md = new three.Group(), mats = []; md.rotation.x = -Math.PI / 2; g.add(md); g.rotation.y = face ? -.3 : -.5; tsc.add(g);
+    var cfg = Object.assign({}, st); cfg[t.k] = t.v; if (t.k === "cheveux") cfg.chapeau = "aucun"; var F = FOC[FOC_TAB[tab] || "face"];
+    var g = new three.Group(), md = new three.Group(), mats = []; md.rotation.x = -Math.PI / 2; g.add(md); g.rotation.y = F.ty; tsc.add(g);
     liste(cfg).forEach(function (e) { var ge = geo(e[0]); if (!ge) return; var m = material(e[0]); m.color.set(e[1]); mats.push(m); md.add(new three.Mesh(ge, m)); });
-    if (face) { tcam.position.set(0, 20, 100); tcam.lookAt(0, 16.5, 0); } else { tcam.position.set(0, 24, 134); tcam.lookAt(0, 19.5, 0); }
+    tcam.position.set(F.tp[0], F.tp[1], F.tp[2]); tcam.lookAt(F.tt[0], F.tt[1], F.tt[2]);
     tren.render(tsc, tcam);
-    var cx = t.cv.getContext("2d"); if (cx) { cx.clearRect(0, 0, 192, 192); cx.drawImage(tren.domElement, 0, 0, 192, 192); t.cv.classList.add("is-on"); }
+    var cx = t.cv.getContext("2d"); if (cx) { cx.clearRect(0, 0, 224, 224); cx.drawImage(tren.domElement, 0, 0, 224, 224); t.cv.classList.add("is-on"); }
     tsc.remove(g); mats.forEach(function (m) { m.dispose(); });
   }
   function vignettes() {
@@ -302,7 +363,7 @@
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(36); }
   function ajouter() {
     var api = window.A77; if (!api || !api.addCustom) { if (note) note.textContent = "Le panier n’est pas encore prêt, réessaie dans un instant."; return; }
-    var o = Object.assign({}, st); if (o.chapeau !== "aucun") { o.cheveux = o.chapeau; o.cheveux_c = o.chapeau_c; o.acc = "aucun"; } else o.pompon_c = "blanc"; delete o.chapeau; delete o.chapeau_c;
+    var o = Object.assign({}, st); if (o.chapeau !== "aucun") { o.cheveux = o.chapeau; o.cheveux_c = o.chapeau_c; o.acc = "aucun"; } else o.pompon_c = "blanc"; if (o.barbe !== "aucune") o.barbe_c = st.cheveux_c; else delete o.barbe; delete o.chapeau; delete o.chapeau_c;
     var code = JSON.stringify(o);
     api.addCustom({ key: "t" + hash(code), label: "Porte-clés tête", desc: resume().slice(0, 300), combo: "jaune-noir", qty: 1, tiers: PRIX, code: "tete:" + code });
     if (note) note.textContent = "Ajouté à ta commande. Tu peux en composer un autre.";
@@ -336,10 +397,11 @@
   }
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-tete-open]"); if (b) { e.preventDefault(); ouvrir(b); } });
   var cl = document.getElementById("th-close"); if (cl) cl.addEventListener("click", function () { fermer(); });
-  document.addEventListener("keydown", function (e) { if (ouvert && e.key === "Escape") { e.preventDefault(); fermer(); } });
+  document.addEventListener("keydown", function (e) { if (ouvert && e.key === "Escape") { e.preventDefault(); if (menuOuvert) { menuOuvert = false; renderTabs(); } else fermer(); } });
+  document.addEventListener("click", function (e) { var ch = e.composedPath ? e.composedPath() : []; if (menuOuvert && ch.indexOf(tabsEl) < 0) { menuOuvert = false; renderTabs(); } });   // (le chemin du clic est pris avant que le bandeau soit redessiné)
   function surHistorique() { if (location.hash === "#tete") ouvrir(); else fermer(true); }
   window.addEventListener("popstate", surHistorique); window.addEventListener("hashchange", surHistorique);
   if (location.hash === "#tete") ouvrir();
-  renderTabs(); renderOpts(); majNext(); start();
+  renderTabs(); renderOpts(); majNext(); cadre(false); start();
   window.A77 = window.A77 || {}; window.A77.tete = { state: function () { return JSON.parse(JSON.stringify(st)); } };
 })();

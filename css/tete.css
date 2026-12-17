@@ -185,3 +185,58 @@ html body .pv-tete .th-fl img{background:transparent!important;border-radius:0!i
 html body #favoris{padding-top:clamp(4px,1.5vw,20px)}
 html body #tete .th-view{height:clamp(200px,34svh,360px)}
 @media(min-width:900px){html body #tete .th-view{height:auto}}
+
+/* ===== v19 : personnalisation façon Funko : grand aperçu, bandeau des catégories, choix en grille verticale (plus de défilement gauche-droite) ===== */
+html body #tete,html.th-open body #tete{overflow-x:hidden}
+html.th-open body #tete{overscroll-behavior:contain}
+html body #tete .th-appwrap{padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+html body #tete .th-app{gap:8px;height:calc(100svh - 60px - env(safe-area-inset-top,0px) - 20px)}
+html body #tete .th-view{height:clamp(220px,34svh,420px);border-radius:20px}
+#tete .th-panel{position:relative}
+#tete .th-tabs{display:block;position:relative;padding:0;flex:none}
+
+/* bandeau : on touche le nom de l'étape pour changer de catégorie */
+html body #tete .th-cat{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 12px 0 16px;border:0;border-radius:14px;background:var(--cm-y)!important;color:#1C1704!important;font:inherit;text-align:left;cursor:pointer}
+html body #tete .th-cat:hover{filter:brightness(1.04)}
+#tete .th-cat-n{flex:none;font-size:.74rem;font-weight:600;opacity:.65}
+#tete .th-cat-t{flex:1 1 auto;min-width:0;font-size:1.35rem;font-weight:800;letter-spacing:-.025em;line-height:1}
+#tete .th-cat-c{flex:none;width:26px;height:26px;transition:transform .2s ease}
+#tete .th-cat[aria-expanded="true"] .th-cat-c{transform:rotate(180deg)}
+#tete .th-cat:focus-visible,#tete .th-mi:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#tete .th-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;border:1px solid var(--cm-line2);border-radius:16px;background:#141210;box-shadow:0 22px 44px rgba(0,0,0,.6)}
+#tete .th-menu[hidden]{display:none}
+html body #tete .th-mi{display:flex;align-items:center;gap:10px;min-width:0;min-height:58px;padding:6px 10px;border:1.5px solid var(--cm-line2);border-radius:12px;background:#1b1916!important;color:var(--cm-ink)!important;font:inherit;text-align:left;cursor:pointer}
+html body #tete .th-mi[aria-current="step"]{border-color:var(--cm-y);background:#241f10!important}
+#tete .th-mi-i{flex:none;display:inline-flex;color:var(--cm-y)}
+#tete .th-mi-i svg{width:24px;height:24px}
+#tete .th-mi-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+#tete .th-mi-t b{font-size:.92rem;font-weight:600}
+#tete .th-mi-t small{font-size:.74rem;color:var(--cm-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* choix : une grille verticale, jamais de défilement sur le côté */
+#tete .th-opts{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:4px 0 8px;gap:2px}
+#tete .th-opts>*{min-width:0;max-width:100%}
+#tete .th-g.th-col{padding:8px 0 6px}
+#tete .th-grid{gap:8px}
+html body #tete .th-tile{padding:5px 5px 8px;border-radius:16px;gap:3px}
+#tete .th-tile canvas{border-radius:12px;background:radial-gradient(ellipse at 50% 42%,#2a2824 0,#171512 70%)}
+#tete .th-tl{font-size:.82rem;line-height:1.15;text-align:center}
+#tete .th-row{gap:8px;margin-inline:0;padding:2px 1px 4px}
+#tete .th-sw{width:34px;height:34px}
+#tete .th-sw[aria-disabled="true"]{opacity:.22;cursor:not-allowed;transform:none}
+#tete .th-peau{width:62px;height:62px}
+#tete .th-q{display:none}
+@media(min-width:900px){
+  html body #tete .th-view{height:auto}
+  html body #tete .th-app{height:clamp(480px,calc(100svh - 120px),720px)}
+  #tete .th-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:700px){
+  #tete .th-g.th-col{padding:6px 0 4px}
+  #tete .th-sw{width:33px;height:33px}
+  #tete .th-row{gap:7px}
+  #tete .th-aide{margin:-2px 0 0}
+  #tete .th-note{display:none}                                             /* le prix confirmé avant impression est rappelé dans le récapitulatif */
+  #tete .th-buy{padding-top:8px}
+}
