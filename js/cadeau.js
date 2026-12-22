@@ -12,9 +12,9 @@
     var t = parseFloat((tot.textContent || "0").replace(/[^\d,]/g, "").replace(",", ".")) || 0;
     if (sum.hidden || t <= 0) { box.hidden = true; return; }
     box.hidden = false;
-    var ok = t >= 50;
-    var msg = ok ? "Livraison offerte pour cette commande" : "Livraison offerte dès 50&nbsp;€ d’achat : plus que <b>" + eur(50 - t) + "</b>";
-    dyn.innerHTML = '<p class="gift-h">' + msg + '</p><div class="gift-bar"><i style="width:' + Math.round(Math.min(1, t / 50) * 100) + '%"></i></div>';
+    var seuil = ((window.A77 && window.A77.livraison && window.A77.livraison.gratuitDes) || 5000) / 100, ok = t >= seuil;
+    var msg = ok ? "Livraison offerte pour cette commande" : "Livraison offerte dès " + seuil + "&nbsp;€ d’achat : plus que <b>" + eur(seuil - t) + "</b>";
+    dyn.innerHTML = '<p class="gift-h">' + msg + '</p><div class="gift-bar"><i style="width:' + Math.round(Math.min(1, t / seuil) * 100) + '%"></i></div>';
   }
   new MutationObserver(upd).observe(tot, { childList: true, characterData: true, subtree: true });
   new MutationObserver(upd).observe(sum, { attributes: true, attributeFilter: ["hidden"] });

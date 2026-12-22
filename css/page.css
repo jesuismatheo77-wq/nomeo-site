@@ -1,0 +1,48 @@
+/* Pages produit (/p/…), fabriquées par sources/pages.mjs : même studio sombre que l'accueil, sans script. */
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url(../fonts/schibsted.woff2) format("woff2")}
+:root{--bg:#0E0D0C;--tile:#191714;--tile2:#322D26;--line:rgba(239,233,219,.14);--ink:#F6F1E6;--soft:#B9B1A2;--y:#FFC61A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding-top:env(safe-area-inset-top,0px)}
+.logo{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none}
+.logo .mark{width:34px;height:auto}.logo .word{width:96px;height:auto}
+.logo .top,.logo .ac{fill:var(--y)}.logo .lay,.logo .wd{fill:#fff}
+.bt{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:550;font-size:.98rem}
+main{display:grid;gap:22px;padding-block:6px 44px}
+figure{margin:0;border-radius:24px;overflow:hidden;background:radial-gradient(80% 80% at 50% 38%,var(--tile2),var(--tile) 78%);aspect-ratio:1/.86}
+figure img{display:block;width:100%;height:100%;object-fit:contain}
+figure.plein img{object-fit:cover}
+figure.pack{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:4px;padding:18px}
+figure.pack img{min-height:0}
+figure.pack img:first-child:nth-last-child(3){grid-column:1/3}
+h1{margin:0;font-size:clamp(2.1rem,8.6vw,3.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.px{margin:10px 0 0;font-size:1.35rem;font-weight:650}
+.px small{font-size:1rem;font-weight:450;color:var(--soft)}
+.d{margin:16px 0 0;color:var(--soft);max-width:58ch}
+.sz{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.sz li{display:flex;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.sz b{font-weight:600}.sz i{font-style:normal;color:var(--soft)}.sz span{margin-left:auto;font-weight:600}
+.go{display:flex;align-items:center;justify-content:center;min-height:58px;margin:22px 0 0;padding:0 34px;border-radius:999px;background:var(--y);color:#16130A;font-size:1.1rem;font-weight:650;text-decoration:none}
+.ok{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:6px;color:var(--soft);font-size:1rem}
+.v{padding-block:26px 40px;border-top:1px solid var(--line)}
+h2{margin:0 0 18px;font-size:1.5rem;letter-spacing:-.025em;font-weight:650}
+.g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+.g a{display:block;text-decoration:none}
+.g div{border-radius:18px;overflow:hidden;aspect-ratio:1;background:radial-gradient(80% 80% at 50% 38%,var(--tile2),var(--tile) 78%)}
+.g img{display:block;width:100%;height:100%;object-fit:contain}
+.g .plein img{object-fit:cover}
+.g b{display:block;margin-top:10px;font-weight:600;line-height:1.25}
+.g span{color:var(--soft);font-size:.96rem}
+footer{border-top:1px solid var(--line)}
+footer .w{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:20px calc(26px + env(safe-area-inset-bottom,0px));color:var(--soft);font-size:.96rem}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:860px){
+  main{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:20px 72px}
+  .go{display:inline-flex}
+  .g{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .w{padding-inline:28px}
+}

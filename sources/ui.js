@@ -12,6 +12,8 @@
       mediateur: "",
       mediateurSite: "",
       paiement: "",
+      // délai annoncé avant le paiement (fabrication + livraison), obligatoire. À remplacer par le vrai délai, par exemple "5 à 8 jours" ; 30 jours est le maximum déjà promis dans les conditions de vente
+      delai: "30 jours maximum",
     },
     N = !1;
   document.documentElement.classList.toggle("pay-on", N);
@@ -2717,7 +2719,7 @@
     ((e.innerHTML =
       '<h2 id="t-legal">Mentions légales</h2><section id="l-mentions"><h3>Éditeur du site</h3>' +
       u +
-      '<p>TVA non applicable, article 293 B du CGI.</p></section><section><h3>Contact</h3><dl class="contacts" data-contacts></dl></section><section><h3>Hébergement</h3><p>Le site est hébergé par GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone +1 877 448 4820, github.com. Le nom de domaine est enregistré chez Hostinger.</p></section><section id="l-cgv"><h3>Conditions générales de vente</h3><p>Version du 29 novembre 2026. Ces conditions s’appliquent à toutes les commandes passées auprès de Noméo, sur le site, par e-mail ou par message. Elles sont consultables à tout moment en bas de chaque page.</p><ul class="legal-list">' +
+      '<p>TVA non applicable, article 293 B du CGI.</p></section><section><h3>Contact</h3><dl class="contacts" data-contacts></dl></section><section><h3>Hébergement</h3><p>Le site est hébergé par GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone +1 877 448 4820, github.com. Le nom de domaine est enregistré chez Hostinger.</p></section><section id="l-cgv"><h3>Conditions générales de vente</h3><p>Version du 22 décembre 2026. Ces conditions s’appliquent à toutes les commandes passées auprès de Noméo, sur le site, par e-mail ou par message. Elles sont consultables à tout moment en bas de chaque page.</p><ul class="legal-list">' +
       p(
         "Vendeur.",
         "Noméo, " +
@@ -2750,7 +2752,7 @@
       ) +
       p(
         "Délais.",
-        "Le délai de fabrication et de livraison est indiqué dans l’e-mail de confirmation. À défaut, la livraison intervient au plus tard 30 jours après la conclusion de la vente. En cas de retard, vous pouvez nous demander par écrit de livrer dans un délai raisonnable supplémentaire, puis, si ce n’est pas fait, annuler la commande et être remboursé sous 14 jours (articles L216-1 à L216-7 du Code de la consommation).",
+        "Délai de fabrication et de livraison : " + y.delai + " après le paiement, confirmé par e-mail. Dans tous les cas, la livraison intervient au plus tard 30 jours après la conclusion de la vente. En cas de retard, vous pouvez nous demander par écrit de livrer dans un délai raisonnable supplémentaire, puis, si ce n’est pas fait, annuler la commande et être remboursé sous 14 jours (articles L216-1 à L216-7 du Code de la consommation).",
       ) +
       p(
         "Livraison.",
@@ -2758,7 +2760,7 @@
       ) +
       p(
         "Droit de rétractation.",
-        "Les objets Noméo sont confectionnés selon vos spécifications et nettement personnalisés (texte, prénoms, couleurs, logo, fichier ou photo fournis par vous). Le droit de rétractation de 14 jours ne s’applique donc pas (article L221-28, 3° du Code de la consommation). Tant que l’impression n’a pas commencé, vous pouvez toutefois modifier ou annuler votre commande sur simple message, sans frais.",
+        "<u>Objets faits à votre demande</u> (texte, prénom, date, logo, photo, visage, dessin ou fichier fourni par vous) : ils sont confectionnés selon vos spécifications ou nettement personnalisés, le droit de rétractation de 14 jours ne s’applique pas (article L221-28, 3° du Code de la consommation). Tant que l’impression n’a pas commencé, vous pouvez toutefois modifier ou annuler votre commande sur simple message, sans frais.<br><br><u>Objets sans personnalisation</u> (par exemple un vase ou une lampe sans prénom, un porte-clés pays) : vous disposez de 14 jours après réception pour vous rétracter, sans donner de motif. Utilisez <button type=\"button\" class=\"text-btn\" data-renonce>Renoncer au contrat ici</button>, toujours accessible en bas du site, ou le formulaire ci-dessous, ou écrivez-nous. Renvoyez l’objet, non utilisé, dans les 14 jours qui suivent votre décision ; les frais de retour sont à votre charge. Nous remboursons l’objet et la livraison standard au plus tard 14 jours après avoir reçu votre décision, ou dès que l’objet est revenu ou que vous prouvez son envoi (articles L221-18 à L221-25 du Code de la consommation).<br><br><u>Formulaire type.</u> « À l’attention de Noméo, 18 rue Maurice Ravel, 77870 Vulaines-sur-Seine, nomeo.atelier@gmail.com. Je vous notifie par la présente ma rétractation du contrat portant sur la vente du bien ci-dessous : … Commandé le … / reçu le … Nom du consommateur : … Adresse du consommateur : … Date : … Signature (seulement en cas d’envoi sur papier). »",
       ) +
       p(
         "Fichier ou photo fournis par vous.",
@@ -2828,8 +2830,8 @@
       '. Vous pouvez aussi déposer une réclamation auprès de la CNIL (cnil.fr).</p></section><section id="l-propriete"><h3>Propriété</h3><p>Le nom Noméo, le logo, les modèles 3D, les visuels et les textes de ce site appartiennent à Noméo et ne peuvent pas être réutilisés sans accord. Si vous nous fournissez un logo, un texte ou une image, vous confirmez avoir le droit de l’utiliser&nbsp;; nous l’utilisons uniquement pour fabriquer votre commande.</p></section>'),
       E(".foot-legal").forEach(function (d) {
         d.textContent = t
-          ? "\xA9 2026 Noméo · " + (y.nom ? y.nom + " EI" : "EI") + " · SIRET " + y.siret
-          : "\xA9 2026 Noméo · Micro-entreprise, SIRET en cours d’obtention";
+          ? "\xA9 Noméo · " + (y.nom ? y.nom + " EI" : "EI") + " · SIRET " + y.siret
+          : "\xA9 Noméo · Micro-entreprise, SIRET en cours d’obtention";
       }));
   }
   Do();
@@ -2991,6 +2993,16 @@ Merci`));
       Z(we);
     }),
     we.addEventListener("click", function (e) {
+      // « Créer ma tête » : le menu se ferme d'abord (il rend sa page à l'historique), puis l'outil s'ouvre
+      if (e.target.closest("[data-tete-open]")) {
+        e.stopPropagation();
+        Z(we);
+        setTimeout(function () {
+          var t = document.querySelector("main [data-tete-open]");
+          t && t.click();
+        }, 340);
+        return;
+      }
       e.target.closest('a[href^="#"]') && Z(we);
     }),
     window.addEventListener("resize", function () {
@@ -3038,7 +3050,7 @@ Merci`));
   function Ht(e) {
     ((Se = e),
       document.body.setAttribute("data-mode", e),
-      E("[data-mode-go]").forEach(function (s) {
+      E(".modefix [data-mode-go],.modeswitch [data-mode-go]").forEach(function (s) {
         s.setAttribute("aria-pressed", String(s.getAttribute("data-mode-go") === e));
       }));
     try {
@@ -3389,6 +3401,7 @@ Merci`));
       e && e.cents >= 0 && ((PORT.cents = +e.cents), (PORT.gratuitDes = +e.gratuitDes || 0), S.length && Pe());
     }).catch(function () {});
   } catch (e) {}
+  g.livraison = PORT;
   function port() {
     var e = Math.round(Yt() * 100);
     return !e || (PORT.gratuitDes && e >= PORT.gratuitDes) ? 0 : PORT.cents;
@@ -3396,6 +3409,11 @@ Merci`));
   function surDevis() {
     return S.some(function (e) { return e.id === "creation"; });
   }
+  E("[data-delai]").forEach(function (e) {
+    e.textContent = e.getAttribute("data-delai") === "panier"
+      ? "Chez vous en " + y.delai + ". On vous confirme la date par e-mail."
+      : "En " + y.delai + ", fabrication et livraison comprises. On vous confirme la date par e-mail, avec l’aperçu de votre pièce. Une date à respecter ? Écrivez-la dans le message du panier, on vous répond avant d’imprimer.";
+  });
   function totaux() {
     var e = port();
     i("cart-ship").textContent = e ? L(e / 100) : "Offerte";
@@ -3611,7 +3629,7 @@ Merci`));
     r.innerHTML =
       '<div class="obj-fig" data-still="' + e.id + '">' + Ae(t.ico, "ico") + "</div>" +
       (e.hero || e.v3 ? '<button type="button" class="sp-3d" aria-pressed="false">' + Ae("i-cube") + "<span>Tourner en 3D</span></button>" : "") +
-      '<button type="button" class="sp-x" aria-label="Fermer"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div class="sp-corps"><h3>' +
+      '<button type="button" class="sp-x" aria-label="Fermer"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><button type="button" class="sp-part" aria-label="Partager cet objet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M6 11v8.500h12V11"/></svg></button><div class="sp-corps"><h3>' +
       t.t +
       (t.qmin > 1 ? ' <span class="sp-x4">×' + t.qmin + "</span>" : "") +
       '</h3><p class="sp-p">' +
@@ -3855,7 +3873,7 @@ Merci`));
         })
         .join("");
       t.innerHTML =
-        '<div class="pack-fig" aria-hidden="true">' + o + '</div><button type="button" class="sp-x" aria-label="Fermer"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div class="sp-corps"><h3>' + e.t +
+        '<div class="pack-fig" aria-hidden="true">' + o + '</div><button type="button" class="sp-x" aria-label="Fermer"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><button type="button" class="sp-part" aria-label="Partager cet objet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M6 11v8.500h12V11"/></svg></button><div class="sp-corps"><h3>' + e.t +
         '</h3><p class="sp-p">' + L(We(e)) + " <small><s>" + L(De(e)) + "</s> −" + Math.round((1 - We(e) / De(e)) * 100) +
         ' %</small></p><button type="button" class="btn btn-y sp-open" aria-haspopup="dialog">Personnaliser le pack</button><p class="sp-l">' + (e.two ? "Vos deux prénoms" + (e.date ? " et la date" : "") : "Votre texte") + '</p><div class="pk-in">' +
         (e.two
@@ -4396,6 +4414,16 @@ Merci`));
     o && ((o.textContent = n || ""), (o.hidden = !n));
     t && (n ? (t.setAttribute("aria-invalid", "true"), t.focus()) : t.removeAttribute("aria-invalid"));
   }
+  // partage : chaque produit a sa page (nomeo-atelier.com/p/vase/) avec sa photo, son nom et son prix
+  function partager(e) {
+    var u = "https://nomeo-atelier.com/p/" + adresseDe(e) + "/",
+      t = e.querySelector("h3").textContent;
+    if (navigator.share) navigator.share({ title: t + " · Noméo", url: u }).catch(function () {});
+    else
+      Ot(u, function (n) {
+        R(n ? "Lien copié : collez-le dans un message." : u, !1);
+      });
+  }
   function Kn(e) {
     var t = e.target.closest(".sp");
     if (!t) return;
@@ -4409,6 +4437,10 @@ Merci`));
       e.preventDefault();
       e.stopPropagation();
       Qn(t);
+      return;
+    }
+    if (e.target.closest(".sp-part")) {
+      partager(t);
       return;
     }
     if (e.target.closest(".sp-x")) {
@@ -4934,4 +4966,40 @@ Merci`));
   }, 250);
   cale();
   window.ResizeObserver && new ResizeObserver(cale).observe(document.body);
+})();
+// Délai annoncé avant le paiement, et « Renoncer au contrat ici » (chargé au premier clic, ou par l'adresse #renoncer).
+(function () {
+  function ouvrir() {
+    document.querySelectorAll("dialog[open]").forEach(function (d) {
+      d.id !== "renonce" && d.close();
+    });
+    window.A77charge("renonce").then(function () {
+      window.A77.renoncer();
+    }).catch(function () {
+      location.href = "mailto:nomeo.atelier@gmail.com?subject=" + encodeURIComponent("Rétractation");
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-renonce]");
+    b && (e.preventDefault(), ouvrir());
+  });
+  function adresse() {
+    location.hash === "#renoncer" && ouvrir();
+  }
+  window.addEventListener("hashchange", adresse);
+  adresse();
+  // la barre du panier laisse la place aux boutons principaux de l'accueil et au bas de page
+  var d = document.getElementById("cdock"), vus = [];
+  if (d && window.IntersectionObserver) {
+    var o = new IntersectionObserver(function (l) {
+      l.forEach(function (x) {
+        var k = vus.indexOf(x.target);
+        x.isIntersecting ? k < 0 && vus.push(x.target) : k >= 0 && vus.splice(k, 1);
+      });
+      d.classList.toggle("dock-cache", vus.length > 0);
+    }, { threshold: 0.4 });
+    document.querySelectorAll(".hs-cta,.foot-base").forEach(function (x) {
+      o.observe(x);
+    });
+  }
 })();

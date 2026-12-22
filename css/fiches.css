@@ -262,3 +262,35 @@ html body #pay-dlg p{color:#3b362b}
 body:has(.toast:not(.off)) #cdock{opacity:0;visibility:hidden;pointer-events:none}
 /* chiffres à largeur fixe : la virgule de cette police s'écarte (« 11 , 99 € ») */
 html body *{font-variant-numeric:normal!important}
+#cdock.dock-cache{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+/* ---------- renoncer au contrat ---------- */
+html body dialog#renonce.cart{background:#141210!important;color:var(--st-ink)!important}
+html body dialog#renonce>.x-btn{position:absolute!important;top:14px!important;right:14px!important;width:44px!important;height:44px!important;background:#211E1A!important;border:0!important;color:var(--st-ink)!important;z-index:3}
+html body dialog#renonce .cart-in{padding:22px 18px calc(28px + env(safe-area-inset-bottom,0px))!important}
+html body dialog#renonce h3{margin:0 60px 16px 0!important;font-size:1.5rem!important;line-height:1.15!important;font-weight:650!important;letter-spacing:-.02em!important;color:var(--st-ink)!important}
+html body dialog#renonce p{margin:0 0 14px!important;font-size:1rem!important;line-height:1.5!important;color:var(--st-ink)!important}
+html body dialog#renonce p.rn-note{color:var(--st-soft)!important}
+html body dialog#renonce .fld{display:block!important;margin:0 0 14px!important}
+html body dialog#renonce .fld>span:first-child{display:block;margin:0 0 6px!important;font-size:.95rem!important;font-weight:500!important;color:var(--st-soft)!important}
+html body dialog#renonce .fld .opt{font-weight:400!important;color:#A79F90!important}
+html body dialog#renonce .fld :is(input,textarea){width:100%!important;min-height:52px!important;margin:0!important;padding:13px 15px!important;border:1px solid rgba(246,241,230,.3)!important;border-radius:14px!important;background:#211E1A!important;color:var(--st-ink)!important;font-size:17px!important;box-shadow:none!important}
+html body dialog#renonce .fld :is(input,textarea):focus{outline:2px solid var(--st-y)!important;outline-offset:1px}
+html body dialog#renonce .fld ::placeholder{font-weight:400!important;color:#9A9283!important;opacity:1}
+html body dialog#renonce .ferr{display:block;margin-top:6px;color:#FF8B7A!important;font-size:.95rem!important}
+html body dialog#renonce .ferr[hidden]{display:none!important}
+html body dialog#renonce .btn-y{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-height:56px!important;margin:6px 0 0!important;border:0!important;border-radius:999px!important;background:var(--st-y)!important;color:#16130A!important;font-size:1.05rem!important;font-weight:650!important}
+html body dialog#renonce .text-btn{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-height:48px!important;border:0!important;background:none!important;color:var(--st-ink)!important;text-decoration:underline;text-underline-offset:4px}
+html body dialog#renonce p.rn-texte{white-space:pre-line;padding:16px!important;border-radius:14px;background:#1E1B17;overflow-wrap:anywhere}
+/* ---------- menu ---------- */
+html body #menu .menu-links{display:grid!important;padding:0 4px!important}
+html body #menu .menu-links>:is(a,button){display:flex!important;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:54px!important;padding:0!important;border:0!important;border-bottom:1px solid var(--st-line)!important;border-radius:0!important;background:none!important;color:var(--st-ink)!important;font:inherit!important;font-size:1.3rem!important;font-weight:600!important;letter-spacing:-.02em!important;text-align:left;text-decoration:none;cursor:pointer}
+html body #menu .menu-links>.menu-2{color:var(--st-soft)!important;font-weight:500!important;border-bottom:0!important}
+html body #menu .menu-links svg{width:20px;height:20px;flex:none;color:var(--st-soft)}
+body:not([data-mode=pro]) #menu .menu-links>.only-pro,body[data-mode=pro] #menu .menu-links>.only-part{display:none!important}
+/* partager : à gauche de l'image, seulement dans la fiche ouverte */
+.sp-part{display:none!important}
+html body .sp-host .sp.is-open>.sp-part{position:absolute!important;top:12px!important;left:12px!important;z-index:7;display:grid!important;place-items:center;width:44px!important;height:44px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(20,18,16,.72)!important;color:var(--st-ink)!important;cursor:pointer}
+html body .sp-host .sp.is-open>.sp-part svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){html body .sp-host .sp.is-open>.sp-part{top:16px!important;left:16px!important}}
+/* messages : au-dessus de la fiche et des outils */
+html body .toast{z-index:420!important}

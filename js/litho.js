@@ -32,7 +32,7 @@
   var pick = el("label", { class: "btn btn-y li-pick", for: "li-file", text: "Choisir ma photo" });
   var zoom = el("input", { type: "range", min: "1", max: "3", step: "0.01", value: "1", "aria-label": "Zoom sur la photo" });
   var zoomW = el("label", { class: "li-zoom", hidden: "" }, [el("span", { text: "Zoom" }), zoom]);
-  var hint = el("p", { class: "li-hint", text: "Exemple avec Zeste. Choisissez votre photo pour voir votre portrait." });
+  var hint = el("p", { class: "li-hint", text: "Un exemple avec notre mascotte. Choisissez votre photo pour voir la vôtre." });
   var fig = el("div", { class: "li-fig" }, [cv, light]);
 
   function radios(name, opts, cur, label) {
@@ -73,7 +73,7 @@
         el("h4", { text: "Votre version" }), gForm,
         el("h4", { text: "Taille" }), gSize,
         el("h4", { text: "Sens" }), gDir,
-        el("ul", { class: "li-tl" }, [el("li", { text: "Photo nette, visage bien visible." }), el("li", { text: "Noir et blanc automatique." }), el("li", { text: "Fabriqué en France, en PLA, pour l’intérieur." }), lampNote])
+        el("ul", { class: "li-tl" }, [el("li", { text: "Photo nette, visage bien visible." }), el("li", { text: "Noir et blanc automatique." }), el("li", { text: "Imprimé en France, en PLA, pour l’intérieur." }), lampNote])
       ]),
       el("div", { class: "sp-b" }, [stepper, add]), msg
     ])
@@ -83,7 +83,7 @@
   function refresh() {
     lampNote.hidden = st.id !== "litho-lampe";
     add.textContent = "Ajouter · " + eur(priceNow() * st.qty);
-    sum.innerHTML = "<b>" + (st.id === "litho" ? "Plaque seule" : "Avec boîte noire lumineuse") + "</b> · " + SIZES.filter(function (z) { return z.k === st.sz; })[0].l + " " + SIZES.filter(function (z) { return z.k === st.sz; })[0].d + " · " + (st.port ? "portrait" : "paysage");
+    sum.innerHTML = "<b>" + (st.id === "litho" ? "Plaque seule" : "Avec boîte noire lumineuse") + "</b> · " + SIZES.filter(function (z) { return z.k === st.sz; })[0].l + " " + SIZES.filter(function (z) { return z.k === st.sz; })[0].d + "<b class=\"li-px\">" + eur(priceNow()) + "</b>";
     [].forEach.call(gSize.querySelectorAll("small"), function (s, i) { s.innerHTML = SIZES[i].d + "<br>" + eur(PRICE[st.id][SIZES[i].k]); });
     [].forEach.call(root.querySelectorAll(".li-opts label"), function (l) { l.classList.toggle("sel", l.querySelector("input").checked); });
     draw();
@@ -96,7 +96,7 @@
     src.width = Math.round(w * s); src.height = Math.round(h * s);
     sctx.fillStyle = "#F4F1EA"; sctx.fillRect(0, 0, src.width, src.height);
     sctx.drawImage(img, 0, 0, src.width, src.height);
-    st.img = true; st.sample = sample; cv.classList.toggle("li-photo", !sample); st.zoom = 1; st.px = 0; st.py = 0; st.up = null; zoom.value = "1";
+    st.img = true; st.sample = sample; cv.classList.toggle("li-photo", !sample); root.classList.toggle("a-photo", !sample); pick.textContent = sample ? "Choisir ma photo" : "Changer de photo"; st.zoom = 1; st.px = 0; st.py = 0; st.up = null; zoom.value = "1";
     zoomW.hidden = sample; hint.hidden = !sample;
     if (!sample) { var dir = src.height > src.width ? "v" : "h"; st.port = dir === "v"; gDir.querySelector('[value="' + dir + '"]').checked = true; }
     refresh();

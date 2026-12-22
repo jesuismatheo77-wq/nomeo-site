@@ -30,7 +30,7 @@
     inp.addEventListener("focus", function () { root.classList.add("py-cherche"); });
     inp.addEventListener("blur", function () { setTimeout(function () { if (document.activeElement !== inp) root.classList.remove("py-cherche"); }, 250); });      // après le toucher : la liste ne bouge pas sous le doigt
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { var f = root.querySelector(".py-it"); if (f) { e.preventDefault(); choisir(f.getAttribute("data-s")); inp.blur(); } } });
-    var cnt = el("p", "py-cnt"); cnt.setAttribute("aria-live", "polite"); var ul = el("div", "py-list"); ul.setAttribute("role", "list");
+    var cnt = el("p", "py-cnt"); cnt.setAttribute("aria-live", "polite"); var ul = el("div", "py-list"); ul.setAttribute("role", "group"); ul.setAttribute("aria-label", "Pays");
     side.appendChild(lab); side.appendChild(inp); side.appendChild(cnt); side.appendChild(ul); body.appendChild(view); body.appendChild(side); root.appendChild(body);
     var foot = el("div", "py-foot"); foot.appendChild(el("p", "py-note", "Prix confirmé avant l’impression."));
     var add = el("button", "py-add", "Ajouter · " + PRIX[0].toFixed(2).replace(".", ",") + " €"); add.type = "button"; add.addEventListener("click", ajouter); foot.appendChild(add); root.appendChild(foot);
@@ -41,7 +41,7 @@
     var ul = root.querySelector(".py-list"), n = 0, frag = document.createDocumentFragment(); ul.textContent = "";
     for (var i = 0; i < data.length; i++) {
       var p = data[i]; if (q && p.q.indexOf(q) < 0) continue; n++;
-      var b = el("button", "py-it"); b.type = "button"; b.setAttribute("data-s", p.s); b.setAttribute("aria-pressed", p.s === sel ? "true" : "false"); b.setAttribute("role", "listitem");
+      var b = el("button", "py-it"); b.type = "button"; b.setAttribute("data-s", p.s); b.setAttribute("aria-pressed", p.s === sel ? "true" : "false");
       var t = el("span", "py-th"); t.appendChild(dessin(p, false)); b.appendChild(t); b.appendChild(el("span", "py-nm", p.n)); b.addEventListener("click", (function (s) { return function () { choisir(s); }; })(p.s)); frag.appendChild(b);
     }
     ul.appendChild(frag); root.querySelector(".py-cnt").textContent = n ? (n === data.length ? data.length + " pays" : n + (n > 1 ? " pays trouvés" : " pays trouvé")) : "Aucun pays ne correspond. Essayez le nom en français.";

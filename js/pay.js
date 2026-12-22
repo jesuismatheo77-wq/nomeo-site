@@ -40,7 +40,7 @@
   [lCgv, go, msg].forEach(function (n) { box.appendChild(n); });
   act.parentNode.insertBefore(box, act);
   var fine = [].slice.call(form.querySelectorAll('.cart-fine')).filter(function (p) { return /paiement en ligne arrive/i.test(p.textContent); })[0];
-  if (fine) fine.textContent = 'Paiement sécurisé par Stripe : carte, Apple Pay ou Google Pay. L’adresse de livraison est demandée à l’étape suivante. Avant l’impression, on vous envoie l’aperçu 3D de votre pièce : vous pouvez encore modifier ou annuler.';
+  if (fine) fine.textContent = 'Paiement sécurisé par Stripe : carte, Apple Pay ou Google Pay. L’adresse de livraison est demandée à l’étape suivante. Avant l’impression, on vous envoie l’aperçu 3D : vous pouvez encore modifier ou annuler. Ensuite, un objet fait à votre demande (prénom, texte, logo, photo) n’est ni repris ni échangé ; un objet sans personnalisation se renvoie sous 14 jours.';
   document.documentElement.classList.add('pay-on');
 
   // le montant du bouton est le total affiché juste au-dessus (articles + livraison) ; le serveur le recalcule avant de faire payer
