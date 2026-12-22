@@ -9,7 +9,7 @@ Site de Noméo (https://nomeo-atelier.com), publié par GitHub Pages : tout ce q
 
 ## Où se trouve quoi
 - `sources/ui.js` : produits, prix, boutique, fiches, panier, conditions de vente. En haut du fichier : coordonnées, médiateur (`mediateur`, `mediateurSite`) et délai annoncé (`delai`).
-- `js/tete.js`, `js/tete-1.json`, `js/tete-2.json` : « Créer ma tête ». Les formes viennent du dépôt privé (porte-cle-tete/sources/v2/apercu_compresser.mjs).
+- `js/tete.js`, `js/tete-1.json`, `js/tete-2.json`, `js/tete-3.json` (casquette) : « Créer ma tête ». Les formes viennent du dépôt privé (porte-cle-tete/sources/v2/apercu_compresser.mjs).
 - `js/pays.js` : porte-clés pays. `js/litho.js` : portrait lumineux. `js/creator.js` : dessin d'un modèle. `js/pay.js` : paiement. `js/renonce.js` : « Renoncer au contrat ici ». `js/pro.js` : espace professionnels.
 - `livraison.json` : prix de la livraison et seuil de gratuité (lus aussi par le serveur de paiement).
 - Le serveur de paiement n'est pas ici : il est dans le dépôt privé. Ne jamais écrire de clé secrète dans ce dépôt, il est public.
