@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="css/pays.css?v=5">
 <link rel="stylesheet" href="css/calme.css?v=11">
 <link rel="stylesheet" href="css/tete.css?v=22">
+<link rel="stylesheet" href="css/studio.css?v=1">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -156,10 +157,12 @@
       <p class="co co-bed glass" id="co-bed"><b>Faites-le tourner</b><span>Glissez avec le doigt ou la souris</span></p>
     </div>
 
+    <picture class="hs-img only-part"><source media="(min-width:900px)" srcset="img/studio/hero.webp"><img src="img/studio/hero-m.webp" alt="Cinq porte-clés tête personnalisés : coiffures, lunettes, barbe, bonnet et chignon à nœud" width="1080" height="940" fetchpriority="high" decoding="async"></picture>
     <div class="wrap hero-text">
       <div>
         <h1 id="titre">Noméo, du nom à l’objet.</h1>
         <p class="hero-slogan only-part">Des cadeaux à votre nom, imprimés en 3D.</p>
+        <p class="hs-cta only-part"><button type="button" class="btn btn-y hs-go" data-tete-open>Créer ma tête</button><a class="btn hs-alt" href="#boutique">Voir la boutique</a></p>
         <p class="lead" hidden>Sous-verres, chevalets, porte-clés, plaques, signalétique&nbsp;: dessinés à vos couleurs et imprimés en 3D, d’une seule pièce à une série.</p>
         <p class="lead" id="lead-part">Boules de Noël, cœurs, porte-clés, plaques, dès 2,99&nbsp;€ la pièce. Écrivez votre nom, l’aperçu 3D vous montre l’objet avant l’impression. Livraison offerte dès 50&nbsp;€.</p>
         <p class="actions"><a class="btn btn-y only-part" href="#favoris">Voir les créations</a><a class="btn btn-glass only-part" href="#metiers" data-mode-go="pro">Je suis un professionnel</a><a class="btn btn-y only-pro" href="#parler">Demander une maquette gratuite <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-glass only-pro" href="#metiers">Voir les objets</a></p>
@@ -260,54 +263,28 @@
   </section>
   <section class="sec sec-shop dark-band only-part" id="favoris" aria-labelledby="t-fav">
     <div class="wrap">
-    <h2 class="fav-h" id="t-fav">Les favoris</h2>
-    <div class="feat-duo feat-trio feat-quad" id="pv-feat">
-      <div class="pv-feat pv-tete">
-        <div class="th-exemples" id="th-sky" aria-label="Trois exemples de têtes, touche-en une pour l’essayer"><button type="button" class="th-fl" data-i="0" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="1" aria-label="Essayer cette tête"></button><button type="button" class="th-fl" data-i="2" aria-label="Essayer cette tête"></button></div>
-        <div class="pv-txt">
-          <h2>Porte-clés tête</h2>
-          <p>Ta tête en porte-clés : peau, coiffure, lunettes, accessoire et couleurs. Tu la vois tourner en 3D avant de commander.</p>
-          <p class="pv-price">À partir de 14,99&nbsp;€</p>
-          <button type="button" class="btn btn-y" data-tete-open>Créer ma tête</button>
-        </div>
-      </div>
-      <div class="pv-feat">
-        <img src="img/feat-lampe.webp?v=2" alt="Lampe flamme allumée dans le noir, un abat-jour à lamelles torsadées, avec un prénom sur le socle" width="1000" height="750" loading="lazy" decoding="async">
-        <div class="pv-txt">
-          <h2>Lampe moirée</h2>
-          <p>Un abat-jour à lamelles qui tourne à la main, le motif bouge comme une vague. Flamme ou droite, avec un prénom sur le socle ou rien.</p>
-          <p class="pv-price">À partir de 29,99&nbsp;€</p>
-          <button type="button" class="btn btn-y" id="lm-go">Choisir ma lampe</button>
-        </div>
-      </div>
-      
-      <div class="pv-feat">
-        <img src="img/stills/prenom-volume.webp?v=2" alt="Un prénom en lettres 3D jaunes vernies sur son socle noir" width="900" height="675" loading="lazy" decoding="async">
-        <div class="pv-txt">
-          <h2>Prénom en volume</h2>
-          <p>Son prénom en grosses lettres 3D, à poser sur une étagère. Imprimé et verni à la main.</p>
-          <p class="pv-price">À partir de 8,99&nbsp;€</p>
-          <button type="button" class="btn btn-y" id="pv-go">Personnaliser</button>
-        </div>
-      </div>
-      <div class="pv-feat">
-        <img src="img/feat-vase.webp?v=2" alt="Trois vases torsadés jaune, blanc et rouge, chacun avec un prénom en relief" width="1000" height="750" loading="lazy" decoding="async">
-        <div class="pv-txt">
-          <h2>Vase à son prénom</h2>
-          <p>Une forme torsadée, un prénom discret, trois tailles. Imprimé et fini à la main.</p>
-          <p class="pv-price">À partir de 11,99&nbsp;€</p>
-          <button type="button" class="btn btn-y" id="va-go">Choisir mon vase</button>
-        </div>
-      </div>
-      <div class="pv-feat">
-        <img src="img/feat-pays.webp" alt="Porte-clés en relief de la France, jaune sur socle noir, avec son anneau" width="1000" height="750" loading="lazy" decoding="async">
-        <div class="pv-txt">
-          <h2>Porte-clés pays</h2>
-          <p>Le contour en relief de n’importe quel pays, avec ses montagnes. Cherche le tien dans la liste de 232 pays, vois-le avant de commander.</p>
-          <p class="pv-price">À partir de 7,99&nbsp;€</p>
-          <button type="button" class="btn btn-y" data-pays>Choisir mon pays</button>
-        </div>
-      </div>
+    <h2 class="fav-h" id="t-fav">Les favoris de l’atelier</h2>
+    <div class="fv-grid" id="pv-feat">
+      <article class="fv fv-xl">
+        <img src="img/studio/tetes.webp" alt="Deux porte-clés tête : cheveux roux ondulés, et cheveux noirs avec lunettes et barbe" width="1600" height="1200" loading="lazy" decoding="async">
+        <div class="fv-t"><h3>Porte-clés tête</h3><p class="fv-d">Votre tête, ou celle d’un proche. Peau, coiffure, barbe, lunettes, accessoire&nbsp;: vous la voyez tourner en 3D avant de commander.</p><p class="fv-p">À partir de <b>14,99&nbsp;€</b></p><button type="button" class="btn btn-y" data-tete-open>Créer ma tête</button></div>
+      </article>
+      <article class="fv fv-l">
+        <img src="img/studio/lampe.webp" alt="Lampe flamme allumée, un abat-jour à lamelles torsadées, avec un prénom sur le socle" width="1600" height="1200" loading="lazy" decoding="async">
+        <div class="fv-t"><h3>Lampe moirée</h3><p class="fv-d">L’abat-jour tourne à la main et le motif bouge comme une vague. Avec ou sans prénom sur le socle.</p><p class="fv-p">À partir de <b>29,99&nbsp;€</b></p><button type="button" class="btn btn-y" id="lm-go">Choisir ma lampe</button></div>
+      </article>
+      <article class="fv ">
+        <img src="img/studio/prenom.webp" alt="Le prénom Emma en lettres 3D jaunes sur un socle noir" width="1600" height="1200" loading="lazy" decoding="async">
+        <div class="fv-t"><h3>Prénom en volume</h3><p class="fv-d">De grosses lettres 3D à poser sur une étagère, imprimées et vernies à la main.</p><p class="fv-p">À partir de <b>8,99&nbsp;€</b></p><button type="button" class="btn btn-y" id="pv-go">Personnaliser</button></div>
+      </article>
+      <article class="fv ">
+        <img src="img/studio/vase.webp" alt="Trois vases torsadés rouge, blanc et jaune, chacun avec un prénom" width="1600" height="1200" loading="lazy" decoding="async">
+        <div class="fv-t"><h3>Vase à son prénom</h3><p class="fv-d">Une forme torsadée, un prénom discret, trois tailles.</p><p class="fv-p">À partir de <b>11,99&nbsp;€</b></p><button type="button" class="btn btn-y" id="va-go">Choisir mon vase</button></div>
+      </article>
+      <article class="fv ">
+        <img src="img/studio/pays.webp" alt="Porte-clés en relief de la France, jaune sur socle noir, avec son anneau" width="1600" height="1200" loading="lazy" decoding="async">
+        <div class="fv-t"><h3>Porte-clés pays</h3><p class="fv-d">Le contour et les montagnes de votre pays, parmi 232.</p><p class="fv-p">À partir de <b>7,99&nbsp;€</b></p><button type="button" class="btn btn-y" data-pays>Choisir mon pays</button></div>
+      </article>
     </div>
     </div>
   </section>
@@ -414,7 +391,7 @@
         <li><img class="st-img st-scene" src="img/scene-flocon-boule.webp" alt="" width="523" height="633" loading="lazy" decoding="async"><b>1</b><div><h3>Choisissez et personnalisez</h3><p>Un objet, votre texte, vos couleurs. L’aperçu 3D vous montre le résultat.</p></div></li>
         <li class="pay-off-only"><img class="st-img st-scene" src="img/scene-dodo-panier.webp" alt="" width="587" height="581" loading="lazy" decoding="async"><b>2</b><div><h3>Envoyez votre commande</h3><p>En un message, depuis le panier. Le paiement en ligne arrive bientôt.</p></div></li>
         <li class="pay-on-only"><img class="st-img st-scene" src="img/scene-dodo-panier.webp" alt="" width="587" height="581" loading="lazy" decoding="async"><b>2</b><div><h3>Payez en ligne</h3><p>Directement sur le site, au moment de commander.</p></div></li>
-        <li><img class="st-img st-scene st-photo" src="img/zeste-imprimante.webp" alt="" width="800" height="606" loading="lazy" decoding="async"><b>3</b><div><h3>Recevez l’aperçu 3D</h3><p>On vous envoie l’aperçu 3D de votre pièce avant de l’imprimer.</p></div></li>
+        <li><img class="st-img st-scene" src="img/scene-zeste-atelier.webp" alt="" width="585" height="655" loading="lazy" decoding="async"><b>3</b><div><h3>Recevez l’aperçu 3D</h3><p>On vous envoie l’aperçu 3D de votre pièce avant de l’imprimer.</p></div></li>
         <li><img class="st-img st-scene" src="img/scene-dodo-colis.webp" alt="" width="800" height="597" loading="lazy" decoding="async"><b>4</b><div><h3>On imprime et on livre</h3><p>Votre pièce est imprimée, puis remise en main propre ou envoyée par colis.</p></div></li>
       </ol>
     </div>
@@ -1331,7 +1308,7 @@
 <script type="text/late" data-src="js/ui.js?v=pro17"></script>
 <script type="text/late" data-src="js/pay.js?v=18"></script>
 <script type="text/late" data-src="js/pro.js?v=3"></script>
-<script type="text/late" data-src="js/stills.js?v=3"></script>
+<script type="text/late" data-src="js/stills.js?v=st1"></script>
 <script type="text/late" data-src="js/fichier.js?v=2"></script>
 <script type="text/late" data-src="js/litho.js?v=7"></script>
 <script type="text/late" data-src="js/cadeau.js?v=6"></script>
