@@ -1,0 +1,26 @@
+/* Espace professionnels, même style « studio » que la partie particuliers (22/12/2026). */
+/* ---------- comment ça se passe : une liste qui descend sur téléphone, trois colonnes au-delà ---------- */
+html body #pro .steps-h{margin:0 0 clamp(18px,3vw,36px)!important}
+html body #pro ol.steps-list.rail{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+html body #pro ol.steps-list.rail>li{display:grid!important;grid-template-columns:minmax(0,1fr) 92px!important;gap:4px 18px!important;align-items:center!important;width:auto!important;min-height:0!important;padding:18px 0!important;border:0!important;border-top:1px solid var(--st-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html body #pro ol.steps-list.rail>li:first-child{border-top:0!important}
+html body #pro ol.steps-list.rail>li>b{display:none!important}
+html body #pro ol.steps-list.rail>li>div{grid-column:1;grid-row:1;min-width:0}
+html body #pro ol.steps-list.rail>li>.st-img.st-scene{grid-column:2;grid-row:1;position:static!important;transform:none!important;width:92px!important;height:92px!important;margin:0!important;object-fit:contain!important}
+html body #pro .steps-list h3{margin:0 0 4px!important;font-size:1.2rem!important;font-weight:650!important;color:var(--st-ink)!important}
+html body #pro .steps-list p{margin:0!important;font-size:1rem!important;line-height:1.5!important;color:var(--st-soft)!important}
+html body #pro .steps-note{margin:14px 0 0!important;color:var(--st-soft)!important}
+@media(min-width:760px){
+  html body #pro ol.steps-list.rail{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:var(--st-gap)!important}
+  html body #pro ol.steps-list.rail>li{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:18px!important;padding:0!important;border:0!important}
+  html body #pro ol.steps-list.rail>li>.st-img.st-scene{width:100%!important;height:220px!important;padding:22px!important;border-radius:var(--st-r)!important;background:radial-gradient(80% 80% at 50% 36%,var(--st-tile2),var(--st-tile) 78%)!important;order:-1}
+}
+/* ---------- discussion avec Zeste ---------- */
+html body #pz.pz-chat{background:#1A1815!important;border:0!important;border-radius:var(--st-r)!important;box-shadow:none!important}
+html body #pz .pz-b{font-size:1rem!important;border:0!important;box-shadow:none!important}
+html body #pz .pz-z{background:#2B2721!important;border-radius:20px 20px 20px 6px!important}
+html body #pz .pz-z :is(p,b,strong,.pz-who){color:var(--st-ink)!important}
+html body #pz .pz-z .pz-who{color:var(--st-soft)!important;font-weight:550!important}
+html body #pz .pz-me{background:var(--st-y)!important;border-radius:20px 20px 6px 20px!important}
+html body #pz .pz-me :is(p,b,strong){color:#16130A!important}
+html body #pz .pz-me .pz-edit{min-height:32px;color:#3B3008!important;background:none!important;border:0!important;padding:0!important;font:inherit;font-size:.92rem!important;text-decoration:underline;text-underline-offset:3px}

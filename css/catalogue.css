@@ -12,9 +12,8 @@ body{background:#2a2a2a;color:var(--ink);font:400 16px/1.45 "Schibsted Grotesk",
 .pg h2{font-size:8.5cqw;line-height:1.02;letter-spacing:-.035em;font-weight:900;margin:0;text-wrap:balance}
 .pg h3{font-size:4cqw;margin:0;font-weight:800}
 .pg p{margin:0}
-.lead{font-size:3.6cqw;margin-top:3cqw!important;color:var(--ink2)}
-.kicker{font-size:2.8cqw;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2cqw!important}
-.note{font-size:3cqw;margin-top:auto!important;color:var(--ink2)}
+.lead{font-size:4.1cqw;margin-top:3cqw!important;color:var(--ink2)}
+.note{font-size:3.6cqw;margin-top:auto!important;color:var(--ink2)}
 .pn{position:absolute;bottom:4cqw;right:6cqw;font-size:2.8cqw;font-weight:700;color:#8a8a8a}
 /* Couverture */
 .cover{background:var(--y)}
@@ -33,28 +32,30 @@ body{background:#2a2a2a;color:var(--ink);font:400 16px/1.45 "Schibsted Grotesk",
 /* Pages intérieures */
 .facts{list-style:none;padding:0;margin:6cqw 0 0;display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
 .facts li{display:grid;gap:1cqw;padding:3.5cqw;background:#fff;border:var(--line) solid var(--ink);border-radius:4cqw}
-.facts b{font-size:3.6cqw}.facts span{font-size:3cqw;color:var(--ink2)}
+.facts b{font-size:4.1cqw;line-height:1.15}.facts span{font-size:3.6cqw;line-height:1.3;color:var(--ink2)}
 .mascot{position:absolute;right:5%;bottom:5%;width:34%;filter:drop-shadow(0 3cqw 2.5cqw rgba(20,20,20,.2))}
 .mascot.trio{width:62%;left:50%;right:auto;transform:translateX(-50%)}
 .steps{list-style:none;padding:0;margin:6cqw 0 0;display:grid;gap:3.5cqw}
 .steps li{display:grid;grid-template-columns:9cqw 1fr;gap:3cqw;align-items:start;padding:3.5cqw;background:#fff;border:var(--line) solid var(--ink);border-radius:4cqw}
 .steps b{display:grid;place-items:center;width:9cqw;height:9cqw;border-radius:50%;background:var(--y);font-size:4.2cqw}
-.steps p{font-size:3.2cqw;color:var(--ink2);margin-top:1cqw}
+.steps p{font-size:3.7cqw;color:var(--ink2);margin-top:1cqw}
 .metier{background:#FFFDF6}
 .grid{list-style:none;padding:0;margin:5cqw 0 0;display:grid;grid-template-columns:1fr 1fr;gap:3.5cqw}
 .slot{display:grid;gap:1cqw}
-.ph{display:grid;place-items:center;aspect-ratio:1;border:var(--line) dashed rgba(20,20,20,.35);border-radius:4cqw;background:var(--ys);font-size:3cqw;font-weight:700;color:rgba(20,20,20,.45)}
-.nm{font-size:3.4cqw;font-weight:800;color:rgba(20,20,20,.35)}
-.sz{font-size:2.8cqw;color:rgba(20,20,20,.35)}
+.ph{position:relative;display:block;aspect-ratio:1/.86;border-radius:4cqw;background:var(--ys);overflow:hidden}
+.ph img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 2cqw 1.6cqw rgba(20,20,20,.18))}
+.nm{font-size:4cqw;font-weight:800;line-height:1.15}
+.sz{font-size:3.5cqw;line-height:1.2;color:var(--ink2)}
+.grid.six{gap:2.4cqw 3.5cqw;margin-top:3.5cqw}
+.grid.six .ph{aspect-ratio:1/.58}
 .colors{list-style:none;padding:0;margin:6cqw 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4cqw 3cqw}
 .colors li{display:flex;align-items:center;gap:3cqw;font-size:3.6cqw;font-weight:700}
 .colors span{width:11cqw;height:11cqw;border-radius:50%;border:var(--line) solid var(--ink);flex:none}
-.empty{margin-top:6cqw;display:grid;place-items:center;min-height:50cqw;border:var(--line) dashed rgba(20,20,20,.35);border-radius:4cqw;background:var(--ys);font-weight:700;font-size:3.4cqw;color:rgba(20,20,20,.45)}
 .pg.endp{background:var(--y)}
 .contact{display:grid;grid-template-columns:34cqw 1fr;gap:5cqw;align-items:center;margin-top:6cqw;padding:4cqw;background:#fff;border:var(--line) solid var(--ink);border-radius:4cqw}
 .qr{width:100%;height:auto}
 .contact dl{margin:0;display:grid;gap:.6cqw}
-.contact dt{font-size:2.6cqw;color:var(--ink2)}
+.contact dt{font-size:3.4cqw;color:var(--ink2)}
 .contact dd{margin:0 0 1.6cqw;font-size:3.4cqw;font-weight:800;word-break:break-word}
 .nav{display:flex;justify-content:center;gap:14px;padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px))}
 .nav button{width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:1.4rem;cursor:pointer}

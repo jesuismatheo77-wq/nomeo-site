@@ -69,19 +69,12 @@ html body main .fv-xl p.fv-p{margin-top:10px}
 html body .trustbar{background:none!important;border:0!important;border-block:1px solid var(--st-line)!important;border-radius:0!important;padding:18px 0!important;justify-content:space-between;color:var(--st-soft)!important;font-weight:500!important}
 @media(max-width:640px){html body .trustbar{display:grid!important;gap:10px!important}}
 
-/* ---------- boutique : même fond pour tous les objets ---------- */
-html body section.sec-shop article.sp.sp,html body section.sec-shop .sp.sp,html body section.sec-shop .pkc.pkc{border:0!important;background:none!important;box-shadow:none!important}
+/* ---------- boutique : même fond pour tous les objets (la grille est dans fiches.css) ---------- */
+html body section.sec-shop .sp.sp{border:0!important;background:none!important;box-shadow:none!important}
 html body main #shop-all .sp .obj-fig,html body main #shop-all .pack-fig{background:radial-gradient(90% 80% at 50% 34%,var(--st-tile2),var(--st-tile) 78%)!important;border-radius:var(--st-r)!important;overflow:hidden}
 html body main #shop-all .sp .obj-fig img.still{filter:none;transform:scale(1.12) translateY(-3%)!important}
 html body main #shop-all .sp .obj-fig img.still[src*="stills/v-"]{transform:none!important}
-html body main #shop-all .sp{gap:6px!important}
-html body main #shop-all .sp h3{padding:12px 2px 0!important;font-weight:600!important;font-size:16px!important;color:var(--st-ink)!important}
-html body main #shop-all .sp .sp-p{padding-inline:2px!important;margin-top:2px!important;color:var(--st-soft)!important;font-size:.96rem!important}
-html body main #shop-all .sp .sp-open{border-color:rgba(246,241,230,.22)!important;width:100%!important;margin-inline:0!important}
-html body .sp .fig-hint{opacity:.85;font-size:.72rem!important;padding:5px 9px!important}
-html body main h3.shop-sub{border:0!important}html body main h3.shop-sub::after,html body main h3.shop-sub::before{display:none!important}
-html body main h3.shop-sub small{display:block;margin-top:6px;color:var(--st-soft)!important;font-weight:450!important;font-size:1rem!important;letter-spacing:0!important;max-width:60ch}
-html body main h3.shop-sub .cat-ban{display:none!important}
+html body main #shop-all .sp h3{color:var(--st-ink)!important}
 html body .shop-search{border-radius:999px!important;background:#171512!important;border:1px solid var(--st-line)!important;padding-inline:20px!important}
 html body .shop-filters button{border-radius:999px!important;border:1px solid var(--st-line)!important;background:transparent!important;color:var(--st-soft)!important;padding:0 16px!important;min-height:44px;box-shadow:none!important}
 html body .shop-filters button[aria-pressed=true]{background:#EFE9DB!important;color:#16130A!important;border-color:#EFE9DB!important;box-shadow:none!important}
@@ -105,28 +98,8 @@ html body main .faq{row-gap:0!important}
   html body main .hero-lab .li-card{align-items:center!important;gap:clamp(28px,4vw,64px)!important}
 }
 
-/* ---------- fiche produit ouverte ---------- */
-html body .sp-host .sp.is-open.is-open{background:#141210!important;border:0!important;border-radius:26px 26px 0 0!important;gap:14px!important;padding:0 0 20px!important}
-html body .sp-host .sp.is-open .obj-fig{background:radial-gradient(90% 80% at 50% 40%,var(--st-tile2),#141210 82%)!important;border-radius:0!important}
-html body .sp-host .sp.is-open>:not(.obj-fig):not(.sp-x){margin-inline:18px!important}
-html body .sp-host .sp.is-open>h3{padding:0!important;font-size:1.5rem!important;font-weight:650!important;letter-spacing:-.02em!important;color:var(--st-ink)!important}
-html body .sp-host .sp.is-open>.sp-d,html body .sp-host .sp.is-open>.sp-safe{padding:0!important;color:var(--st-soft)!important;font-size:1rem!important;line-height:1.5!important}
-html body .sp-host .sp.is-open>.sp-p{padding:0!important;color:var(--st-ink)!important;font-size:1.15rem!important;font-weight:650!important}
-html body .sp-host .sp.is-open>.sp-s,html body .sp-host .sp.is-open>.sp-fw,html body .sp-host .sp.is-open>.sp-c,html body .sp-host .sp.is-open>.sp-b{padding-inline:0!important}
-html body .sp-host .sp.is-open select{background-color:#211E1A!important;color:var(--st-ink)!important;border:1px solid var(--st-line)!important;border-radius:14px!important}
-html body .sp-host .sp.is-open .sp-t{background:#211E1A!important;color:var(--st-ink)!important;border:1px solid rgba(246,241,230,.3)!important;border-radius:14px!important;box-shadow:none!important;min-height:52px}
-html body .sp-host .sp.is-open .sp-t:focus{border-color:var(--st-y)!important;outline:2px solid var(--st-y)!important;outline-offset:1px}
-html body .sp-host .sp.is-open .sp-t::placeholder{color:#8F8778!important}
-@media(min-width:900px){html body .sp-host .sp.is-open.is-open{border-radius:26px!important}}
-html body .sp-host .sp.is-open .sp-x,html body .sp-host .sp.is-open .sp-x *,html body .sp-host .sp.is-open .fig-hint,html body .sp-host .sp.is-open .fig-hint *{color:var(--st-ink)!important;stroke:currentColor!important}
-html body .sp-host .sp.is-open .sp-s label,html body .sp-host .sp.is-open .sp-s label>span{background:#211E1A!important;color:var(--st-ink)!important;box-shadow:none!important}
-html body .sp-host .sp.is-open .sp-s label{border:0!important;padding:0!important;border-radius:14px!important}
-html body .sp-host .sp.is-open .sp-s label>span{border:1px solid var(--st-line)!important;border-radius:14px!important;min-height:50px}
-html body .sp-host .sp.is-open .sp-s label>span *{color:inherit!important}
-html body .sp-host .sp.is-open .sp-s label.sel>span{border-color:var(--st-y)!important}
 /* vignette du panier : même fond que la boutique */
 html body dialog#cart .cl .obj-fig,html body dialog#cart .cl :is(.cl-fig,.cl-ic,.ico-w){background:var(--st-tile2)!important}
-html body .sp-host .sp.is-open .sp-c{gap:10px!important}
 html body main #litho .li-tog{border:1px solid rgba(246,241,230,.26)!important;font-weight:600!important}
 html body main #litho .sp-b{gap:12px!important}
 /* aperçus calculés par le téléphone : objets hauts et petits agrandis dans leur case */

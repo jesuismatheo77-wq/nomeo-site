@@ -219,8 +219,10 @@
     if (st.sample) { msg.textContent = "Choisissez d’abord votre photo."; pick.focus(); return; }
     if (!window.A77 || !window.A77.addItem) { msg.textContent = "Le panier n’est pas encore prêt, réessayez dans un instant."; return; }
     add.disabled = true; var old = add.textContent; add.textContent = "Envoi de la photo…"; msg.textContent = "";
+    var mini = document.createElement("canvas"); mini.width = mini.height = 200;
+    try { var k = Math.min(cv.width, cv.height); mini.getContext("2d").drawImage(cv, (cv.width - k) / 2, (cv.height - k) / 2, k, k, 0, 0, 200, 200); } catch (e) {}
     var done = function (text, note) {
-      window.A77.addItem(st.id, { text: text, combo: st.id === "litho-lampe" ? "blanc-noir" : "blanc-blanc", qty: st.qty, sz: st.sz });
+      window.A77.addItem(st.id, { text: text, im: mini.toDataURL("image/jpeg", .82), combo: st.id === "litho-lampe" ? "blanc-noir" : "blanc-blanc", qty: st.qty, sz: st.sz });
       add.disabled = false; add.textContent = old; msg.textContent = note || "Ajouté à votre panier, avec votre photo.";
     };
     (st.up ? Promise.resolve(st.up) : photoBlob().then(function (b) {

@@ -62,11 +62,16 @@
     }
     log.appendChild(li);
   }
+  // Après chaque réponse : la nouvelle question et ses choix restent sous les yeux. Rien ne bouge tant que le visiteur n'a pas répondu une première fois.
+  var parle = false;
+  box.addEventListener("click", function () { parle = true; }, true);
   function keepInView() {
-    var r = box.getBoundingClientRect();
-    if (r.bottom > window.innerHeight || r.top < 0) {
-      input.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
+    requestAnimationFrame(function () {
+      var q = log.lastElementChild; if (!parle || !q) return;
+      var haut = q.getBoundingClientRect().top, bas = input.getBoundingClientRect().bottom, h = window.innerHeight, d = 0;
+      if (bas > h - 8) d = Math.min(haut - 96, bas - h + 16); else if (haut < 96) d = haut - 96;
+      if (Math.abs(d) > 4) window.scrollBy({ top: d, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
   }
   function chips(list, multi, onDone, pre) {
     input.innerHTML = "";

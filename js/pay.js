@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var PAY_API = 'https://nomeo-pay.jesuismatheo77.workers.dev';                         // ex. https://nomeo-pay.compte.workers.dev (sans « / » final)
-  var CART_KEY = 'nomeo-panier-v1';
+  var CART_KEY = 'nomeo-panier-v1', ATTENTE = 'nomeo-paiement-en-cours';
   var MAIL_KEY = '027d9344-9e05-43ea-8a2f-2f5c3c5cd6e5';   // clé publique Web3Forms, la même que dans ui.js
   if (!/^https:\/\/[a-z0-9.-]+$/i.test(PAY_API)) return;
 
@@ -15,6 +15,13 @@
 
   function eur(c) { return (c / 100).toFixed(2).replace('.', ',') + ' €'; }
   function readCart() { try { var a = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function pourServeur(cart) {
+    return cart.map(function (it) { var o = {}; ['id', 'text', 'combo', 'qty', 'sz', 'fo', 'dg', 'pda', 'pq', 'pn'].forEach(function (k) { if (it[k] !== undefined) o[k] = it[k]; }); return o; });
+  }
+  function messageAvecLogos(cart, more) {
+    var l = cart.filter(function (it) { return /^[0-9a-f]{40}$/.test(it.lo || ''); }).map(function (it) { return 'Logo ' + (it.text || '').slice(0, 18) + ' : ' + PAY_API + '/f/' + it.lo; });
+    return (more.slice(0, Math.max(0, 390 - l.join(' | ').length)) + (more && l.length ? ' | ' : '') + l.join(' | ')).slice(0, 400);
+  }
   function api(path, opt) {
     return fetch(PAY_API + path, opt).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Erreur'); return j; }); });
   }
@@ -23,60 +30,25 @@
     (kids || []).forEach(function (c) { n.appendChild(c); }); return n;
   }
 
-  // ---------- styles ----------
-  var st = document.createElement('style');
-  st.textContent = '.pay-box{border:1px solid var(--field-line,#e2e5e9);border-radius:14px;padding:12px 14px;display:grid;gap:10px;margin:4px 0 0;min-width:0}' +
-    '.pay-box legend{font-weight:700;font-size:.9rem;padding:0 6px}' +
-    '.pay-box label{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;line-height:1.35}' +
-    '.pay-box input[type=radio],.pay-box input[type=checkbox]{margin-top:3px;flex:none;width:18px;height:18px}' +
-    '.pay-msg{font-size:.88rem;color:var(--warn,#7a5200);margin:0;min-height:1.2em}' +
-    '.pay-sub{display:grid;gap:6px;margin:-2px 0 4px 28px;min-width:0}.pay-first{margin-left:0}.pay-choice{margin:4px 0 0}.pay-box>*{min-width:0}.pay-box label span{min-width:0;overflow-wrap:anywhere}.pay-sub[hidden]{display:none}.pay-row{display:flex;gap:8px;min-width:0}.pay-row input{flex:1;min-width:0;width:100%}.pay-sub input{width:100%;box-sizing:border-box}' +
-    '.pay-sub input{padding:10px 12px;border-radius:12px;border:1.5px solid #dcdfe4;font:inherit;font-size:1rem;color:var(--ink);background:#fff}' +
-    '.pay-sub .btn-s{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--ink,#16181b);background:#fff;font-weight:700;font:inherit;font-weight:700}' +
-    '.pay-note{font-size:.84rem;color:var(--ink-2,#474b52);margin:0}.pay-free{margin:0;font-size:.9rem;font-weight:700}' +
-    '#pay-dlg{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 20px));max-height:92vh;overflow:auto;background:var(--white,#fff);color:var(--ink,#16181b)}' +
-    '#pay-dlg::backdrop{background:var(--scrim,rgba(20,20,20,.55))}' +
-    '.pay-in{padding:16px 16px 20px;display:grid;gap:12px}.pay-in h3{margin:0;font-size:1.15rem}' +
-    '.pay-x{justify-self:end}.pay-ok{display:grid;gap:10px}.pay-ok b{font-size:1.1rem}';
-  document.head.appendChild(st);
-
   // ---------- interface dans le panier ----------
   var act = form.querySelector('.cart-act'), send = $('c-send');
-  var box = el('fieldset', { class: 'pay-box' }, [el('legend', { text: 'Livraison' })]);
-  var shipLine = el('p', { class: 'pay-note', id: 'pay-ship', role: 'status', text: '' });
-  var freeMsg = el('p', { class: 'pay-free', id: 'pay-free', hidden: '' });
-  var adrBox = el('div', { class: 'pay-sub pay-first' }, [freeMsg, shipLine]);
+  var box = el('div', { class: 'pay-box' });
   var cgvA = el('button', { type: 'button', class: 'text-btn', 'data-legal': 'cgv', text: 'conditions de vente' });
   var lCgv = el('label', {}, [el('input', { type: 'checkbox', id: 'pay-cgv' }), el('span', {}, [document.createTextNode('J’ai lu et j’accepte les '), cgvA])]);
   var go = el('button', { type: 'button', class: 'btn btn-y', id: 'pay-go', text: 'Payer en ligne' });
   var msg = el('p', { class: 'pay-msg', id: 'pay-msg', role: 'status' });
-  [adrBox, lCgv, go, msg].forEach(function (n) { box.appendChild(n); });
-  function pieces() { return readCart().reduce(function (a, it) { return a + (parseInt(it.qty, 10) || 1); }, 0); }
-  function shipCents() { var g = cfg && cfg.gratuitDes, c = goodsCents(); return g && c >= g ? 0 : (cfg && cfg.shipCents) || 0; }
+  [lCgv, go, msg].forEach(function (n) { box.appendChild(n); });
   act.parentNode.insertBefore(box, act);
   var fine = [].slice.call(form.querySelectorAll('.cart-fine')).filter(function (p) { return /paiement en ligne arrive/i.test(p.textContent); })[0];
-  if (fine) fine.textContent = 'Paiement sécurisé par Stripe : carte, Apple Pay ou Google Pay. Avant l’impression, on vous envoie l’aperçu 3D de votre pièce, et vous pouvez modifier ou annuler sur simple message. Pour une création sur mesure ou un devis, utilisez « Envoyer ma commande ».';
+  if (fine) fine.textContent = 'Paiement sécurisé par Stripe : carte, Apple Pay ou Google Pay. L’adresse de livraison est demandée à l’étape suivante. Avant l’impression, on vous envoie l’aperçu 3D de votre pièce : vous pouvez encore modifier ou annuler.';
   document.documentElement.classList.add('pay-on');
 
-  function totalText() { var t = $('cart-total'); return t ? t.textContent : ''; }
-  function goodsCents() { return Math.round(parseFloat((totalText() || '0').replace(/[^0-9,]/g, '').replace(',', '.')) * 100) || 0; }
-  function freeNote() {
-    var g = cfg && cfg.gratuitDes; if (!g) { freeMsg.hidden = true; return; }
-    var c = goodsCents(); freeMsg.hidden = false;
-    freeMsg.textContent = c >= g ? 'Livraison offerte pour cette commande.' : 'Livraison offerte dès ' + eur(g) + ' d’achat : plus que ' + eur(g - c) + '.';
-  }
-  function refreshBtn() {
-    freeNote();
-    var s = totalText(), c = Math.round(parseFloat((s || '0').replace(/[^0-9,]/g, '').replace(',', '.')) * 100) || 0;
-    var sh = c ? shipCents() : 0;
-    if (cfg) shipLine.textContent = 'Livraison : ' + (c && !sh ? 'offerte' : eur((cfg && cfg.shipCents) || 0)) + '. Adresse demandée à l’étape de paiement.';
-    go.textContent = 'Payer en ligne' + (c ? ' · ' + eur(c + sh) : '');
-  }
-  var tot = $('cart-total'); if (tot && window.MutationObserver) new MutationObserver(refreshBtn).observe(tot, { childList: true, characterData: true, subtree: true });
+  // le montant du bouton est le total affiché juste au-dessus (articles + livraison) ; le serveur le recalcule avant de faire payer
+  function refreshBtn() { var t = $('cart-grand'); go.textContent = 'Payer en ligne' + (t && t.textContent ? ' · ' + t.textContent : ''); }
+  var tot = $('cart-grand'); if (tot && window.MutationObserver) new MutationObserver(refreshBtn).observe(tot, { childList: true, characterData: true, subtree: true });
   refreshBtn();
   api('/config').then(function (c) {
-    if (!c.livraison) c.shipCents = c.shipColisCents || 490; // ancien serveur : tarif colis
-    cfg = c; refreshBtn();
+    cfg = c;
   }).catch(function () { box.hidden = true; document.documentElement.classList.remove('pay-on'); });
 
   // ---------- fenêtre de paiement ----------
@@ -105,7 +77,7 @@
       info.more ? 'Remise, remarques : ' + info.more : '', '', 'À VÉRIFIER avant d’imprimer : le paiement doit apparaître dans ton tableau de bord Stripe (cherche ' + info.orderNo + ').', 'Paiement Stripe : ' + sid].filter(function (x, i, a) { return x !== '' || a[i - 1] !== ''; }).join('\n');
     var payload = { access_key: MAIL_KEY, subject: 'Commande payée Noméo ' + info.orderNo + ' : ' + info.name, from_name: 'Site Noméo', name: info.name, phone: info.tel || '', message: body };
     if (info.email) payload.email = info.email;
-    return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+    return fetch('https://api.web3forms.com/submit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().then(function (j) { return r.ok && j.success; }); })
       .then(function (ok) { if (ok) { try { localStorage.setItem(mk, '1'); } catch (e) {} } return ok; }).catch(function () { return false; });
   }
@@ -127,7 +99,7 @@
     inner.textContent = ''; inner.appendChild(el('p', { text: 'Vérification du paiement…' })); openDlg();
     return api('/status?session_id=' + encodeURIComponent(sid)).then(function (info) {
       if (!info.paid) { inner.textContent = ''; inner.appendChild(el('p', { text: 'Le paiement n’est pas terminé. Vous pouvez recommencer depuis votre panier.' })); return; }
-      try { localStorage.setItem(CART_KEY, '[]'); } catch (e) {}
+      try { localStorage.setItem(CART_KEY, '[]'); localStorage.removeItem(ATTENTE); } catch (e) {}
       return sendMail(info, sid).then(function (ok) { showDone(info, ok); });
     }).catch(function () { inner.textContent = ''; inner.appendChild(el('p', { text: 'Impossible de vérifier le paiement pour l’instant. Si vous avez payé, écrivez-nous avec votre reçu Stripe.' })); });
   }
@@ -138,11 +110,12 @@
     if (!name) { msg.textContent = 'Écrivez votre prénom et votre nom.'; $('c-name').focus(); return; }
     if (!email && !tel) { msg.textContent = 'Ajoutez un e-mail ou un téléphone.'; $('c-email').focus(); return; }
     if (!$('pay-cgv').checked) { msg.textContent = 'Cochez la case des conditions de vente pour payer.'; return; }
-    var cart = readCart(); if (!cart.length) { msg.textContent = 'Votre panier est vide.'; return; }
+    var cart = readCart(); if (cart.some(function (it) { return it.id === 'creation'; })) { msg.textContent = 'Votre panier contient une création sur mesure : envoyez votre commande avec le bouton du bas.'; return; }
+    if (!cart.length) { msg.textContent = 'Votre panier est vide.'; return; }
     var delivery = 'livraison';
     go.disabled = true; var old = go.textContent; go.textContent = 'Préparation du paiement…';
     api('/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-      items: cart, name: name, email: email, tel: tel, more: ($('c-more').value || '').trim(), delivery: delivery }) })
+      items: pourServeur(cart), name: name, email: email, tel: tel, more: messageAvecLogos(cart, ($('c-more').value || '').trim()), delivery: delivery }) })
       .then(function (s) {
         inner.textContent = '';
         var x = el('button', { type: 'button', class: 'icon-btn pay-x', 'aria-label': 'Fermer', text: '×' });
@@ -152,6 +125,7 @@
         inner.appendChild(el('div', { id: 'pay-mount' })); openDlg();
         return loadStripe().then(function (S) {
           var sid = s.clientSecret.split('_secret_')[0];
+          try { localStorage.setItem(ATTENTE, JSON.stringify({ sid: sid, t: Date.now() })); } catch (e) {}
           return S(cfg.pk).initEmbeddedCheckout({ clientSecret: s.clientSecret, onComplete: function () { finalize(sid); } });
         }).then(function (c) { checkout = c; c.mount('#pay-mount'); });
       })
@@ -163,5 +137,12 @@
   var q = new URLSearchParams(location.search);
   if (q.get('paiement') === 'ok' && /^cs_(test|live)_/.test(q.get('session_id') || '')) {
     var sid = q.get('session_id'); history.replaceState(null, '', location.pathname + location.hash); finalize(sid);
+  } else {
+    // paiement commencé lors d'une visite précédente : s'il a abouti, la commande part maintenant
+    var att = null; try { att = JSON.parse(localStorage.getItem(ATTENTE) || 'null'); } catch (e) {}
+    if (att && /^cs_(test|live)_/.test(att.sid || '')) {
+      if (Date.now() - att.t > 40 * 3600e3) { try { localStorage.removeItem(ATTENTE); } catch (e) {} }
+      else api('/status?session_id=' + encodeURIComponent(att.sid)).then(function (info) { if (info.paid) finalize(att.sid); }).catch(function () {});
+    }
   }
 })();

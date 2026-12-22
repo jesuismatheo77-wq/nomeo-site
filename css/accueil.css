@@ -32,7 +32,7 @@
 .trustbar .i{flex:none;width:16px;height:16px;color:#FFC61A}
 @media(max-width:640px){.trustbar{border-radius:22px;justify-content:flex-start;font-size:.88rem;gap:6px 18px;padding:12px 16px}}
 /* Noël masqué du 11 décembre au 31 octobre */
-html.no-noel #b-noel,html.no-noel #shop-grid,html.no-noel [data-f="noel"],html.no-noel #shop-jump a[href="#b-noel"],html.no-noel [data-sug="noel"]{display:none!important}
+html.no-noel .si-noel,html:not(.no-noel) .hors-noel{display:none!important}
 
 /* ===== Style plus calme : le jaune est réservé aux boutons d'action ===== */
 :root{--calm-line:#34373D}
