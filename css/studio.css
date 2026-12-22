@@ -165,8 +165,11 @@ html body #atelier .who a{color:var(--st-ink)!important;text-decoration:underlin
 /* espaces entre les parties : réguliers, plus serrés sur téléphone */
 @media(max-width:759px){
   html body main :is(#creer,#comment,#fichier,#atelier,#questions){padding-block:34px!important;margin-block:0!important}
+  html body main section#boutique{padding-block:40px 34px!important}
   html body main #portrait{padding-block:44px 20px!important}
 }
+/* le titre de la boutique suit la bande d'engagements, sans grand vide */
+html body main #boutique #shop-all{margin-top:0!important}
 /* mêmes marges à gauche partout */
 html body main :is(#comment,#atelier,#pro,#catalogue){margin-inline:0!important;width:auto!important;max-width:none!important;border-radius:0!important}
 html body main :is(.hero,#comment,#creer,#fichier,#atelier,#questions,#favoris,#portrait,#boutique,#metiers,#pro,#parler,#catalogue)>.wrap,html body main>.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))!important;box-sizing:border-box!important}
