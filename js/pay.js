@@ -39,7 +39,7 @@
   var msg = el('p', { class: 'pay-msg', id: 'pay-msg', role: 'status' });
   [lCgv, go, msg].forEach(function (n) { box.appendChild(n); });
   act.parentNode.insertBefore(box, act);
-  var fine = [].slice.call(form.querySelectorAll('.cart-fine')).filter(function (p) { return /paiement en ligne arrive/i.test(p.textContent); })[0];
+  var fine = form.querySelector('.cart-fine'), fineAvant = fine && fine.textContent;
   if (fine) fine.textContent = 'Paiement sécurisé par Stripe : carte, Apple Pay ou Google Pay. L’adresse de livraison est demandée à l’étape suivante. Avant l’impression, on vous envoie l’aperçu 3D : vous pouvez encore modifier ou annuler. Ensuite, un objet fait à votre demande (prénom, texte, logo, photo) n’est ni repris ni échangé ; un objet sans personnalisation se renvoie sous 14 jours.';
   document.documentElement.classList.add('pay-on');
 
@@ -49,7 +49,7 @@
   refreshBtn();
   api('/config').then(function (c) {
     cfg = c;
-  }).catch(function () { box.hidden = true; document.documentElement.classList.remove('pay-on'); });
+  }).catch(function () { box.hidden = true; if (fine) fine.textContent = fineAvant; document.documentElement.classList.remove('pay-on'); });
 
   // ---------- fenêtre de paiement ----------
   var dlg = el('dialog', { id: 'pay-dlg', 'aria-label': 'Paiement' });

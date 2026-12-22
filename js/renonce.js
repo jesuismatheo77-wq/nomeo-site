@@ -29,6 +29,9 @@
   function fermer() { if (d.open) d.close(); }
   [].forEach.call(d.querySelectorAll("[data-rn-x]"), function (b) { b.addEventListener("click", fermer); });
   d.addEventListener("click", function (e) { if (e.target === d) fermer(); });
-  d.addEventListener("close", function () { if (location.hash === "#renoncer") try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} });
-  window.A77 = window.A77 || {}; window.A77.renoncer = function () { if (d.open) return; etape(1); d.showModal ? d.showModal() : d.setAttribute("open", ""); };
+  // « Retour » du téléphone ferme la fenêtre au lieu de quitter le site
+  var pousse = false;
+  d.addEventListener("close", function () { try { if (pousse) { pousse = false; history.back(); } else if (location.hash === "#renoncer") history.replaceState(null, "", location.pathname + location.search); } catch (e) {} });
+  window.addEventListener("popstate", function () { if (d.open && location.hash !== "#renoncer") { pousse = false; d.close(); } });
+  window.A77 = window.A77 || {}; window.A77.renoncer = function () { if (d.open) return; etape(1); if (location.hash !== "#renoncer") try { history.pushState({ rn: 1 }, "", "#renoncer"); pousse = true; } catch (e) {} d.showModal ? d.showModal() : d.setAttribute("open", ""); };
 })();

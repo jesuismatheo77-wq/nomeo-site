@@ -294,3 +294,12 @@ html body .sp-host .sp.is-open>.sp-part svg{width:21px;height:21px;fill:none;str
 @media(min-width:900px){html body .sp-host .sp.is-open>.sp-part{top:16px!important;left:16px!important}}
 /* messages : au-dessus de la fiche et des outils */
 html body .toast{z-index:420!important}
+/* téléphone couché : image à gauche, choix à droite */
+@media(min-width:560px) and (max-width:899px) and (max-height:480px){
+  html body .sp-host .sp.is-open.is-open{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;grid-template-rows:minmax(0,1fr) auto!important;width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;border-radius:0!important}
+  html body .sp-host .sp.is-open>.obj-fig,html body .sp-host .sp.is-open>.pack-fig{grid-column:1!important;grid-row:1/3!important;height:100%!important}
+  html body .sp-host .sp.is-open>.sp-corps{grid-column:2!important;grid-row:1!important}
+  html body .sp-host .sp.is-open>.sp-b{grid-column:2!important;grid-row:2!important;padding-block:8px!important}
+  html body .sp-host .sp.is-open>.sp-3d{top:auto!important;bottom:14px!important;right:auto!important;left:20%!important;transform:translateX(-50%)!important}
+  html body .sp-host .sp.is-open .sp-corps>h3{padding-right:70px!important}
+}
