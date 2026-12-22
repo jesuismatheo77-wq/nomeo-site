@@ -3399,9 +3399,17 @@ Merci`));
   try {
     fetch("livraison.json").then(function (e) { return e.ok ? e.json() : null; }).then(function (e) {
       e && e.cents >= 0 && ((PORT.cents = +e.cents), (PORT.gratuitDes = +e.gratuitDes || 0), S.length && Pe());
+      document.querySelectorAll("[data-liv]").forEach(function (t) { t.textContent = texteLiv(); });
     }).catch(function () {});
   } catch (e) {}
   g.livraison = PORT;
+  // prix de la livraison et délai, rappelés en bas de chaque fiche
+  function texteLiv() {
+    return (PORT.cents ? L(PORT.cents / 100) + (PORT.gratuitDes ? ", offerte dès " + PORT.gratuitDes / 100 + " € d’achat" : "") : "Offerte") + ". Chez vous en " + y.delai + ".";
+  }
+  function blocLiv() {
+    return '<p class="sp-l sp-dl">Livraison</p><p class="sp-d" data-liv>' + texteLiv() + "</p>";
+  }
   function port() {
     var e = Math.round(Yt() * 100);
     return !e || (PORT.gratuitDes && e >= PORT.gratuitDes) ? 0 : PORT.cents;
@@ -3676,6 +3684,7 @@ Merci`));
         ? '<label class="sp-rw"><span>Nombre de ' + t.many.replace(/^lots? de [0-9]+ /, "") + '</span><input type="range" class="sp-r" min="' + t.qmin + '" max="' + t.qmax + '" step="1" value="' + t.q + '" aria-label="Nombre de pièces"><output class="sp-ro">' + t.q + "</output></label>"
         : "") +
       '<p class="sp-l sp-dl">Description</p><p class="sp-d">' + t.d + "</p>" +
+      blocLiv() +
       Yo(e.id) +
       '</div><div class="sp-b"><div class="stepper" role="group" aria-label="Quantité"><button type="button" data-st="-1" aria-label="Une pièce de moins">−</button><input type="number" class="sp-q" value="' + qd(e.id) + '" min="' + (t.qmin || 1) + '" max="' + (t.qmax || 999) +
       '" inputmode="numeric" aria-label="Quantité"><button type="button" data-st="1" aria-label="Une pièce de plus">+</button></div><button type="button" class="btn btn-y sp-add">Ajouter</button></div>';
@@ -3867,7 +3876,7 @@ Merci`));
             Ae(h[s.id].ico, "ico") +
             "</span><figcaption>" +
             (s.n > 1 ? '<b class="mult">×' + s.n + "</b> " : "") +
-            (h[s.id].s || h[s.id].t) +
+            '<span class="pk-nm">' + (h[s.id].s || h[s.id].t) + "</span>" +
             "</figcaption></figure>"
           );
         })
@@ -3904,7 +3913,7 @@ Merci`));
             return "<li><b>" + s.n + "</b><span>" + (s.n > 1 ? h[s.id].many : h[s.id].one) + (l ? " (un par prénom)" : "") + "</span></li>";
           })
           .join("") +
-        '</ul><p class="pk-save">Vous économisez ' + L(De(e) - We(e)) + ' par rapport aux pièces à l’unité.</p><p class="sp-l sp-dl">Description</p><p class="sp-d">' + e.d + '</p><p class="sp-safe">Fabriqué par Noméo, France. ' +
+        '</ul><p class="pk-save">Vous économisez ' + L(De(e) - We(e)) + ' par rapport aux pièces à l’unité.</p><p class="sp-l sp-dl">Description</p><p class="sp-d">' + e.d + "</p>" + blocLiv() + '<p class="sp-safe">Fabriqué par Noméo, France. ' +
         (e.items.some(function (s) {
           return /magnet/.test(s[0]);
         })
