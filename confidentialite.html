@@ -2,13 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Politique de confidentialité · Noméo</title>
 <meta name="description" content="Comment Noméo utilise vos données personnelles : commande, paiement en ligne, livraison, vos droits.">
 <link rel="canonical" href="https://nomeo-atelier.com/confidentialite.html">
 <link rel="icon" href="/favicon.ico">
 <meta name="theme-color" content="#0E0D0C">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/fonts/schibsted.woff2) format("woff2")}</style>
 <style>
 :root{--bg:#0E0D0C;--ink:#EFE9DB;--grey:#B9B1A0;--card:#151412;--accent:#FFC61A;--line:rgba(239,233,219,.14);color-scheme:dark}
 *{box-sizing:border-box}
@@ -26,7 +28,7 @@ p,li{color:var(--grey)}
 <main>
 <a class="back" href="/">← Retour au site Noméo</a>
 <h1>Politique de confidentialité</h1>
-<p>Dernière mise à jour : 22 novembre 2026.</p>
+<p>Dernière mise à jour : 22 décembre 2026.</p>
 
 <h2>Qui est responsable de vos données</h2>
 <p>Noméo, micro-entreprise individuelle, SIRET 132 437 450 00019, France. Contact : <a href="mailto:nomeo.atelier@gmail.com">nomeo.atelier@gmail.com</a>.</p>
@@ -39,6 +41,8 @@ p,li{color:var(--grey)}
 <p><strong>Paiement :</strong> il est traité par Stripe Payments Europe, Ltd., qui reçoit directement les données de votre carte ou de votre portefeuille (Apple Pay, Google Pay). Noméo ne voit et ne conserve jamais votre numéro de carte. Stripe peut utiliser des mesures de lutte contre la fraude et vous envoyer un reçu par e-mail. Voir la <a href="https://stripe.com/fr/privacy" rel="noopener">politique de confidentialité de Stripe</a>.</p>
 <p><strong>Notification de commande :</strong> quand une commande est payée, un message récapitulatif nous parvient par le service d’envoi de formulaires Web3Forms, qui le transmet à notre boîte e-mail.</p>
 
+<p><strong>Fichiers et photos envoyés :</strong> le fichier 3D ou la photo que vous déposez sur le site est stocké chez Cloudflare, accessible par un lien secret que nous seuls recevons, puis effacé automatiquement au bout de 90 jours. Pour limiter les abus, une empreinte technique de votre adresse IP est gardée une heure.</p>
+
 <h2>Base légale et durée de conservation</h2>
 <ul>
 <li>Exécution de votre commande et obligations comptables et légales.</li>
@@ -48,7 +52,7 @@ p,li{color:var(--grey)}
 <p>Vos données ne sont ni vendues, ni cédées.</p>
 
 <h2>Qui d’autre peut y avoir accès</h2>
-<p>Stripe (paiement), Web3Forms (notification de commande), Google (messagerie Gmail), et les services de messagerie que vous choisissez pour nous écrire (WhatsApp, Instagram, TikTok). Certains peuvent traiter des données hors de l’Union européenne selon leurs propres règles, avec les garanties qu’ils indiquent. L’hébergeur du site (GitHub) peut enregistrer des données techniques de connexion, comme l’adresse IP, pour la sécurité.</p>
+<p>Stripe (paiement), Cloudflare (serveur de paiement et fichiers envoyés), Web3Forms (notification de commande), Google (messagerie Gmail), et les services de messagerie que vous choisissez pour nous écrire (WhatsApp, Instagram, TikTok). Certains peuvent traiter des données hors de l’Union européenne selon leurs propres règles, avec les garanties qu’ils indiquent. L’hébergeur du site (GitHub) peut enregistrer des données techniques de connexion, comme l’adresse IP, pour la sécurité.</p>
 
 <h2>Vos droits</h2>
 <p>Vous pouvez demander l’accès, la rectification, l’effacement ou la limitation de vos données, ou vous opposer à leur utilisation, en écrivant à <a href="mailto:nomeo.atelier@gmail.com">nomeo.atelier@gmail.com</a>. Vous pouvez aussi déposer une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>

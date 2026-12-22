@@ -102,7 +102,7 @@
     var body = ['COMMANDE PAYÉE EN LIGNE n° ' + info.orderNo, '', info.message, '',
       'Total payé : ' + eur(info.totalCents), 'Livraison : ' + 'à livrer ou à expédier en Mondial Relay selon l’adresse' + (info.where ? ' (' + info.where + ')' : ''),
       info.address ? 'Adresse : ' + info.address : '', '', 'Nom : ' + info.name, info.email ? 'E-mail : ' + info.email : '', info.tel ? 'Téléphone : ' + info.tel : '',
-      info.more ? 'Remise, remarques : ' + info.more : '', '', 'Paiement Stripe : ' + sid].filter(function (x, i, a) { return x !== '' || a[i - 1] !== ''; }).join('\n');
+      info.more ? 'Remise, remarques : ' + info.more : '', '', 'À VÉRIFIER avant d’imprimer : le paiement doit apparaître dans ton tableau de bord Stripe (cherche ' + info.orderNo + ').', 'Paiement Stripe : ' + sid].filter(function (x, i, a) { return x !== '' || a[i - 1] !== ''; }).join('\n');
     var payload = { access_key: MAIL_KEY, subject: 'Commande payée Noméo ' + info.orderNo + ' : ' + info.name, from_name: 'Site Noméo', name: info.name, phone: info.tel || '', message: body };
     if (info.email) payload.email = info.email;
     return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
