@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var root = document.getElementById("tete"); if (!root) return;
-  var PARTS_URL = "js/tete-parts.json?v=19", KEY = "nomeo-tete-v1";
+  var PARTS_URL = "js/tete-parts.json?v=20", KEY = "nomeo-tete-v1";
   var PRIX = [14.99, 13.49, 12.49, 11.49, 10.49];                                   // 1, 10, 25, 50, 100 pièces
   var COL = { noir: ["Noir", "#1E2024"], brun: ["Brun", "#4A2C1A"], beige: ["Beige", "#D2B58F"], jaune: ["Jaune", "#F4C20D"], orange: ["Orange", "#F07A1A"], rouge: ["Rouge", "#C2272D"],
               rose: ["Rose", "#E76F9A"], blanc: ["Blanc", "#F2F0EA"], gris: ["Gris", "#8B9097"], bleu: ["Bleu", "#1F5FBF"], vert: ["Vert", "#1B8F4B"], menthe: ["Menthe", "#86CDB0"] };
@@ -244,7 +244,7 @@
   }
   function geo(name) {                                                              // géométries construites à la demande, puis gardées
     if (gcache[name] !== undefined) return gcache[name];
-    var p = parts.p[name]; if (!p) return (gcache[name] = null);
+    var p = parts.p[name]; if (!p) return (gcache[name] = null); if (p.r) return (gcache[name] = geo(p.r));                         // alias : même pièce que pour une autre coiffure
     var q = decode(p.v, Uint16Array), f = new Float32Array(q.length);
     for (var i = 0; i < q.length; i += 3) { f[i] = q[i] * p.s + p.o[0]; f[i + 1] = q[i + 1] * p.s + p.o[1]; f[i + 2] = q[i + 2] * p.s + p.o[2]; }
     var r = plis(f, decode(p.t, Uint16Array), 38), g = new three.BufferGeometry();
@@ -277,7 +277,7 @@
     Object.keys(meshes).forEach(function (n) { if (meshes[n] && !want[n]) meshes[n].visible = false; });
   }
   function lumieres(sc) {
-    sc.add(new three.HemisphereLight(0xffffff, 0x4a4a52, .5)); var d1 = new three.DirectionalLight(0xffffff, .55); d1.position.set(90, 160, 220); sc.add(d1);
+    sc.add(new three.HemisphereLight(0xffffff, 0x4a4a52, .6)); var d1 = new three.DirectionalLight(0xffffff, .8); d1.position.set(90, 160, 220); sc.add(d1);
     var d2 = new three.DirectionalLight(0xffe2b8, .25); d2.position.set(-160, 60, -100); sc.add(d2);
   }
   function initScene() {
