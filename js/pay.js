@@ -16,7 +16,7 @@
   function eur(c) { return (c / 100).toFixed(2).replace('.', ',') + ' €'; }
   function readCart() { try { var a = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function pourServeur(cart) {
-    return cart.map(function (it) { var o = {}; ['id', 'text', 'combo', 'qty', 'sz', 'fo', 'dg', 'pda', 'pq', 'pn'].forEach(function (k) { if (it[k] !== undefined) o[k] = it[k]; }); return o; });
+    return cart.map(function (it) { var o = {}; ['id', 'text', 'combo', 'qty', 'sz', 'fo', 'dg', 'pda', 'pq', 'pn', 'cu'].forEach(function (k) { if (it[k] !== undefined) o[k] = it[k]; }); return o; });
   }
   function messageAvecLogos(cart, more) {
     var l = cart.filter(function (it) { return /^[0-9a-f]{40}$/.test(it.lo || ''); }).map(function (it) { return 'Logo ' + (it.text || '').slice(0, 18) + ' : ' + PAY_API + '/f/' + it.lo; });
@@ -49,6 +49,7 @@
   refreshBtn();
   api('/config').then(function (c) {
     cfg = c;
+    if (c.creations && window.A77 && window.A77.majPanier) { window.A77.paieCrea = true; window.A77.majPanier(); }      // têtes et pays payables
   }).catch(function () { box.hidden = true; if (fine) fine.textContent = fineAvant; document.documentElement.classList.remove('pay-on'); });
 
   // ---------- fenêtre de paiement ----------
@@ -110,7 +111,7 @@
     if (!name) { msg.textContent = 'Écrivez votre prénom et votre nom.'; $('c-name').focus(); return; }
     if (!email && !tel) { msg.textContent = 'Ajoutez un e-mail ou un téléphone.'; $('c-email').focus(); return; }
     if (!$('pay-cgv').checked) { msg.textContent = 'Cochez la case des conditions de vente pour payer.'; return; }
-    var cart = readCart(); if (cart.some(function (it) { return it.id === 'creation'; })) { msg.textContent = 'Votre panier contient une création sur mesure : envoyez votre commande avec le bouton du bas.'; return; }
+    var cart = readCart(); if (cart.some(function (it) { return it.id === 'creation' && !(cfg && cfg.creations && /^(tete|pays):/.test(it.cu || '')); })) { msg.textContent = 'Votre panier contient une création sur mesure : envoyez votre commande avec le bouton du bas.'; return; }
     if (!cart.length) { msg.textContent = 'Votre panier est vide.'; return; }
     var delivery = 'livraison';
     go.disabled = true; var old = go.textContent; go.textContent = 'Préparation du paiement…';

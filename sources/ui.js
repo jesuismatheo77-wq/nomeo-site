@@ -3306,6 +3306,9 @@ Merci`));
       e
     );
   }
+  g.majPanier = function () {
+    Pe();
+  };
   g.addCustom = function (e) {
     var t = String(e.key),
       n = null;
@@ -3415,7 +3418,8 @@ Merci`));
     return !e || (PORT.gratuitDes && e >= PORT.gratuitDes) ? 0 : PORT.cents;
   }
   function surDevis() {
-    return S.some(function (e) { return e.id === "creation"; });
+    // les têtes et les pays se paient en ligne quand le serveur le permet (pay.js met g.paieCrea) ; les autres créations restent sur devis
+    return S.some(function (e) { return e.id === "creation" && !(g.paieCrea && /^(tete|pays):/.test(e.cu || "")); });
   }
   E("[data-delai]").forEach(function (e) {
     e.textContent = e.getAttribute("data-delai") === "panier"

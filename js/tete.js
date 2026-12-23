@@ -1,7 +1,7 @@
 /* Noméo · « Votre tête en porte-clés » : aperçu 3D (mêmes formes que les pièces imprimées) + parcours guidé, une question à la fois, dans une fenêtre plein écran (ouverte par « Créer ma tête »).
    Chaque choix (coiffure, lunettes, accessoire) est une petite image de la tête avec ce choix, dessinée par le même moteur 3D.
    Les formes viennent de js/tete-1.json (tête, visage, coiffures), js/tete-2.json (barbes, lunettes, accessoires) et js/tete-3.json (casquette, bonnet et cheveux qui dépassent dessous), fabriqués par nomeo-fichiers/porte-cle-tete/sources/v2/apercu_compresser.mjs ; elles ne sont téléchargées qu'à la première ouverture.
-   Ajoute la création au panier comme une création sur mesure (window.A77.addCustom) : le prix est confirmé avant impression. */
+   Ajoute la création au panier comme une création (window.A77.addCustom) ; payable en ligne, le serveur vérifie le code et recalcule le prix. */
 (function () {
   "use strict";
   var root = document.getElementById("tete"); if (!root) return;
@@ -165,7 +165,7 @@
       var b = el("button", "th-rr"); b.type = "button"; b.appendChild(el("span", "th-rk", r[1])); b.appendChild(el("span", "th-rv", r[2])); b.appendChild(el("span", "th-rm", "Modifier"));
       b.addEventListener("click", function () { aller(r[0]); }); d.appendChild(b);
     });
-    d.appendChild(el("p", "th-rp", "14,99 € la pièce, moins cher dès 10. Les yeux sont peints à la main. On vous confirme le prix avant l’impression."));
+    d.appendChild(el("p", "th-rp", "14,99 € la pièce, moins cher dès 10. Les yeux sont peints à la main. On vous envoie l’aperçu avant l’impression."));
     return d;
   }
   function renderOpts() {
